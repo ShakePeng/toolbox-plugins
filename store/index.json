@@ -53,6 +53,31 @@
           "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.0/file-diff-0.1.0-windows-amd64.zip"
         }
       }
+    },
+    {
+      "id": "fork",
+      "name": "Fork 快速打开",
+      "keyword": "fork",
+      "description": "搜索并打开 Git 仓库",
+      "apiVersion": 1,
+      "type": "project",
+      "version": "0.1.0",
+      "label": "Fork",
+      "gitOnly": true,
+      "assets": {
+        "darwin-arm64": {
+          "entry": "manifest.json",
+          "size": 278,
+          "sha256": "27cbc37b7e470c7c7ea57192642a0ff25418ecdbe6464814748a79414e728d54",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.1.0/fork-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "manifest.json",
+          "size": 278,
+          "sha256": "27cbc37b7e470c7c7ea57192642a0ff25418ecdbe6464814748a79414e728d54",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.1.0/fork-0.1.0-windows-amd64.zip"
+        }
+      }
     }
   ]
 }
