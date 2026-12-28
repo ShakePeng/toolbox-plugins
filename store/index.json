@@ -78,6 +78,31 @@
           "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.1.0/fork-0.1.0-windows-amd64.zip"
         }
       }
+    },
+    {
+      "id": "trae",
+      "name": "Trae 快速打开",
+      "keyword": "trae",
+      "description": "输入触发词和空格搜索项目",
+      "apiVersion": 1,
+      "type": "project",
+      "version": "0.1.0",
+      "label": "Trae",
+      "gitOnly": false,
+      "assets": {
+        "darwin-arm64": {
+          "entry": "manifest.json",
+          "size": 295,
+          "sha256": "3c1515b83e3037f6bbb369a40d6246d583ea8d986b19c9837351afab5f1121d5",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.1.0/trae-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "manifest.json",
+          "size": 295,
+          "sha256": "3c1515b83e3037f6bbb369a40d6246d583ea8d986b19c9837351afab5f1121d5",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.1.0/trae-0.1.0-windows-amd64.zip"
+        }
+      }
     }
   ]
 }
