@@ -1,0 +1,108 @@
+name: 插件发布
+on:
+  push:
+    tags: ['*/v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 插件ID/v主版本.次版本.修订号（必须是已存在的 tag）
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    env:
+      PLUGIN_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: toolbox-plugins
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: toolbox-plugins/go.mod
+          cache-dependency-path: toolbox-plugins/**/go.sum
+      - name: 校验标签与版本并仅构建目标插件
+        working-directory: toolbox-plugins
+        run: |
+          test "$(git rev-parse "refs/tags/$PLUGIN_TAG^{commit}" 2>/dev/null)" = "$(git rev-parse HEAD)" || {
+            echo "标签 $PLUGIN_TAG 不存在或未指向当前提交" >&2
+            exit 1
+          }
+          python3 -B -m unittest discover -s scripts
+          python3 -B -c 'import sys; from scripts.package_plugin import load; load(sys.argv[1])' "$PLUGIN_TAG"
+          plugin="${PLUGIN_TAG%%/*}"
+          go work init . ./sdk
+          if test -f "./plugins/$plugin/go.mod"; then go work use "./plugins/$plugin"; fi
+          go work edit -replace=github.com/ShakePeng/toolbox/sdk@v0.0.0=./sdk
+          python3 -B scripts/package_plugin.py "$PLUGIN_TAG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-package
+          path: toolbox-plugins/.dev/packages/${{ env.PLUGIN_TAG }}
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: plugin-release-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
+    env:
+      PLUGIN_TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin-package
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: index-repo
+      - name: 检查发布状态
+        id: state
+        run: |
+          git -C index-repo fetch --depth 1 origin main
+          git -C index-repo reset --hard FETCH_HEAD
+          if gh release view "$PLUGIN_TAG" >/dev/null 2>&1; then
+            if python3 -B index-repo/scripts/release_index.py --published candidate/index.json index-repo/store/index.json "$PLUGIN_TAG"; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "$PLUGIN_TAG 已发布，跳过"
+              exit 0
+            fi
+            echo "Release $PLUGIN_TAG 已存在但索引与本次产物不一致；请先删除该 Release 再重跑。" >&2
+            exit 1
+          fi
+      - name: 创建 GitHub Release
+        if: steps.state.outputs.skip != 'true'
+        run: gh release create "$PLUGIN_TAG" candidate/*.zip --latest=false --title "$PLUGIN_TAG" --notes "插件 ${PLUGIN_TAG}"
+      - name: 合并正式商店索引
+        if: steps.state.outputs.skip != 'true'
+        run: |
+          for attempt in 1 2 3 4 5; do
+            git -C index-repo fetch --depth 1 origin main
+            git -C index-repo reset --hard FETCH_HEAD
+            python3 -B index-repo/scripts/release_index.py candidate/index.json index-repo/store/index.json "$PLUGIN_TAG"
+            if git -C index-repo diff --quiet -- store/index.json; then
+              echo "正式索引已包含 $PLUGIN_TAG"
+              exit 0
+            fi
+            git -C index-repo -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "发布插件 ${PLUGIN_TAG}" -- store/index.json
+            if git -C index-repo push origin HEAD:main; then
+              exit 0
+            fi
+            echo "第 $attempt 次推送索引冲突，重试"
+            sleep $((attempt * 5))
+          done
+          echo "商店索引更新失败；Release 已创建，请删除该 Release 后重跑" >&2
+          exit 1

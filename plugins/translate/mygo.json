@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox Translate",
+  "identifier": "com.example.toolbox.plugin.translate",
+  "version": "0.1.0",
+  "out": "build"
+}

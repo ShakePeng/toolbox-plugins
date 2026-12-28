@@ -1,0 +1,29 @@
+{
+  "id": "web-search",
+  "name": "网页搜索",
+  "keyword": "web",
+  "description": "用触发词切换搜索引擎",
+  "apiVersion": 1,
+  "type": "search",
+  "version": "0.1.0",
+  "presets": [
+    {
+      "id": "baidu",
+      "name": "百度",
+      "command": "bd",
+      "url": "https://www.baidu.com/s?wd=%s"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "command": "gg",
+      "url": "https://www.google.com/search?q=%s"
+    },
+    {
+      "id": "bing",
+      "name": "Bing",
+      "command": "bing",
+      "url": "https://www.bing.com/search?q=%s"
+    }
+  ]
+}

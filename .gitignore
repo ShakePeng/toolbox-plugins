@@ -1,0 +1,16 @@
+/go.work
+/go.work.sum
+/.dev/
+**/.mygo/
+**/build/
+**/mygo_windows_*.syso
+.DS_Store
+
+**/node_modules/
+
+# 仅保留插件构建工作流，避免全局忽略规则漏掉它。
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/package.yml

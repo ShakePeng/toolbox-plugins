@@ -1,0 +1,12 @@
+{
+  "id": "ai-chat",
+  "name": "AI 快问",
+  "keyword": "chat",
+  "description": "打开内嵌的 DeepSeek 对话页面",
+  "apiVersion": 1,
+  "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#54d9eb\"/><stop offset=\"1\" stop-color=\"#1268cf\"/></linearGradient></defs><rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" rx=\"7\" fill=\"url(#bg)\"/><path fill=\"#fff\" d=\"M15 7Q16 16 24 17Q16 18 15 26Q14 18 6 17Q14 16 15 7M23 5Q23 9 27 10Q23 10 23 14Q22 10 19 10Q22 9 23 5\"/></svg>",
+  "acceptsText": true,
+  "permissions": [
+    "network"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "trae",
+  "name": "Trae 快速打开",
+  "keyword": "trae",
+  "description": "输入触发词和空格搜索项目",
+  "apiVersion": 1,
+  "type": "project",
+  "version": "0.1.0",
+  "label": "Trae",
+  "gitOnly": false
+}

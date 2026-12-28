@@ -1,0 +1,156 @@
+# Toolbox 官方插件
+
+使用 Go 1.27.3。SDK 源码在仓库内 `sdk/` 目录维护，主程序仓库 `toolbox-v3/sdk` 有改动时同步复制过来。
+
+## 本地联调
+
+1. 在主程序仓库执行 `bash scripts/dev.sh` 启动 macOS 开发版。正式版与开发版双开时各有一个托盘图标。开发版默认没有全局快捷键，右键托盘选择「打开启动器」。
+2. 在本仓库根目录执行 `go run ./cmd/dev file-diff`，在启动器输入 `diff`。也可用 `go run ./cmd/dev example` 测试 `example 你好`。
+3. 保存插件或 SDK 源码会触发当前插件重建。编译失败保留上次成功版本。重启插件会丢失窗口临时内容。按 Ctrl+C 结束监听，恢复之前的本地安装版。
+
+单次安装用 `go run ./cmd/dev -install file-diff`，卸载用 `go run ./cmd/dev -remove file-diff`。卸载开发副本后若已有商店版则恢复商店版，否则文件对比入口消失。以上命令只操作开发版。仅加载可信源码。
+
+使用 `go run ./cmd/dev -disable example` 停用本地安装版，使用 `go run ./cmd/dev -enable example` 恢复。启停保留构建文件，临时联调版本仍优先。
+
+## 检查与打包
+
+开发命令会自动生成临时工作区。若要直接使用 Go 工具，首次在仓库根目录创建本地工作区，已有工作区时使用 `go work use` 补齐模块。
+
+```bash
+go work init . ./sdk ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/image-compress ./plugins/translate ./plugins/screenshot
+go work edit -replace=github.com/ShakePeng/toolbox/sdk@v0.0.0=./sdk
+go test ./... ./plugins/example/... ./plugins/file-diff/... ./plugins/ai-chat/... ./plugins/image-compress/... ./plugins/translate/... ./plugins/screenshot/...
+cd plugins/file-diff
+go tool mygo vet .
+go tool mygo build -platform darwin/arm64,windows/amd64 -sign "Toolbox Local Dev" -skip-installer
+```
+
+签名命令在已配置签名身份的 macOS 运行。构建产物位于对应插件的 build 目录。插件需要宿主通过标准输入输出通信，日志写入标准错误。
+
+## 单插件候选包
+
+配置好上面的工作区后，在仓库根目录执行以下命令。
+
+```bash
+python3 -B -m unittest discover -s scripts
+python3 -B scripts/package_plugin.py file-diff/v0.1.0 --sign "Toolbox Local Dev"
+```
+
+脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.0/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
+
+- [x] 本地双平台打包、索引合并、防降级、SHA-256 及 macOS 解压后启动验证。
+- [x] 正式发布流水线已接入：推送 `插件ID/vX.Y.Z` tag 后，工作流只构建目标插件，创建 GitHub Release 上传双平台 ZIP，再把条目合并进 `store/index.json`（推送冲突自动重试）。插件索引不做签名校验。
+- [ ] 远端 Actions 首次真实 tag 发布待验证。macOS 插件仍使用临时签名，Windows 未做代码签名。
+
+## 正式发布
+
+1. 确认版本并推送 tag。tag 必须指向 `main` 上的当前提交：
+
+```bash
+git tag file-diff/v0.1.0
+git push origin file-diff/v0.1.0
+```
+
+`package` 任务校验 tag 指向的提交、运行测试、仅构建该插件；`publish` 任务创建 GitHub Release（标题与 tag 同名，上传两个平台 ZIP），然后循环拉取最新 `main`、用 `scripts/release_index.py` 合并条目并推送 `store/index.json`。
+
+- 已完整发布的 tag 重跑会直接跳过；Release 已存在但索引条目与本次产物不一致时会失败，需要先删除该 Release 再重跑。Release 已创建但索引推送失败时，同样删除该 Release 后重跑。
+- `store/index.json` 只由流水线写入，禁止手工修改或覆盖已发布版本；脚本会拒绝降级和同版本不同产物。
+- 本地演练索引合并（不创建 Release、不改正式索引）：
+
+```bash
+cp store/index.json /tmp/index.json
+python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.0/index.json /tmp/index.json file-diff/v0.1.0
+```
+
+
+
+## 商店本地验证
+
+在主仓库 `toolbox-v3` 根目录执行以下命令，导入已构建的本机候选包。多个索引作为参数一次传入，命令会替换开发商店的候选列表。
+
+```bash
+go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.0/index.json
+```
+
+重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/dev -disable file-diff` 停用已安装的开发副本，再测试商店版。
+
+- [x] 文件对比已独立提供图标、描述、入口及两个文件的选区声明，移除商店版且无开发版时所有入口消失。
+- [x] 本地验证真实包安装及卸载。双版本更新和异常回退通过模拟 HTTP 验证。
+- [ ] 正式发布远端验证和 Windows 真机验证待完成。
+
+### 文件对比资源
+
+Monaco Editor 及其工作线程随文件对比插件打包。修改 `diffui/vendor.js` 或升级依赖时，在 `diffui` 目录执行 `yarn install --frozen-lockfile` 和 `yarn build`，同步更新 `web` 中的构建产物和许可文件。日常 Go 构建无需安装 Node.js。
+
+## 阶段 5 · 轻量插件
+
+| 插件 | 类型 | 安装后的入口 |
+| --- | --- | --- |
+| ai-chat | 独立 MyGo 进程 | 功能中心或 `chat` |
+| web-search | search | 启用后添加搜索引擎 |
+| vscode | project | `code ` |
+| trae | project | `trae ` |
+| fork | project | `fork `，仅 Git 项目 |
+
+配置型插件的版本来自 manifest.json，打包时只压缩清单，两个平台都无需编译。原生插件版本仍来自 mygo.json。开发命令、安装和卸载方式相同。项目启动依赖本机安装对应工具。
+
+```bash
+go run ./cmd/dev web-search
+# 单独生成一个配置插件的候选包
+python3 -B scripts/package_plugin.py vscode/v0.1.0
+```
+
+- [x] 五个插件已生成本机候选包，验证安装、卸载及重装。AI 快问已测试 macOS 签名应用的窗口生命周期，配置插件已测试纯清单打包。
+- [ ] 待验证 Windows 真机、外部编辑器实际打开项目和 AI 快问登录态。
+
+## 阶段 6 · 复杂原生插件
+
+| 插件 ID | 插件负责 | 宿主负责 |
+| --- | --- | --- |
+| `image-compress` | 压缩、额度、队列、保存和独立配置 | 触发词、开关、选中文件 |
+| `translate` | 请求、取消、缓存和翻译浮窗 | 选区权限、服务配置与测试、全局快捷键 |
+| `screenshot` | 屏幕录制权限、屏幕捕获、截图覆盖层、标注和多张贴图 | 入口与开关（功能中心卡片、托盘项、快捷键）、收起翻译浮窗；宿主不保留内置实现 |
+
+开发时选择一个 ID 运行 `go run ./cmd/dev translate`。触发截图前请先保存临时贴图，热更新会重启进程。不要在终端参数或日志中传递真实凭据。图片压缩插件在用户数据目录保存 `compression.json`，卸载保留配置。
+
+```bash
+go work use ./plugins/image-compress ./plugins/translate ./plugins/screenshot
+go test -race ./plugins/image-compress ./plugins/translate ./plugins/screenshot
+TOOLBOX_TEST_OVERLAY=1 go test -count=1 -v ./plugins/screenshot
+python3 -B scripts/package_plugin.py image-compress/v0.1.0 --sign "Toolbox Local Dev"
+```
+
+- [x] 三个 0.1.0 候选包均已构建双平台产物，验证本地安装、卸载与重装。
+- [x] macOS 验证签名和管道通信。桌面测试使用合成图创建蒙层和两张贴图，检查取消与独立关闭，不读取屏幕或剪贴板。
+- [ ] Windows 真机、两端真实授权与多屏响应、外部翻译和 TinyPNG 联调待验收。
+
+## 阶段 8 · 插件开发者指南
+
+SDK 的协议、清单字段和权限说明见本仓库 `sdk/README.md`。下面是本仓库里的配套内容和打包时的检查。
+
+| 插件 | 声明的权限 | 用途 |
+| --- | --- | --- |
+| `ai-chat` | `network` | 加载内嵌的 DeepSeek 对话页 |
+| `file-diff` | `files` | 读取用户选择的两个文件 |
+| `image-compress` | `files`、`network` | 选择、拖放和保存图片；TinyPNG 云端压缩 |
+| `screenshot` | `screen`、`clipboard`、`files` | 截取屏幕和窗口列表；复制、保存 |
+| `translate` | `clipboard`、`network` | 复制译文；请求翻译服务 |
+| `example` 与配置型插件 | 无 | — |
+
+打包前 `scripts/package_plugin.py` 会调用 `scripts/check_permissions.py`：清单里的权限名必须是 SDK 定义的六项之一、不能重复、配置型插件不能声明；源码里出现的 `mygo.Clipboard`、`mygo.Dialog.Open/Save`、`DroppedFiles`、`UserHomeDir`、`net/http`、`netproxy`、`CapturePage`、`CGWindow*`、`screencapture`、`mygo.Shell`、`AXUIElement` 等调用，必须在清单里声明对应权限，否则打包失败。这项检查只覆盖常用接口，直接调用系统 API 的用法需要人工审核。
+
+```bash
+python3 -B -m unittest discover -s scripts
+python3 -B scripts/package_plugin.py translate/v0.1.0 --sign "Toolbox Local Dev"
+```
+
+新增或修改插件时的检查清单：
+
+1. 以 `plugins/example` 为模板，先声明 `id`、`name`、`keyword`、`apiVersion` 和实际用到的 `permissions`。
+2. 日志只写标准错误，不在命令行、日志或清单中写入选区、密钥、翻译配置等敏感内容。
+3. 宿主会清空环境变量，插件不能依赖宿主进程的代理、令牌或其他变量。
+4. 执行 `go test ./...`、`go tool mygo vet .` 和 `package_plugin.py`，再按「商店本地验证」导入开发版试用。
+
+- [x] 清单权限声明、打包前权限检查、SDK 文档与最小模板（`plugins/example`）。
+- [x] 宿主不校验插件签名（个人自用，只从官方索引安装），插件进程环境隔离，商店卡片在安装前展示权限。
+- [ ] 第三方插件保持关闭。开放前还需要确定签名与分发流程、提交审核规则，以及比声明和静态检查更强的隔离手段。

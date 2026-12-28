@@ -1,0 +1,11 @@
+{
+  "id": "vscode",
+  "name": "VS Code 快速打开",
+  "keyword": "code",
+  "description": "输入触发词和空格搜索项目",
+  "apiVersion": 1,
+  "type": "project",
+  "version": "0.1.0",
+  "label": "VS Code",
+  "gitOnly": false
+}

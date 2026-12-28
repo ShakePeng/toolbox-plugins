@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox Example",
+  "identifier": "com.example.toolbox.plugin.example",
+  "version": "0.1.0",
+  "out": "build"
+}

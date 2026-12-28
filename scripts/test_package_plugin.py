@@ -1,0 +1,102 @@
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+import json
+import hashlib
+from package_plugin import load, merge, package, PLATFORMS
+
+
+class PackageTest(unittest.TestCase):
+    def test_invalid_tag(self):
+        for value in ("../v1.0.0", "file-diff/v0.1.1", "example/v01.0.0", "example/v1"):
+            with self.assertRaises(ValueError):
+                load(value)
+
+    def test_merge(self):
+        old = {"id": "a", "version": "1.2.0"}
+        other = {"id": "b", "version": "1.0.0"}
+        index = {"plugins": [other, old]}
+        latest = dict(old, version="1.10.0")
+        self.assertEqual(merge(index, latest)["plugins"], [latest, other])
+        for value in (dict(old, version="1.1.0"), dict(old, name="覆盖")):
+            with self.assertRaises(ValueError):
+                merge(index, value)
+
+    def test_packaging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = os.getcwd()
+            self.addCleanup(os.chdir, cwd)
+            os.chdir(tmp)
+            root = Path("plugins/demo")
+            root.mkdir(parents=True)
+            (root / "manifest.json").write_text('{"id":"demo"}')
+            (root / "mygo.json").write_text('{"name":"Demo","version":"1.0.0"}')
+            Path("store").mkdir()
+            Path("store/index.json").write_text('{"plugins":[]}')
+            for platform, name in zip(PLATFORMS, ("Demo.app/Contents/MacOS/Demo", "Demo.exe")):
+                exe = root / "build" / platform / name
+                exe.parent.mkdir(parents=True)
+                exe.write_text("sample")
+            package("demo/v1.0.0", Path("out"))
+            entry = json.loads(Path("out/index.json").read_text())["plugins"][0]
+            for asset in entry["assets"].values():
+                archive = Path("out") / Path(asset["url"]).name
+                self.assertEqual(asset["sha256"], hashlib.sha256(archive.read_bytes()).hexdigest())
+                with ZipFile(archive) as z:
+                    self.assertEqual(z.read(asset["entry"]), b"sample")
+
+    def test_config_plugins(self):
+        for plugin in ("web-search", "vscode", "trae", "fork"):
+            with tempfile.TemporaryDirectory() as tmp:
+                package(plugin + "/v0.1.0", Path(tmp))
+                for platform in PLATFORMS:
+                    with ZipFile(Path(tmp) / f"{plugin}-0.1.0-{platform}.zip") as z:
+                        self.assertEqual(z.namelist(), ["manifest.json"])
+                        self.assertEqual(json.loads(z.read("manifest.json"))["id"], plugin)
+
+    def test_permissions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = os.getcwd()
+            self.addCleanup(os.chdir, cwd)
+            os.chdir(tmp)
+            root = Path("plugins/demo")
+            root.mkdir(parents=True)
+            (root / "main.go").write_text('package main\n\nimport _ "net/http"\n')
+            (root / "mygo.json").write_text('{"name":"Demo","version":"1.0.0"}')
+            (root / "manifest.json").write_text('{"id":"demo","permissions":["network"]}')
+            self.assertEqual(load("demo/v1.0.0")[0], root)
+            (root / "manifest.json").write_text('{"id":"demo","permissions":["files"]}')
+            with self.assertRaisesRegex(ValueError, "未声明的权限"):
+                load("demo/v1.0.0")
+            for bad in ('["shell"]', '["files","files"]', '"files"'):
+                (root / "manifest.json").write_text(f'{{"id":"demo","permissions":{bad}}}')
+                with self.assertRaisesRegex(ValueError, "权限声明无效"):
+                    load("demo/v1.0.0")
+
+
+class ReleaseIndexTest(unittest.TestCase):
+    def _candidate(self, tmp, version="1.0.0"):
+        path = Path(tmp) / f"candidate-{version}.json"
+        entry = {"id": "demo", "name": "示例", "keyword": "demo", "apiVersion": 1, "version": version,
+                 "assets": {}}
+        path.write_text(json.dumps({"plugins": [entry]}))
+        return path
+
+    def test_update(self):
+        from release_index import published, update
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp) / "index.json"
+            index.write_text(json.dumps({"plugins": [{"id": "other", "version": "0.1.0"}]}))
+            candidate = self._candidate(tmp)
+            data = update(candidate, index, "demo/v1.0.0")
+            self.assertEqual([p["id"] for p in data["plugins"]], ["demo", "other"])
+            self.assertEqual(json.loads(index.read_text()), data)
+            # 幂等：重复合并同一条目结果不变。
+            self.assertEqual(update(candidate, index, "demo/v1.0.0"), data)
+            with self.assertRaisesRegex(ValueError, "禁止降级"):
+                update(self._candidate(tmp, "0.9.0"), index, "demo/v0.9.0")
+            with self.assertRaisesRegex(ValueError, "不匹配"):
+                update(candidate, index, "demo/v2.0.0")
+            self.assertTrue(published(candidate, index, "demo/v1.0.0"))

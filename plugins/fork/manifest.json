@@ -1,0 +1,11 @@
+{
+  "id": "fork",
+  "name": "Fork 快速打开",
+  "keyword": "fork",
+  "description": "搜索并打开 Git 仓库",
+  "apiVersion": 1,
+  "type": "project",
+  "version": "0.1.0",
+  "label": "Fork",
+  "gitOnly": true
+}
