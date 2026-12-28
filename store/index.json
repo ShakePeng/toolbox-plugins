@@ -110,6 +110,7 @@
     },
     {
       "id": "screenshot",
+      "category": "image",
       "name": "截图标注",
       "keyword": "screenshot",
       "description": "框选、标注和贴图",
@@ -120,19 +121,19 @@
         "clipboard",
         "files"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Screenshot.app/Contents/MacOS/Toolbox Screenshot",
-          "size": 4180347,
-          "sha256": "23141db17e4b13530d42bed0d301ba6496741353c73dbbb9c6a20931f58fbeff",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.0/screenshot-0.1.0-darwin-arm64.zip"
+          "size": 4229507,
+          "sha256": "a690e957530c53f4b773d36fa6b289312451a8befc1dd26e6f5615275fbe5696",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.1/screenshot-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Screenshot.exe",
-          "size": 4612895,
-          "sha256": "07090437e8c0fb1566da707192c5f1b03073f98888d4c8e753f123a267a058d0",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.0/screenshot-0.1.0-windows-amd64.zip"
+          "size": 4687346,
+          "sha256": "f4989f6d6e1e1b2048d8fe590835f8ff43a669063bb4e56dfeccb20519c7345b",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.1/screenshot-0.1.1-windows-amd64.zip"
         }
       }
     },
