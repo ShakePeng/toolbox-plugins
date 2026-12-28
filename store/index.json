@@ -2,6 +2,7 @@
   "plugins": [
     {
       "id": "ai-chat",
+      "category": "ai",
       "name": "AI 快问",
       "keyword": "chat",
       "description": "打开内嵌的 DeepSeek 对话页面",
@@ -11,19 +12,19 @@
       "permissions": [
         "network"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox AI Chat.app/Contents/MacOS/Toolbox AI Chat",
-          "size": 2943349,
-          "sha256": "42ef2ed5ddd554b731fbf6da978162fbce69d37e9f706c36e0ae3a0615aee8ff",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.0/ai-chat-0.1.0-darwin-arm64.zip"
+          "size": 2992192,
+          "sha256": "8ef638204e1d2f5b35a8808f31716671d4a58ba1e6d00eabc40eaf8e4567467b",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.1/ai-chat-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox AI Chat.exe",
-          "size": 3179744,
-          "sha256": "e464d7e95744f3760422e03743d148fe5dbafed60a3deec423f12c6cb397942e",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.0/ai-chat-0.1.0-windows-amd64.zip"
+          "size": 3255440,
+          "sha256": "b75c5ab395b24ee065c05b827accfdae7fffc714eb10677d7eefcb9ad7c8f49c",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.1/ai-chat-0.1.1-windows-amd64.zip"
         }
       }
     },
