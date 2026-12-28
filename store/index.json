@@ -1,1 +1,31 @@
-{"plugins":[]}
+{
+  "plugins": [
+    {
+      "id": "file-diff",
+      "name": "文件对比",
+      "keyword": "diff",
+      "selectionCount": 2,
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<defs><linearGradient id=\"base\" x2=\"0\" y2=\"1\"><stop stop-color=\"#68d7ff\"/><stop offset=\"1\" stop-color=\"#1867de\"/></linearGradient></defs>\n<rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"15\" fill=\"url(#base)\"/>\n<path d=\"M11 17Q11 13 15 13H30V51H15Q11 51 11 47Z\" fill=\"#fff\"/>\n<path d=\"M34 13H49Q53 13 53 17V47Q53 51 49 51H34Z\" fill=\"#d5f4ff\"/>\n<path d=\"M16 32H25\" stroke=\"#ef5963\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M39 32H48M43.5 27.5V36.5\" stroke=\"#00ac80\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n</svg>",
+      "description": "对比两个文件或两段文本",
+      "apiVersion": 1,
+      "permissions": [
+        "files"
+      ],
+      "version": "0.1.0",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox File Diff.app/Contents/MacOS/Toolbox File Diff",
+          "size": 4726599,
+          "sha256": "3df8db94ec096dcf856a81198a1fab273ee9b3d2485480aef8447e2f979b8251",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.0/file-diff-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox File Diff.exe",
+          "size": 5057615,
+          "sha256": "9a4505ad8f3658f83e5572a6f839b61d636ec6ed86f61046189006acce81c6cf",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.0/file-diff-0.1.0-windows-amd64.zip"
+        }
+      }
+    }
+  ]
+}
