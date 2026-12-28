@@ -83,6 +83,7 @@
     },
     {
       "id": "image-compress",
+      "category": "image",
       "name": "图片压缩",
       "keyword": "tiny",
       "description": "批量本地或 TinyPNG 压缩",
@@ -92,19 +93,19 @@
         "files",
         "network"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Tiny.app/Contents/MacOS/Toolbox Tiny",
-          "size": 6094684,
-          "sha256": "4cd0e61b2874e173197eee0693985c0f29a1817950e0777812fd1c9945ba7781",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.0/image-compress-0.1.0-darwin-arm64.zip"
+          "size": 6146837,
+          "sha256": "cc4df10001679da46115c851e41c716b04346b95ae6ce2d2ca0280cfa3104496",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.1/image-compress-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Tiny.exe",
-          "size": 6775748,
-          "sha256": "fdd240c2dfea2674431a91bd30bb2c7ee88ff6382aa0fa8924df9d6ebcf79566",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.0/image-compress-0.1.0-windows-amd64.zip"
+          "size": 6852880,
+          "sha256": "9615f2e6c7d728511816498937af7b448c2cc6cd71e4081fa5a5503e2d5cf8e2",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.1/image-compress-0.1.1-windows-amd64.zip"
         }
       }
     },
