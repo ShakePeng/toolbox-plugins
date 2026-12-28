@@ -1,0 +1,31 @@
+README.md
+  s_636898b10d4d79::t_e8401cfa5b6b33 166
+sdk/manifest.go
+  s_fb9f4aae135b58::t_c7d6034f1fc2b7 63-65,98-100
+sdk/README.md
+  s_fb9f4aae135b58::t_c7d6034f1fc2b7 37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d1a890342b285ddee191690b393060ce2751b6c8",
+  "prompts": {},
+  "sessions": {
+    "s_636898b10d4d79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cd9d990-5609-4386-98d1-bde00b21afee",
+        "model": "unknown"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    },
+    "s_fb9f4aae135b58": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2518aa47-64c0-4f1c-870a-ffd7f3f2ed15",
+        "model": "workbuddy/deepseek-v4.1-flash"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
