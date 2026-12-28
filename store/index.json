@@ -160,6 +160,33 @@
       }
     },
     {
+      "id": "translate",
+      "name": "划词翻译",
+      "keyword": "translate",
+      "description": "翻译选区或剪贴板文字",
+      "apiVersion": 1,
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 19 80 80\">\n  <defs>\n    <linearGradient id=\"rim\" x1=\".5\" y1=\"0\" x2=\".5\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".95\"/>\n      <stop offset=\".333333\" stop-color=\"#ffffff\" stop-opacity=\".1\"/>\n      <stop offset=\".666667\" stop-color=\"#ffffff\" stop-opacity=\".02\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".55\"/>\n    </linearGradient>\n    <radialGradient id=\"gloss\" cx=\".28\" cy=\".04\" r=\".75\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".52\"/>\n      <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\".12\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"front\" x1=\"0.25\" y1=\"0\" x2=\"0.7\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#96daff\"/>\n      <stop offset=\".33\" stop-color=\"#529cff\"/>\n      <stop offset=\".67\" stop-color=\"#2e6af5\"/>\n      <stop offset=\"1\" stop-color=\"#163bc5\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"23\" y=\"24\" width=\"70\" height=\"70\" rx=\"17\" fill=\"url(#front)\" stroke=\"url(#rim)\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"25\" width=\"68\" height=\"68\" rx=\"16\" fill=\"url(#gloss)\"/>\n  <path d=\"M48 37v6M34 44h28M56 45c-2 10-9 18-21 23M40 49c2 7 7 12 15 16M56 80l11-27h2l11 27M61 71h14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n",
+      "permissions": [
+        "clipboard",
+        "network"
+      ],
+      "version": "0.1.0",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
+          "size": 4884100,
+          "sha256": "2046e6c284005a0e3104083c4d761c8fd139fea9d6fb5910a4da1d63590086c1",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.0/translate-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Translate.exe",
+          "size": 5316438,
+          "sha256": "b820e08425cd9adb4116803b9e754e66bc65014d5660439d2ba6d4360eb8cd83",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.0/translate-0.1.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
       "id": "vscode",
       "name": "VS Code 快速打开",
       "keyword": "code",
