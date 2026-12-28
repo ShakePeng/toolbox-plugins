@@ -1,0 +1,19 @@
+.github/workflows/package.yml
+  s_fb9f4aae135b58::t_9eafe137a05811 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a3059d08c6a387521a2be50a1d449231e03daf44",
+  "prompts": {},
+  "sessions": {
+    "s_fb9f4aae135b58": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2518aa47-64c0-4f1c-870a-ffd7f3f2ed15",
+        "model": "workbuddy/deepseek-v4.1-flash"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
