@@ -6,6 +6,32 @@
 
 在 `manifest.json` 中用单个 `category` 声明主要用途，例如 `"category": "productivity"`。分类 ID、中文名称及顺序统一维护在 [SDK 分类表](sdk/categories.json)，打包时拒绝自定义值和多选。旧清单可省略，宿主按已知 ID 兼容归类，其余归入「其他」。快速打开项目归效率工具，文件对比归开发工具。
 
+## 插件日志
+
+通过本地工作区引用当前 SDK 后可直接调用：
+
+```go
+sdk.Debug("准备打开窗口")
+sdk.Info("压缩完成", "durationMs", 320, "fileCount", 3)
+sdk.Warn("响应较慢", "durationMs", 3200)
+sdk.Error("请求失败", "errorCode", "TIMEOUT")
+```
+
+SDK 按行向 stderr 输出 JSON，stdout 仅供协议使用。开发模式启用 DEBUG，正式版默认 INFO。字段使用简单标量，宿主按实际插件 ID 保存到日志目录下的 `plugins/<id>.log`。基础过滤无法识别所有敏感内容，不要记录选区、正文、剪贴板、原始请求、路径、密钥或凭据。旧版 SDK 需切换到本地工作区或升级到包含日志接口的版本。
+
+### 调用追踪
+
+`sdk.Serve` 自动接收或补齐 `traceId`，记录命令耗时和失败，跳过成功的状态轮询。命令内优先用 `c.Logger()`，后台任务只传 logger 或 TraceID，避免保存含有用户数据的命令。主线程回调要单独保护，例如：
+
+```go
+mygo.RunOnMain(func() {
+    defer c.Recover(&reply)
+    c.Logger().Info("窗口已就绪")
+})
+```
+
+`Recover` 仅保护当前协程。异步任务应在自身的 defer 中捕获异常，用 `sdk.LogPanic(logger, "阶段名")` 记录堆栈，并正常结束任务和清理状态。不要把 panic 原文、请求体或文件路径放入日志。
+
 ## 本地联调
 
 1. 在主程序仓库执行 `bash scripts/dev.sh` 启动 macOS 开发版。正式版与开发版双开时各有一个托盘图标。开发版默认没有全局快捷键，右键托盘选择「打开启动器」。

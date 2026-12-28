@@ -11,7 +11,7 @@ from package_plugin import load, merge, package, PLATFORMS
 
 class PackageTest(unittest.TestCase):
     def test_invalid_tag(self):
-        for value in ("../v1.0.0", "file-diff/v0.1.1", "example/v01.0.0", "example/v1"):
+        for value in ("../v1.0.0", "file-diff/v1.0", "example/v01.0.0", "example/v1"):
             with self.assertRaises(ValueError):
                 load(value)
 
@@ -55,11 +55,12 @@ class PackageTest(unittest.TestCase):
                 shutil.copyfile(source, root / "manifest.json")
                 Path("store").mkdir()
                 Path("store/index.json").write_text('{"plugins":[]}')
-                package(plugin + "/v0.1.0", Path(tmp))
+                version = json.loads(source.read_text())["version"]
+                package(f"{plugin}/v{version}", Path(tmp))
                 entry = json.loads(Path("index.json").read_text())["plugins"][0]
                 self.assertEqual(entry["category"], "search" if plugin == "web-search" else "productivity")
                 for platform in PLATFORMS:
-                    with ZipFile(Path(tmp) / f"{plugin}-0.1.0-{platform}.zip") as z:
+                    with ZipFile(Path(tmp) / f"{plugin}-{version}-{platform}.zip") as z:
                         self.assertEqual(z.namelist(), ["manifest.json"])
                         self.assertEqual(json.loads(z.read("manifest.json"))["id"], plugin)
 
