@@ -1,0 +1,65 @@
+cmd/toolbox-plugin/main.go
+  s_636898b10d4d79::t_7668595cdc5538 384
+  s_636898b10d4d79::t_0bbc2b963fdcb0 590,595-597
+  s_636898b10d4d79::t_16da3d40b86129 313
+  s_636898b10d4d79::t_0b2fba54cc6e40 1-93,95,97-312,314-383,385-473,475-476,478,489-494,496,501-565,574-589,591-594,598-669
+  s_636898b10d4d79::t_f4f83256a3a59b 495,497-500
+  s_636898b10d4d79::t_912bb81c469fcf 566-573
+  s_636898b10d4d79::t_bc162f556c7f20 94,96
+  s_636898b10d4d79::t_f20f8a534e81bf 474,477,479-488
+cmd/toolbox-plugin/main_test.go
+  s_636898b10d4d79::t_c28bf2862dc284 1-69,71-125
+  s_636898b10d4d79::t_20ee735b310ff5 70
+.github/workflows/package.yml
+  s_636898b10d4d79::t_f3da1020d186c7 40,42
+.gitignore
+  s_636898b10d4d79::t_3ac84648dd1e05 17
+README.md
+  s_636898b10d4d79::t_15d513d724b420 3,8-9,11,13-30,37-38,92,115,131
+go.mod
+  s_636898b10d4d79::t_a8f8bfa511ab24 6
+plugins/ai-chat/go.mod
+  s_636898b10d4d79::t_d5b1e9f9dad107 8
+plugins/ai-chat/main.go
+  s_636898b10d4d79::t_3d6f1998273246 4
+plugins/example/go.mod
+  s_636898b10d4d79::t_6c2bfe9adee2c0 8
+plugins/example/main.go
+  s_636898b10d4d79::t_bbc4fba54808d2 8
+plugins/file-diff/go.mod
+  s_636898b10d4d79::t_1732f8a5404181 8
+plugins/file-diff/main.go
+  s_636898b10d4d79::t_01ebb4805bc64c 16
+plugins/image-compress/go.mod
+  s_636898b10d4d79::t_dccac044bd7154 8
+plugins/image-compress/main.go
+  s_636898b10d4d79::t_82ff96c3f8290d 5
+plugins/screenshot/go.mod
+  s_636898b10d4d79::t_711143d3a9da8f 8
+plugins/screenshot/main.go
+  s_636898b10d4d79::t_7051055ec6a36d 4
+plugins/translate/go.mod
+  s_636898b10d4d79::t_7e5742e30527ce 8
+plugins/translate/main.go
+  s_636898b10d4d79::t_30e9ee72a37687 5
+sdk/README.md
+  s_636898b10d4d79::t_a097bb0a181a52 3,66,69-72,75
+sdk/go.mod
+  s_636898b10d4d79::t_db274c4e635486 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "2638b66f2c2dcff1e6abd67993405dfbe54692a4",
+  "prompts": {},
+  "sessions": {
+    "s_636898b10d4d79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cd9d990-5609-4386-98d1-bde00b21afee",
+        "model": "workbuddy/deepseek-v4.1-flash"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
