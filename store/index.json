@@ -107,6 +107,34 @@
       }
     },
     {
+      "id": "screenshot",
+      "name": "截图标注",
+      "keyword": "screenshot",
+      "description": "框选、标注和贴图",
+      "apiVersion": 1,
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 19 80 80\">\n  <defs>\n    <linearGradient id=\"rim\" x1=\".5\" y1=\"0\" x2=\".5\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".95\"/>\n      <stop offset=\".333333\" stop-color=\"#ffffff\" stop-opacity=\".1\"/>\n      <stop offset=\".666667\" stop-color=\"#ffffff\" stop-opacity=\".02\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".55\"/>\n    </linearGradient>\n    <radialGradient id=\"gloss\" cx=\".28\" cy=\".04\" r=\".75\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".52\"/>\n      <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\".12\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"front\" x1=\"0.25\" y1=\"0\" x2=\"0.7\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffce88\"/>\n      <stop offset=\".33\" stop-color=\"#ff9057\"/>\n      <stop offset=\".67\" stop-color=\"#ff5538\"/>\n      <stop offset=\"1\" stop-color=\"#e5223c\"/>\n    </linearGradient>\n    <linearGradient id=\"white\" x1=\"0.25\" y1=\"0\" x2=\"0.7\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\"/>\n      <stop offset=\"0.5\" stop-color=\"#ffffff\"/>\n      <stop offset=\"1\" stop-color=\"#ffdbca\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"23\" y=\"24\" width=\"70\" height=\"70\" rx=\"17\" fill=\"url(#front)\" stroke=\"url(#rim)\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"25\" width=\"68\" height=\"68\" rx=\"16\" fill=\"url(#gloss)\"/>\n  <path d=\"M50 39h-7a5 5 0 0 0-5 5v7m28-12h7a5 5 0 0 1 5 5v7M38 67v7a5 5 0 0 0 5 5h7m16 0h7a5 5 0 0 0 5-5v-7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <circle cx=\"58\" cy=\"59\" r=\"9\" fill=\"url(#white)\"/>\n</svg>\n",
+      "permissions": [
+        "screen",
+        "clipboard",
+        "files"
+      ],
+      "version": "0.1.0",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Screenshot.app/Contents/MacOS/Toolbox Screenshot",
+          "size": 4180347,
+          "sha256": "23141db17e4b13530d42bed0d301ba6496741353c73dbbb9c6a20931f58fbeff",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.0/screenshot-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Screenshot.exe",
+          "size": 4612895,
+          "sha256": "07090437e8c0fb1566da707192c5f1b03073f98888d4c8e753f123a267a058d0",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.0/screenshot-0.1.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
       "id": "trae",
       "name": "Trae 快速打开",
       "keyword": "trae",
