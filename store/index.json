@@ -105,6 +105,31 @@
       }
     },
     {
+      "id": "vscode",
+      "name": "VS Code 快速打开",
+      "keyword": "code",
+      "description": "输入触发词和空格搜索项目",
+      "apiVersion": 1,
+      "type": "project",
+      "version": "0.1.0",
+      "label": "VS Code",
+      "gitOnly": false,
+      "assets": {
+        "darwin-arm64": {
+          "entry": "manifest.json",
+          "size": 302,
+          "sha256": "60e51ed187a707aa6b9fd097ac292ae7b0db69fe4eb2fce4e487bc7879f2511f",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.1.0/vscode-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "manifest.json",
+          "size": 302,
+          "sha256": "60e51ed187a707aa6b9fd097ac292ae7b0db69fe4eb2fce4e487bc7879f2511f",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.1.0/vscode-0.1.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
       "id": "web-search",
       "name": "网页搜索",
       "keyword": "web",
