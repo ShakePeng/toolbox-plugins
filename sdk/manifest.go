@@ -60,7 +60,9 @@ type Manifest struct {
 	ID             string         `json:"id"`
 	Name           string         `json:"name"`
 	Keyword        string         `json:"keyword"`
-	APIVersion     int            `json:"apiVersion"`
+	// Hotkey 是插件建议的全局快捷键，宿主安装后可让用户覆盖或清除。
+	Hotkey     string `json:"hotkey,omitempty"`
+	APIVersion int    `json:"apiVersion"`
 	// Author 是插件作者或发布方名称，最长 64 个字符。
 	Author string `json:"author,omitempty"`
 	// Permissions 是插件使用的权限，必须全部在 Permissions 中。
@@ -93,6 +95,9 @@ func (m Manifest) Validate() error {
 	}
 	if utf8.RuneCountInString(m.Keyword) < 2 || strings.IndexFunc(m.Keyword, unicode.IsSpace) >= 0 {
 		return errors.New("触发词至少两个字符且不能包含空白")
+	}
+	if m.Hotkey != "" && (utf8.RuneCountInString(m.Hotkey) > 64 || strings.IndexFunc(m.Hotkey, unicode.IsSpace) >= 0) {
+		return errors.New("快捷键长度不能超过 64 且不能包含空白")
 	}
 	if utf8.RuneCountInString(m.Author) > 64 {
 		return errors.New("插件作者名称过长")

@@ -163,7 +163,7 @@ python3 -B scripts/package_plugin.py translate/v0.1.0 --sign "Toolbox Local Dev"
 
 新增或修改插件时的检查清单：
 
-1. 以 `plugins/example` 为模板，先声明 `id`、`name`、`keyword`、`apiVersion` 和实际用到的 `permissions`。
+1. 以 `plugins/example` 为模板，先声明 `id`、`name`、`keyword`、`apiVersion` 和实际用到的 `permissions`；可选 `hotkey` 声明默认全局快捷键。
 2. 日志只写标准错误，不在命令行、日志或清单中写入选区、密钥、翻译配置等敏感内容。
 3. 宿主会清空环境变量，插件不能依赖宿主进程的代理、令牌或其他变量。
 4. 执行 `go test ./...`、`go tool mygo vet .` 和 `package_plugin.py`，再按「商店本地验证」导入开发版试用。
