@@ -88,7 +88,7 @@ jobs:
       - name: 合并正式商店索引
         if: steps.state.outputs.skip != 'true'
         run: |
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 12); do
             git -C index-repo fetch --depth 1 origin main
             git -C index-repo reset --hard FETCH_HEAD
             python3 -B index-repo/scripts/release_index.py candidate/index.json index-repo/store/index.json "$PLUGIN_TAG"
@@ -102,7 +102,8 @@ jobs:
               exit 0
             fi
             echo "第 $attempt 次推送索引冲突，重试"
-            sleep $((attempt * 5))
+            # 随机退避，避免多个并行发布同时重试再次撞车
+            sleep $((RANDOM % 6 + 3))
           done
           echo "商店索引更新失败；Release 已创建，请删除该 Release 后重跑" >&2
           exit 1
