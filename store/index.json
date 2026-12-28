@@ -163,6 +163,7 @@
     },
     {
       "id": "translate",
+      "category": "productivity",
       "name": "划词翻译",
       "keyword": "translate",
       "description": "翻译选区或剪贴板文字",
@@ -172,19 +173,19 @@
         "clipboard",
         "network"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
-          "size": 4884100,
-          "sha256": "2046e6c284005a0e3104083c4d761c8fd139fea9d6fb5910a4da1d63590086c1",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.0/translate-0.1.0-darwin-arm64.zip"
+          "size": 4934194,
+          "sha256": "06acc0d879837de7b189e8121779176242df4e0e3f30c6a036720831bed8b830",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.1/translate-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Translate.exe",
-          "size": 5316438,
-          "sha256": "b820e08425cd9adb4116803b9e754e66bc65014d5660439d2ba6d4360eb8cd83",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.0/translate-0.1.0-windows-amd64.zip"
+          "size": 5394656,
+          "sha256": "c5741e05976d122aff09d14f6c60fb7b567fb91e992f85ab682f11b3df69ba00",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.1/translate-0.1.1-windows-amd64.zip"
         }
       }
     },
