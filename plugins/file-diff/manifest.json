@@ -1,5 +1,6 @@
 {
   "id": "file-diff",
+  "category": "developer",
   "name": "文件对比",
   "keyword": "diff",
   "selectionCount": 2,

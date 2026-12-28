@@ -1,5 +1,6 @@
 {
   "id": "ai-chat",
+  "category": "ai",
   "name": "AI 快问",
   "keyword": "chat",
   "description": "打开内嵌的 DeepSeek 对话页面",

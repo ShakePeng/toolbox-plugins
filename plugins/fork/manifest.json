@@ -1,5 +1,6 @@
 {
   "id": "fork",
+  "category": "productivity",
   "name": "Fork 快速打开",
   "keyword": "fork",
   "description": "搜索并打开 Git 仓库",

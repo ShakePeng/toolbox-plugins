@@ -1,5 +1,6 @@
 {
   "id": "translate",
+  "category": "productivity",
   "name": "划词翻译",
   "keyword": "translate",
   "description": "翻译选区或剪贴板文字",

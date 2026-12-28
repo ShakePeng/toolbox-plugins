@@ -1,5 +1,6 @@
 {
   "id": "image-compress",
+  "category": "image",
   "name": "图片压缩",
   "keyword": "tiny",
   "description": "批量本地或 TinyPNG 压缩",

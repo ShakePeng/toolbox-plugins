@@ -1,4 +1,5 @@
-import os
+from contextlib import chdir
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,10 +26,7 @@ class PackageTest(unittest.TestCase):
                 merge(index, value)
 
     def test_packaging(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            cwd = os.getcwd()
-            self.addCleanup(os.chdir, cwd)
-            os.chdir(tmp)
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
             root = Path("plugins/demo")
             root.mkdir(parents=True)
             (root / "manifest.json").write_text('{"id":"demo"}')
@@ -49,18 +47,33 @@ class PackageTest(unittest.TestCase):
 
     def test_config_plugins(self):
         for plugin in ("web-search", "vscode", "trae", "fork"):
-            with tempfile.TemporaryDirectory() as tmp:
+            source = Path("plugins", plugin, "manifest.json").resolve()
+            with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+                # 使用独立索引，避免与已发布版本冲突。
+                root = Path("plugins", plugin)
+                root.mkdir(parents=True)
+                shutil.copyfile(source, root / "manifest.json")
+                Path("store").mkdir()
+                Path("store/index.json").write_text('{"plugins":[]}')
                 package(plugin + "/v0.1.0", Path(tmp))
+                entry = json.loads(Path("index.json").read_text())["plugins"][0]
+                self.assertEqual(entry["category"], "search" if plugin == "web-search" else "productivity")
                 for platform in PLATFORMS:
                     with ZipFile(Path(tmp) / f"{plugin}-0.1.0-{platform}.zip") as z:
                         self.assertEqual(z.namelist(), ["manifest.json"])
                         self.assertEqual(json.loads(z.read("manifest.json"))["id"], plugin)
 
+    def test_invalid_category(self):
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            root = Path("plugins/demo")
+            root.mkdir(parents=True)
+            for category in ("custom", ["ai", "image"], "", None):
+                (root / "manifest.json").write_text(json.dumps({"category": category}))
+                with self.assertRaisesRegex(ValueError, "插件分类无效"):
+                    load("demo/v1.0.0")
+
     def test_permissions(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            cwd = os.getcwd()
-            self.addCleanup(os.chdir, cwd)
-            os.chdir(tmp)
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
             root = Path("plugins/demo")
             root.mkdir(parents=True)
             (root / "main.go").write_text('package main\n\nimport _ "net/http"\n')

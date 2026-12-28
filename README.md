@@ -2,6 +2,10 @@
 
 使用 Go 1.27.3。SDK 是仓库内 `sdk/` 目录的独立模块 `github.com/ShakePeng/toolbox-plugins/sdk`，以 `sdk/vX.Y.Z` tag 发布；主程序仓库 `toolbox-v3/sdk` 有改动时同步复制过来。
 
+## 插件分类
+
+在 `manifest.json` 中用单个 `category` 声明主要用途，例如 `"category": "productivity"`。分类 ID、中文名称及顺序统一维护在 [SDK 分类表](sdk/categories.json)，打包时拒绝自定义值和多选。旧清单可省略，宿主按已知 ID 兼容归类，其余归入「其他」。快速打开项目归效率工具，文件对比归开发工具。
+
 ## 本地联调
 
 1. 在主程序仓库执行 `bash scripts/dev.sh` 启动 macOS 开发版。正式版与开发版双开时各有一个托盘图标。开发版默认没有全局快捷键，右键托盘选择「打开启动器」。

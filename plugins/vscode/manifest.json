@@ -1,5 +1,6 @@
 {
   "id": "vscode",
+  "category": "productivity",
   "name": "VS Code 快速打开",
   "keyword": "code",
   "description": "输入触发词和空格搜索项目",

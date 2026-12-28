@@ -1,5 +1,6 @@
 {
   "id": "web-search",
+  "category": "search",
   "name": "网页搜索",
   "keyword": "web",
   "description": "用触发词切换搜索引擎",

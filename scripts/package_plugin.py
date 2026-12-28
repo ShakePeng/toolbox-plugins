@@ -23,6 +23,11 @@ def load(tag):
     plugin, version = match.groups()
     root = Path("plugins") / plugin
     manifest = json.loads((root / "manifest.json").read_text())
+    categories = Path(__file__).resolve().parents[1] / "sdk" / "categories.json"
+    if "category" in manifest and manifest["category"] not in [
+        c["id"] for c in json.loads(categories.read_text(encoding="utf-8"))
+    ]:
+        raise ValueError("插件分类无效，请使用 SDK 预定义分类")
     check_permissions(manifest, root)
     if manifest.get("type") in ("search", "project"):
         if manifest["id"] != plugin or manifest["version"] != version:

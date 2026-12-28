@@ -1,5 +1,6 @@
 {
   "id": "screenshot",
+  "category": "image",
   "name": "截图标注",
   "keyword": "screenshot",
   "description": "框选、标注和贴图",
