@@ -1,0 +1,299 @@
+scripts/check_permissions.py
+  s_636898b10d4d79::t_1358898bcc2bdb 1-8,10-46
+  s_636898b10d4d79::t_44165f023a2026 9
+scripts/test_package_plugin.py
+  s_636898b10d4d79::t_723bf0d8ea65cb 28-33,35,58-76
+  s_636898b10d4d79::t_626a42ca5fe0d6 80-102
+  s_636898b10d4d79::t_3f82ccbff5f01a 25-27
+  s_636898b10d4d79::t_7f9a32e0dccd6f 34
+  s_636898b10d4d79::t_40c45aa415e0ff 36-38,55-57
+  s_636898b10d4d79::t_452709e27cecb2 77-79
+  s_636898b10d4d79::t_019bc8ac22a429 1-24,39-54
+cmd/dev/main.go
+  s_636898b10d4d79::t_d269567d4f4237 128
+  s_636898b10d4d79::t_31094db8bfda31 110
+  s_636898b10d4d79::t_16b4d55a97f564 107-109
+  s_636898b10d4d79::t_3846caaf81d5b1 111-113,125-127
+  s_636898b10d4d79::t_00a7a73db4b7ad 129-131
+  s_636898b10d4d79::t_bfdac9f3e4376d 1-106,114-124,132-293
+README.md
+  s_636898b10d4d79::t_c6d6c02abdb0f1 112
+  s_636898b10d4d79::t_2be455718b969a 129
+  s_636898b10d4d79::t_6ce32cbcf49df9 3
+  s_636898b10d4d79::t_0759ec31dee309 42,47,54,58,62
+  s_636898b10d4d79::t_a47939dd351d68 20-21
+  s_636898b10d4d79::t_e986e0462e87e1 69
+  s_636898b10d4d79::t_cb323808be0534 155-156
+  s_636898b10d4d79::t_fef4925f8c35d2 75
+  s_636898b10d4d79::t_f65a8a0f65a26a 79
+  s_636898b10d4d79::t_0db86337c77bb1 19,26,34,37,43-46,48-53,55-57,59-61,63-64,71,73,97,101,116,121,142,145
+  s_636898b10d4d79::t_d2e7a11739f057 1-2
+  s_636898b10d4d79::t_6de5a8f34ea564 4-6,16-18
+  s_636898b10d4d79::t_291227f47f8606 22-25
+  s_636898b10d4d79::t_a9020cdbbf19a8 27-29,31-33
+  s_636898b10d4d79::t_a537aff1f6ec1f 35-36
+  s_636898b10d4d79::t_7606d7d4c4a46d 38-41
+  s_636898b10d4d79::t_2cd16099a83a0c 65-68
+  s_636898b10d4d79::t_748ef4f8491bc0 70
+  s_636898b10d4d79::t_2406c6e5f72042 72
+  s_636898b10d4d79::t_1d0e8950d1eec4 74
+  s_636898b10d4d79::t_762d5d03d34911 76-78
+  s_636898b10d4d79::t_dda21ee0562296 80-82,94-96
+  s_636898b10d4d79::t_edff6d37009277 98-100
+  s_636898b10d4d79::t_2364fe03e8110d 102-104,109-111
+  s_636898b10d4d79::t_1b08f48d4580a2 113-115
+  s_636898b10d4d79::t_644e7c5ff133e1 117-120
+  s_636898b10d4d79::t_4e8e65bd6f06d4 122-124,126-128
+  s_636898b10d4d79::t_0ddf12d601d858 130-132,139-141
+  s_636898b10d4d79::t_9433795d85bfdb 143-144
+  s_636898b10d4d79::t_461f3f94ec0fe1 146-148,152-154
+  s_636898b10d4d79::t_5bbd9ae318990e 7-15,30,83-93,105-108,125,133-138,149-151
+.github/workflows/package.yml
+  s_636898b10d4d79::t_ed73fd39dbfc08 40-42
+  s_636898b10d4d79::t_56d62352a6aa83 1-36,45-108
+  s_636898b10d4d79::t_4666d6767fa44f 37-39
+  s_636898b10d4d79::t_073c62767999b4 43-44
+scripts/package_plugin.py
+  s_636898b10d4d79::t_523f05f90e5666 10-11
+  s_636898b10d4d79::t_88d7e2820847f4 23
+  s_636898b10d4d79::t_e888a66b263cd0 7-9
+  s_636898b10d4d79::t_6c3dd56d0d510c 12-14,20-22
+  s_636898b10d4d79::t_e54e53945b524d 24-26
+  s_636898b10d4d79::t_20f54f62b09ddc 1-6,15-19,27-95
+scripts/release_index.py
+  s_636898b10d4d79::t_952b26430c9dd4 2-8,10-13,15-17,29-35,42
+  s_636898b10d4d79::t_e072c7b4d662ac 23-26,36-40,43-45
+  s_636898b10d4d79::t_00a94fa5167559 1,9,14,18-22,27-28,41
+go.mod
+  s_636898b10d4d79::t_0ae0a9c4023e82 12
+  s_636898b10d4d79::t_7677bff3f4e376 9-11
+  s_636898b10d4d79::t_9ad6ff0b43fdec 1-8
+.gitignore
+  s_47b2f6a5f0e489::t_b3759eb129dc6b 1-16
+go.sum
+  s_47b2f6a5f0e489::t_e6e194d8d48ddb 1-4
+plugins/ai-chat/go.mod
+  s_47b2f6a5f0e489::t_a35fa7b2a90bde 1-18
+plugins/ai-chat/go.sum
+  s_47b2f6a5f0e489::t_f283fc3b0a02fc 1-14
+plugins/ai-chat/main.go
+  s_47b2f6a5f0e489::t_bbdfee2653999f 1-69
+plugins/ai-chat/manifest.json
+  s_636898b10d4d79::t_9b5feeb848170c 1-12
+plugins/ai-chat/mygo.json
+  s_47b2f6a5f0e489::t_8f6b424cf6ff5c 1-6
+plugins/example/go.mod
+  s_47b2f6a5f0e489::t_8fd439f74364f1 1-18
+plugins/example/go.sum
+  s_47b2f6a5f0e489::t_f27ccd5940e174 1-14
+plugins/example/main.go
+  s_47b2f6a5f0e489::t_6ef46aefc43653 1-66
+plugins/example/manifest.json
+  s_47b2f6a5f0e489::t_8098a76151d4c9 1-6
+plugins/example/mygo.json
+  s_47b2f6a5f0e489::t_6c8edbed9e510a 1-6
+plugins/file-diff/diffui/build.mjs
+  s_47b2f6a5f0e489::t_e86ecb2f8960ad 1-7
+plugins/file-diff/diffui/package.json
+  s_47b2f6a5f0e489::t_9090618b84ea02 1-10
+plugins/file-diff/diffui/vendor.js
+  s_47b2f6a5f0e489::t_04fac948947867 1-18
+plugins/file-diff/diffui/web/LICENSE
+  s_47b2f6a5f0e489::t_9ed62d3bb1af56 1-21
+plugins/file-diff/diffui/web/ThirdPartyNotices.txt
+  s_47b2f6a5f0e489::t_a88dd2c56476d4 1-448
+plugins/file-diff/diffui/web/diff.js
+  s_47b2f6a5f0e489::t_395bd9473f8668 1-195
+plugins/file-diff/diffui/web/index.html
+  s_47b2f6a5f0e489::t_c59ac3ffd76b51 1-39
+plugins/file-diff/diffui/web/monaco.css
+  s_47b2f6a5f0e489::t_e46f7253eb4514 1
+plugins/file-diff/diffui/web/monaco.js
+  s_47b2f6a5f0e489::t_21e8cdb02d8d3c 1-794
+plugins/file-diff/diffui/web/style.css
+  s_47b2f6a5f0e489::t_96b9cc596e1e12 1-38
+plugins/file-diff/diffui/yarn.lock
+  s_47b2f6a5f0e489::t_ba14409b93a227 1-170
+plugins/file-diff/file_diff_test.go
+  s_47b2f6a5f0e489::t_a36d1894a2efbe 1-49
+plugins/file-diff/go.mod
+  s_47b2f6a5f0e489::t_e4ae8ee36eb0e6 1-18
+plugins/file-diff/go.sum
+  s_47b2f6a5f0e489::t_7879db8fe930aa 1-14
+plugins/file-diff/main.go
+  s_47b2f6a5f0e489::t_aafd919b7e813a 1-178
+plugins/file-diff/manifest.json
+  s_636898b10d4d79::t_39b2f3adac092e 1-12
+plugins/file-diff/mygo.json
+  s_47b2f6a5f0e489::t_3854c2eccda01f 1-6
+plugins/fork/manifest.json
+  s_47b2f6a5f0e489::t_10adf7712a0842 1-11
+plugins/image-compress/client.go
+  s_47b2f6a5f0e489::t_4ee2e2498ffa52 1-15
+plugins/image-compress/go.mod
+  s_47b2f6a5f0e489::t_464c8d5d49bba8 1-20
+plugins/image-compress/go.sum
+  s_47b2f6a5f0e489::t_7a5a0f2335df9b 1-22
+plugins/image-compress/icons.go
+  s_47b2f6a5f0e489::t_539b67a32ed10f 1-80
+plugins/image-compress/image_compress.go
+  s_47b2f6a5f0e489::t_74a44a17d5a716 1-85
+plugins/image-compress/image_compress_local.go
+  s_47b2f6a5f0e489::t_2508f26dd99fb5 1-166
+plugins/image-compress/image_compress_quantize.go
+  s_47b2f6a5f0e489::t_d633550bae2e52 1-230
+plugins/image-compress/image_compress_save.go
+  s_47b2f6a5f0e489::t_a488d1d0667f9d 1-207
+plugins/image-compress/image_compress_save_test.go
+  s_47b2f6a5f0e489::t_624c80318b65e5 1-140
+plugins/image-compress/image_compress_test.go
+  s_47b2f6a5f0e489::t_9322af6d05d465 1-264
+plugins/image-compress/image_compress_tinypng.go
+  s_47b2f6a5f0e489::t_54523299939fca 1-320
+plugins/image-compress/image_compress_tinypng_test.go
+  s_47b2f6a5f0e489::t_483ecab265d480 1-270
+plugins/image-compress/image_compress_window.go
+  s_47b2f6a5f0e489::t_08f60fc392b444 1-1287
+plugins/image-compress/image_compress_window_test.go
+  s_47b2f6a5f0e489::t_fa942407752865 1-682
+plugins/image-compress/main.go
+  s_47b2f6a5f0e489::t_c0cb3b5d343092 1-127
+plugins/image-compress/manifest.json
+  s_636898b10d4d79::t_e05db409cf1281 1-12
+plugins/image-compress/model.go
+  s_47b2f6a5f0e489::t_62b92573e73e72 1-62
+plugins/image-compress/mygo.json
+  s_47b2f6a5f0e489::t_1a6a143e6647c6 1-6
+plugins/image-compress/render_test.go
+  s_47b2f6a5f0e489::t_924aa74d272640 1-64
+plugins/image-compress/theme.go
+  s_47b2f6a5f0e489::t_53bfadda0f8517 1-88
+plugins/screenshot/capture.go
+  s_47b2f6a5f0e489::t_62031704976509 1-1128
+plugins/screenshot/capture_darwin.go
+  s_47b2f6a5f0e489::t_eae40db01f8c54 1-40
+plugins/screenshot/capture_hover.go
+  s_47b2f6a5f0e489::t_c8026734edc1b6 1-138
+plugins/screenshot/capture_hover_darwin.go
+  s_47b2f6a5f0e489::t_71874191bd293e 1-219
+plugins/screenshot/capture_hover_other.go
+  s_47b2f6a5f0e489::t_357270aa8317de 1-11
+plugins/screenshot/capture_hover_test.go
+  s_47b2f6a5f0e489::t_ceb6b3d6ad5517 1-309
+plugins/screenshot/capture_hover_windows.go
+  s_47b2f6a5f0e489::t_b4fd0a8b4c5ce4 1-225
+plugins/screenshot/capture_hover_windows_test.go
+  s_47b2f6a5f0e489::t_e2e79559e82bcf 1-92
+plugins/screenshot/capture_input_test.go
+  s_47b2f6a5f0e489::t_fb8f9710e232e7 1-543
+plugins/screenshot/capture_other.go
+  s_47b2f6a5f0e489::t_c7848e61643a15 1-15
+plugins/screenshot/capture_windows.go
+  s_47b2f6a5f0e489::t_5d36e9e6936603 1-166
+plugins/screenshot/go.mod
+  s_47b2f6a5f0e489::t_11ed138ea9bc60 1-19
+plugins/screenshot/go.sum
+  s_47b2f6a5f0e489::t_3cd51b86d08196 1-22
+plugins/screenshot/icons.go
+  s_47b2f6a5f0e489::t_076804d2b0b6e4 1-60
+plugins/screenshot/main.go
+  s_47b2f6a5f0e489::t_a991e287360a4a 1-61
+plugins/screenshot/manifest.json
+  s_636898b10d4d79::t_4b6648f13069cc 1-13
+plugins/screenshot/marks.go
+  s_47b2f6a5f0e489::t_609ea1607aa116 1-321
+plugins/screenshot/marks_test.go
+  s_47b2f6a5f0e489::t_a771046bdc897f 1-87
+plugins/screenshot/mygo.json
+  s_47b2f6a5f0e489::t_7eefb678b50632 1-6
+plugins/screenshot/perm_screen_darwin.go
+  s_47b2f6a5f0e489::t_483756a00b0d54 1-37
+plugins/screenshot/perm_screen_other.go
+  s_47b2f6a5f0e489::t_cd5e2b03f9ed8e 1-6
+plugins/screenshot/pin.go
+  s_47b2f6a5f0e489::t_0f8034c1c11607 1-132
+plugins/screenshot/pin_test.go
+  s_47b2f6a5f0e489::t_94d95daeaab36b 1-69
+plugins/screenshot/theme.go
+  s_47b2f6a5f0e489::t_da9eb6a83604d3 1-88
+plugins/screenshot/window_level_darwin.go
+  s_47b2f6a5f0e489::t_15b0bcbc77c8fa 1-61
+plugins/screenshot/window_level_other.go
+  s_47b2f6a5f0e489::t_f58acdc4b5624f 1-6
+plugins/screenshot/windows_test.go
+  s_47b2f6a5f0e489::t_c0f01518fc0c7b 1-76
+plugins/trae/manifest.json
+  s_47b2f6a5f0e489::t_274ea090e31a19 1-11
+plugins/translate/go.mod
+  s_47b2f6a5f0e489::t_b6e072eb63ec58 1-19
+plugins/translate/go.sum
+  s_47b2f6a5f0e489::t_d0411a9824acf4 1-22
+plugins/translate/icons.go
+  s_47b2f6a5f0e489::t_8b73bccda55231 1-64
+plugins/translate/launcher_border_other.go
+  s_47b2f6a5f0e489::t_c16494de315331 1-6
+plugins/translate/launcher_border_windows.go
+  s_47b2f6a5f0e489::t_b49e79dc3af0cf 1-35
+plugins/translate/main.go
+  s_47b2f6a5f0e489::t_748afbe8685a50 1-95
+plugins/translate/manifest.json
+  s_636898b10d4d79::t_fb14ffe4cec920 1-12
+plugins/translate/model.go
+  s_47b2f6a5f0e489::t_06690f3c046cf4 1-49
+plugins/translate/mygo.json
+  s_47b2f6a5f0e489::t_2f5b3f5132f501 1-6
+plugins/translate/provider_icons.go
+  s_47b2f6a5f0e489::t_a6baa1eb0de7cb 1-51
+plugins/translate/render_test.go
+  s_47b2f6a5f0e489::t_4ae6669f1f72cc 1-93
+plugins/translate/theme.go
+  s_47b2f6a5f0e489::t_80a476d83c9733 1-88
+plugins/translate/translate.go
+  s_47b2f6a5f0e489::t_b4436d5ecdf82a 1-554
+plugins/translate/translate_test.go
+  s_47b2f6a5f0e489::t_807aa9b96a14bb 1-310
+plugins/translate/translation_window.go
+  s_47b2f6a5f0e489::t_a9b7dcb50bbf65 1-930
+plugins/translate/translation_window_test.go
+  s_47b2f6a5f0e489::t_3b013bd53f4cc5 1-139
+plugins/vscode/manifest.json
+  s_47b2f6a5f0e489::t_d994ef33b383a3 1-11
+plugins/web-search/manifest.json
+  s_47b2f6a5f0e489::t_88c3154bd13733 1-29
+sdk/README.md
+  s_636898b10d4d79::t_649a8413523442 1-74
+sdk/go.mod
+  s_636898b10d4d79::t_8f5ed65be5e013 1-3
+sdk/manifest.go
+  s_636898b10d4d79::t_6fd0673c1b0162 1-124
+sdk/protocol.go
+  s_636898b10d4d79::t_c49e0cd7d66657 1-49
+sdk/protocol_test.go
+  s_636898b10d4d79::t_3d8ec4fa914463 1-73
+store/index.json
+  s_47b2f6a5f0e489::t_167a7f0745dde1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "5aa67c7c09384dc6f18c24c5d5b861421db5115b",
+  "prompts": {},
+  "sessions": {
+    "s_47b2f6a5f0e489": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a69b-2b40-7481-a9d9-349bc322ab60",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    },
+    "s_636898b10d4d79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cd9d990-5609-4386-98d1-bde00b21afee",
+        "model": "workbuddy/deepseek-v4.1-flash"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
