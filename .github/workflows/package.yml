@@ -1,5 +1,5 @@
 name: 插件发布
-run-name: 插件发布 ${{ inputs.tag || github.ref_name }}
+run-name: 插件发布 ${{ inputs.name && format('{0} ', inputs.name) || '' }}${{ inputs.tag || github.ref_name }}
 on:
   push:
     tags: ['*/v*']
@@ -8,6 +8,10 @@ on:
       tag:
         description: 插件ID/v主版本.次版本.修订号（必须是已存在的 tag）
         required: true
+      name:
+        description: 插件中文名（仅用于运行标题显示，可留空）
+        required: false
+        default: ''
 
 permissions:
   contents: read
