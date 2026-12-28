@@ -30,6 +30,7 @@
     },
     {
       "id": "file-diff",
+      "category": "developer",
       "name": "文件对比",
       "keyword": "diff",
       "selectionCount": 2,
@@ -39,19 +40,19 @@
       "permissions": [
         "files"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox File Diff.app/Contents/MacOS/Toolbox File Diff",
-          "size": 4726599,
-          "sha256": "3df8db94ec096dcf856a81198a1fab273ee9b3d2485480aef8447e2f979b8251",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.0/file-diff-0.1.0-darwin-arm64.zip"
+          "size": 4779144,
+          "sha256": "7d2533c2450397f86df8f1ef22730d79095197599e33a1c4055302762e1a18af",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.1/file-diff-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox File Diff.exe",
-          "size": 5057615,
-          "sha256": "9a4505ad8f3658f83e5572a6f839b61d636ec6ed86f61046189006acce81c6cf",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.0/file-diff-0.1.0-windows-amd64.zip"
+          "size": 5157934,
+          "sha256": "e046a8695babf341d60eeec5c697e55779222bcd6c4012c1b63043495c59fcb9",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.1/file-diff-0.1.1-windows-amd64.zip"
         }
       }
     },
