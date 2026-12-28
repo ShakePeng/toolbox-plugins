@@ -1,0 +1,20 @@
+.github/workflows/package.yml
+  s_fb9f4aae135b58::t_04a2613fb59729 91
+  s_fb9f4aae135b58::t_47b71982ff1de5 105-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "2a5a52d5defe1eb6fcfb73c70ce972a132558bcc",
+  "prompts": {},
+  "sessions": {
+    "s_fb9f4aae135b58": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2518aa47-64c0-4f1c-870a-ffd7f3f2ed15",
+        "model": "unknown"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
