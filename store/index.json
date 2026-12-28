@@ -1,6 +1,33 @@
 {
   "plugins": [
     {
+      "id": "ai-chat",
+      "name": "AI 快问",
+      "keyword": "chat",
+      "description": "打开内嵌的 DeepSeek 对话页面",
+      "apiVersion": 1,
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#54d9eb\"/><stop offset=\"1\" stop-color=\"#1268cf\"/></linearGradient></defs><rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" rx=\"7\" fill=\"url(#bg)\"/><path fill=\"#fff\" d=\"M15 7Q16 16 24 17Q16 18 15 26Q14 18 6 17Q14 16 15 7M23 5Q23 9 27 10Q23 10 23 14Q22 10 19 10Q22 9 23 5\"/></svg>",
+      "acceptsText": true,
+      "permissions": [
+        "network"
+      ],
+      "version": "0.1.0",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox AI Chat.app/Contents/MacOS/Toolbox AI Chat",
+          "size": 2943349,
+          "sha256": "42ef2ed5ddd554b731fbf6da978162fbce69d37e9f706c36e0ae3a0615aee8ff",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.0/ai-chat-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox AI Chat.exe",
+          "size": 3179744,
+          "sha256": "e464d7e95744f3760422e03743d148fe5dbafed60a3deec423f12c6cb397942e",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.0/ai-chat-0.1.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
       "id": "file-diff",
       "name": "文件对比",
       "keyword": "diff",
