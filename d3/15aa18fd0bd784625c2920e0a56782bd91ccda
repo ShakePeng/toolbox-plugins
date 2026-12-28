@@ -1,0 +1,19 @@
+go.sum
+  s_636898b10d4d79::t_41ea1ba09c9762 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d315aa18fd0bd784625c2920e0a56782bd91ccda",
+  "prompts": {},
+  "sessions": {
+    "s_636898b10d4d79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cd9d990-5609-4386-98d1-bde00b21afee",
+        "model": "workbuddy/deepseek-v4.1-flash"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
