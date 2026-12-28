@@ -7,7 +7,10 @@ import re
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from check_permissions import check as check_permissions
+try:
+    from check_permissions import check as check_permissions
+except ImportError:
+    from .check_permissions import check as check_permissions
 
 TAG = re.compile(r"([a-z][a-z0-9-]{0,63})/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))")
 PLATFORMS = ("darwin-arm64", "windows-amd64")
