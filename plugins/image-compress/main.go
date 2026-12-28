@@ -73,6 +73,8 @@ func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 			a.settings.ImageCompress.Enabled = true
 		}
 		a.showImageCompressor()
+		a.compressor.traceID = c.TraceID
+		c.Logger().Info("打开压缩窗口", "fileCount", len(c.Args))
 		if len(c.Args) > 0 {
 			a.compressor.addPaths(c.Args)
 		}
@@ -107,6 +109,7 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&r)
 					if c.Action == "theme" || c.Action == "open" {
 						a.settings.LightTheme = c.Light
 					}

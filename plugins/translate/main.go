@@ -43,6 +43,8 @@ func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 			r.Error = err.Error()
 			return
 		}
+		s.traceID = c.TraceID
+		c.Logger().Info("翻译窗口请求", "providers", len(providers), "editing", c.Args[2] == "edit")
 		a.providers = providers
 		a.settings.TargetLang = c.Args[1]
 		if c.Args[2] == "text" {
@@ -75,6 +77,7 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&r)
 					if c.Action == "theme" || c.Action == "open" {
 						a.settings.LightTheme = c.Light
 					}

@@ -54,7 +54,7 @@ toolbox-plugin run
 ```
 
 - `init` 生成 `manifest.json`、`mygo.json`、`go.mod`、`main.go`；目录名就是插件 ID（小写字母开头，只含 `a-z0-9-`），同时作为默认触发词，至少两个字符。
-- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox-plugins/sdk v0.1.0`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
+- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox-plugins/sdk v0.1.1`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
 - 独立插件默认面向开发版 `Toolbox V3 Dev`；若本机只有正式版数据目录，会写入 `~/Library/Application Support/Toolbox/dev-plugins`，此时宿主需以 `Toolbox --dev`（或环境变量 `TOOLBOX_DEV=1`）启动才能加载。
 - 用 `-app Toolbox` 或 `-app "Toolbox V3 Dev"` 可显式指定宿主目录。
 - 发布仍只从官方索引安装，第三方插件保持关闭；本地开发加载的只是本机可信源码。
@@ -80,10 +80,10 @@ go tool mygo build -platform darwin/arm64,windows/amd64 -sign "Toolbox Local Dev
 
 ```bash
 python3 -B -m unittest discover -s scripts
-python3 -B scripts/package_plugin.py file-diff/v0.1.0 --sign "Toolbox Local Dev"
+python3 -B scripts/package_plugin.py file-diff/v0.1.1 --sign "Toolbox Local Dev"
 ```
 
-脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.0/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
+脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.1/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
 
 - [x] 本地双平台打包、索引合并、防降级、SHA-256 及 macOS 解压后启动验证。
 - [x] 正式发布流水线已接入：推送 `插件ID/vX.Y.Z` tag 后，工作流只构建目标插件，创建 GitHub Release 上传双平台 ZIP，再把条目合并进 `store/index.json`（推送冲突自动重试）。插件索引不做签名校验。
@@ -94,8 +94,8 @@ python3 -B scripts/package_plugin.py file-diff/v0.1.0 --sign "Toolbox Local Dev"
 1. 确认版本并推送 tag。tag 必须指向 `main` 上的当前提交：
 
 ```bash
-git tag file-diff/v0.1.0
-git push origin file-diff/v0.1.0
+git tag file-diff/v0.1.1
+git push origin file-diff/v0.1.1
 ```
 
 `package` 任务校验 tag 指向的提交、运行测试、仅构建该插件；`publish` 任务创建 GitHub Release（标题与 tag 同名，上传两个平台 ZIP），然后循环拉取最新 `main`、用 `scripts/release_index.py` 合并条目并推送 `store/index.json`。
@@ -106,7 +106,7 @@ git push origin file-diff/v0.1.0
 
 ```bash
 cp store/index.json /tmp/index.json
-python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.0/index.json /tmp/index.json file-diff/v0.1.0
+python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.1/index.json /tmp/index.json file-diff/v0.1.1
 ```
 
 
@@ -116,7 +116,7 @@ python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.0/index.json /t
 在主仓库 `toolbox-v3` 根目录执行以下命令，导入已构建的本机候选包。多个索引作为参数一次传入，命令会替换开发商店的候选列表。
 
 ```bash
-go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.0/index.json
+go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.1/index.json
 ```
 
 重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/toolbox-plugin disable file-diff` 停用已安装的开发副本，再测试商店版。
@@ -164,7 +164,7 @@ python3 -B scripts/package_plugin.py vscode/v0.1.0
 go work use ./plugins/image-compress ./plugins/translate ./plugins/screenshot
 go test -race ./plugins/image-compress ./plugins/translate ./plugins/screenshot
 TOOLBOX_TEST_OVERLAY=1 go test -count=1 -v ./plugins/screenshot
-python3 -B scripts/package_plugin.py image-compress/v0.1.0 --sign "Toolbox Local Dev"
+python3 -B scripts/package_plugin.py image-compress/v0.1.1 --sign "Toolbox Local Dev"
 ```
 
 - [x] 三个 0.1.0 候选包均已构建双平台产物，验证本地安装、卸载与重装。

@@ -1,6 +1,6 @@
 {
   "name": "Toolbox Screenshot",
   "identifier": "com.example.toolbox.plugin.screenshot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "out": "build"
 }

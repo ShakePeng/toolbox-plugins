@@ -3,12 +3,12 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"github.com/ShakePeng/toolbox-plugins/sdk"
 	"image"
 	"image/png"
-	"log"
 	"math"
 	"os"
-	"runtime/debug"
+	"time"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
@@ -36,6 +36,7 @@ const (
 )
 
 type captureSession struct {
+	traceID string
 	app     *app
 	win     *mygo.Window
 	display mygo.Display
@@ -107,6 +108,8 @@ func (a *app) startCapture() {
 		a.capture.win.Focus()
 		return
 	}
+	l := sdk.Command{TraceID: a.traceID, Action: "capture"}.Logger()
+	start := time.Now()
 	pt := mygo.Screen.CursorScreenPoint()
 	disp := mygo.Screen.DisplayNearestPoint(pt)
 	// 整块屏幕，而不是 WorkArea：WorkArea 会裁掉顶部菜单栏和程序坞，
@@ -115,6 +118,7 @@ func (a *app) startCapture() {
 
 	// 先确认屏幕录制权限；没有就先申请并提示，避免抓到纯壁纸造成“窗口消失”的错觉。
 	if !screenRecordingGranted() {
+		l.Warn("缺少屏幕录制权限")
 		requestScreenRecording()
 		a.toast("请在“系统设置 → 隐私与安全性”勾选本应用后重试；首次授权后需重启应用")
 		return
@@ -124,9 +128,11 @@ func (a *app) startCapture() {
 
 	pngData, img, err := captureRegion(disp, area)
 	if err != nil {
+		l.Error("冻结屏幕失败", "durationMs", time.Since(start).Milliseconds())
 		a.toast("截图失败：" + err.Error())
 		return
 	}
+	l.Info("冻结屏幕完成", "windowCount", len(wins), "durationMs", time.Since(start).Milliseconds())
 	a.openCaptureOverlay(disp, area, pngData, img, wins)
 }
 
@@ -142,6 +148,7 @@ func (a *app) openCaptureOverlay(disp mygo.Display, area mygo.Rectangle, pngData
 	}
 	windows := localWindowRects(area, wins)
 	s := &captureSession{
+		traceID:     a.traceID,
 		app:         a,
 		display:     disp,
 		area:        area,
@@ -1029,6 +1036,17 @@ func (s *captureSession) complete(action captureAction) {
 		s.cancel()
 		return
 	}
+	start := time.Now()
+	l := sdk.Command{TraceID: s.traceID, Action: "captureOutput"}.Logger()
+	outcome := "failed"
+	defer func() {
+		operation := map[captureAction]string{actCopy: "copy", actSave: "save", actPin: "pin"}[action]
+		if outcome == "failed" {
+			l.Error("截图输出失败", "operation", operation, "durationMs", time.Since(start).Milliseconds())
+		} else {
+			l.Info("截图输出结束", "operation", operation, "result", outcome, "durationMs", time.Since(start).Milliseconds())
+		}
+	}()
 	data, err := s.win.CapturePage()
 	if err != nil {
 		s.app.toast("截图失败：" + err.Error())
@@ -1081,6 +1099,9 @@ func (s *captureSession) complete(action captureAction) {
 			DefaultPath: "Screenshot.png",
 			Filters:     []mygo.FileFilter{{Name: "PNG 图片", Extensions: []string{"png"}}},
 		})
+		if err == nil && path == "" {
+			outcome = "cancelled"
+		}
 		if err != nil || path == "" {
 			// 用户取消保存；保留覆盖层继续编辑
 			return
@@ -1097,6 +1118,7 @@ func (s *captureSession) complete(action captureAction) {
 			return
 		}
 	}
+	outcome = "ok"
 	s.close()
 }
 
@@ -1108,7 +1130,7 @@ func (s *captureSession) cancel() {
 // 不能为了保留现场而把用户锁在里面。堆栈写入日志，窗口和会话立即清理。
 func (s *captureSession) recoverAndClose(stage string) {
 	if r := recover(); r != nil {
-		log.Printf("截图蒙层%s发生异常：%v\n%s", stage, r, debug.Stack())
+		sdk.LogPanic(sdk.Command{TraceID: s.traceID, Action: "capture"}.Logger(), stage)
 		s.close()
 		if s.app != nil {
 			s.app.toast("截图工具发生异常，已关闭蒙层；详情见日志")

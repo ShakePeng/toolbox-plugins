@@ -31,8 +31,10 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (reply sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&reply)
 					switch c.Action {
 					case "open":
+						c.Logger().Info("打开示例窗口", "argCount", len(c.Args))
 						message = strings.Join(c.Args, " ")
 						light = c.Light
 						if w.IsMinimized() {

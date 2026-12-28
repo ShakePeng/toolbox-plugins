@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"github.com/ShakePeng/toolbox-plugins/sdk"
 	"strings"
 	"time"
 	"unicode"
@@ -22,8 +23,9 @@ const (
 )
 
 type translationSession struct {
-	app *app
-	win *mygo.Window
+	traceID string
+	app     *app
+	win     *mygo.Window
 
 	// source 是当前翻译的原文；sourceEdit 是编辑框里的工作副本。
 	source         string
@@ -202,12 +204,14 @@ func (s *translationSession) remember(key translationKey, r translationResult) {
 
 func (s *translationSession) request(i int, p Provider, retry bool) {
 	text, target := s.source, s.target
+	l := sdk.Command{TraceID: s.traceID, Action: "translate"}.Logger().With("provider", p.Kind, "retry", retry)
 	r := translationResult{ProviderID: p.ID, Name: p.Name, Kind: p.Kind, Model: p.Model, Loading: true}
 	var key translationKey
 	if p.Kind == "openai-compatible" {
 		key = translationKey{p.SupplierID, p.BaseURL, p.Model, target, sha256.Sum256([]byte(p.Credentials["apiKey"])), sha256.Sum256([]byte(text))}
 		if !retry {
 			if hit := s.cached(key); hit != "" {
+				l.Debug("翻译缓存命中")
 				r.Text, r.Loading, r.Cached = hit, false, true
 				s.results[i] = r
 				return
@@ -217,17 +221,32 @@ func (s *translationSession) request(i int, p Provider, retry bool) {
 	s.results[i] = r
 	ctx, id := s.ctx, s.reqID
 	go func() {
-		result := translateOne(ctx, p, text, target, func(part string) {
-			s.win.Update(func() {
-				if s.closed || id != s.reqID || !s.results[i].Loading {
-					return
+		result := func() (result translationResult) {
+			defer func() {
+				if recover() != nil {
+					sdk.LogPanic(l, "translate")
+					result = r
+					result.Loading = false
+					result.Err = "翻译服务执行异常"
 				}
-				s.results[i].Text = part
-				s.fitHeight()
+			}()
+			return translateOne(ctx, p, text, target, func(part string) {
+				s.win.Update(func() {
+					if s.closed || id != s.reqID || !s.results[i].Loading {
+						return
+					}
+					s.results[i].Text = part
+					s.fitHeight()
+				})
 			})
-		})
+		}()
 		if ctx.Err() != nil {
 			return
+		}
+		if result.Err != "" {
+			l.Error("翻译失败", "durationMs", result.ElapsedMS)
+		} else {
+			l.Info("翻译完成", "durationMs", result.ElapsedMS, "sourceBytes", len(text))
 		}
 		s.win.Update(func() {
 			if s.closed || id != s.reqID {

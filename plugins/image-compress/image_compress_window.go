@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/ShakePeng/toolbox-plugins/sdk"
 	"image"
 	"image/png"
 	"os"
@@ -59,6 +60,7 @@ func tinyGhostBtn(c *ui.Context, label string) ui.Element {
 }
 
 type imageCompressItem struct {
+	traceID      string
 	ID           int
 	SourcePath   string
 	Format       string
@@ -77,6 +79,7 @@ type imageCompressItem struct {
 // imageCompressSession 只从主线程修改队列；后台任务拿到的是设置和路径快照，
 // 返回时必须匹配 ID 与 Generation，避免重试/移除后的旧结果污染新任务。
 type imageCompressSession struct {
+	traceID string
 	open    bool
 	pinned  bool
 	app     *app
@@ -249,7 +252,7 @@ func (s *imageCompressSession) addPaths(paths []string) {
 		}
 		s.nextID++
 		item := &imageCompressItem{
-			ID: s.nextID, SourcePath: absolute, Format: format, OriginalSize: info.Size(),
+			traceID: s.traceID, ID: s.nextID, SourcePath: absolute, Format: format, OriginalSize: info.Size(),
 			Status: tinyPending, Selected: true,
 		}
 		s.items = append(s.items, item)
@@ -388,17 +391,38 @@ func (s *imageCompressSession) processItem(next *imageCompressItem) {
 	opts := compressOptionsFromSettings(settings)
 	keys := append([]TinyPNGKey(nil), settings.TinyPNGKeys...)
 
+	traceID := next.traceID
 	go func() {
-		input, err := os.ReadFile(source)
+		start := time.Now()
+		l := sdk.Command{TraceID: traceID, Action: "compress"}.Logger().With("itemId", id, "format", format, "engine", settings.Engine)
 		var result imageCompressResult
-		if err == nil {
-			result, err = newCompressEngine(settings.Engine, keys).Compress(s.ctx, input, format, opts)
-		} else {
-			err = fmt.Errorf("读取文件失败：%w", err)
-		}
 		var thumb *ui.Bitmap
-		if err == nil {
-			thumb, err = thumbnailFromBytes(result.Data, format)
+		var input []byte
+		var err error
+		stage := "read"
+		func() {
+			defer func() {
+				if recover() != nil {
+					sdk.LogPanic(l, stage)
+					err = fmt.Errorf("图片处理异常")
+				}
+			}()
+			input, err = os.ReadFile(source)
+			if err == nil {
+				stage = "compress"
+				result, err = newCompressEngine(settings.Engine, keys).Compress(s.ctx, input, format, opts)
+			} else {
+				err = fmt.Errorf("读取文件失败：%w", err)
+			}
+			if err == nil {
+				stage = "thumbnail"
+				thumb, err = thumbnailFromBytes(result.Data, format)
+			}
+		}()
+		if err != nil {
+			l.Error("图片处理失败", "stage", stage, "durationMs", time.Since(start).Milliseconds())
+		} else {
+			l.Info("图片压缩完成", "inputBytes", len(input), "outputBytes", len(result.Data), "durationMs", time.Since(start).Milliseconds())
 		}
 		s.dispatch(func() {
 			if item := s.item(id); item != nil && item.Generation == generation {

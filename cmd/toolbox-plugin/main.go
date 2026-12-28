@@ -36,7 +36,7 @@ run 与 install 支持 -app 指定宿主应用（Toolbox 或 Toolbox V3 Dev）�
 
 const (
 	sdkModule   = "github.com/ShakePeng/toolbox-plugins/sdk"
-	sdkVersion  = "v0.1.0"
+	sdkVersion  = "v0.1.1"
 	mygoVersion = "v0.8.3"
 	goVersion   = "1.27.3"
 	devHost     = "Toolbox V3 Dev"

@@ -22,8 +22,10 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&r)
 					switch c.Action {
 					case "open":
+						c.Logger().Info("打开 AI 对话窗口", "coldStart", w == nil)
 						if w == nil {
 							w = newChatWindow()
 						}

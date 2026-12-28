@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/ShakePeng/toolbox-plugins/sdk"
@@ -105,6 +106,7 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&r)
 					switch c.Action {
 					case "open":
 						light = c.Light
@@ -149,10 +151,12 @@ func main() {
 					return
 				}
 				if c.Action == "open" && len(c.Args) == 2 {
+					start := time.Now()
 					files := make([]diffFile, 2)
 					for i, path := range c.Args {
 						file, err := readDiffFile(path)
 						if err != nil {
+							c.Logger().Error("读取对比文件失败", "fileIndex", i, "durationMs", time.Since(start).Milliseconds())
 							if sendErr := diffError.Emit(w, err.Error()); sendErr != nil {
 								r.Error = sendErr.Error()
 							}
@@ -160,6 +164,7 @@ func main() {
 						}
 						files[i] = file
 					}
+					c.Logger().Info("对比文件读取完成", "leftBytes", len(files[0].Text), "rightBytes", len(files[1].Text), "durationMs", time.Since(start).Milliseconds())
 					if err := diffFiles.Emit(w, files); err != nil {
 						r.Error = err.Error()
 					}

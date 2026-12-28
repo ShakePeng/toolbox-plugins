@@ -14,13 +14,17 @@ type app struct {
 	capture  *captureSession
 	pins     []*pinWindow
 	notice   string
+	traceID  string
 }
 
-func (a *app) toast(s string) { a.notice = s; log.Print(s) }
+func (a *app) toast(s string) { a.notice = s }
 func (a *app) shutdown()      {}
 func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 	if c.Action == "open" {
 		a.notice = ""
+		if a.capture == nil {
+			a.traceID = c.TraceID
+		}
 		a.startCapture()
 		if a.capture == nil {
 			r.Error = a.notice
@@ -41,6 +45,7 @@ func main() {
 		go func() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
+					defer c.Recover(&r)
 					if c.Action == "theme" || c.Action == "open" {
 						a.settings.LightTheme = c.Light
 					}
