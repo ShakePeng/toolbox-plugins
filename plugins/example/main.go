@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/ShakePeng/toolbox/sdk"
+	"github.com/ShakePeng/toolbox-plugins/sdk"
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 )

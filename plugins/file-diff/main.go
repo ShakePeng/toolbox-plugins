@@ -13,7 +13,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/ShakePeng/toolbox/sdk"
+	"github.com/ShakePeng/toolbox-plugins/sdk"
 	"github.com/egoist/mygo"
 )
 

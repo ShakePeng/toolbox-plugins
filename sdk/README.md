@@ -1,6 +1,6 @@
 # Toolbox 插件 SDK
 
-原生插件是独立的可执行文件，通过标准输入输出与宿主通信。本目录是独立的 Go Module `github.com/ShakePeng/toolbox/sdk`，插件仓库通过 `replace` 引用同级工作树。
+原生插件是独立的可执行文件，通过标准输入输出与宿主通信。本目录是独立的 Go Module `github.com/ShakePeng/toolbox-plugins/sdk`，以 `sdk/vX.Y.Z` tag 发布，插件通过 `go get github.com/ShakePeng/toolbox-plugins/sdk@v0.1.0` 引用；在本仓库内开发时用 `go.work` 的 `replace` 指向本地 `sdk/`。
 
 ## 协议
 
@@ -63,12 +63,15 @@ type Reply struct {
 
 ## 模板与开发
 
-最小可运行插件见插件仓库的 `plugins/example`：它只实现 `open`、`theme`、`status` 三个命令，展示标题、窗口、主题同步和回复字段的用法。在插件仓库根目录执行：
+最小可运行插件见插件仓库的 `plugins/example`：它只实现 `open`、`theme`、`status` 三个命令，展示标题、窗口、主题同步和回复字段的用法。用仓库随附的开发工具生成和运行插件：
 
 ```bash
-go run ./cmd/dev example
+go install github.com/ShakePeng/toolbox-plugins/cmd/toolbox-plugin@latest
+toolbox-plugin init -name "我的插件" my-plugin
+cd my-plugin
+toolbox-plugin run
 ```
 
-命令只操作开发版，不触碰正式安装；保存源码会触发该插件重建。
+工具会把构建结果写入宿主的 `dev-plugins/` 并监听源码改动热重载；开发版 `Toolbox V3 Dev` 默认开启开发模式，正式版 `Toolbox` 需以 `--dev`（或 `TOOLBOX_DEV=1`）启动。在插件仓库根目录也可以直接 `go run ./cmd/toolbox-plugin run example`。
 
 完整步骤、打包和审核说明见插件仓库 `README.md` 的「阶段 8 · 插件开发者指南」。

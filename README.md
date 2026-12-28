@@ -1,24 +1,41 @@
 # Toolbox 官方插件
 
-使用 Go 1.27.3。SDK 源码在仓库内 `sdk/` 目录维护，主程序仓库 `toolbox-v3/sdk` 有改动时同步复制过来。
+使用 Go 1.27.3。SDK 是仓库内 `sdk/` 目录的独立模块 `github.com/ShakePeng/toolbox-plugins/sdk`，以 `sdk/vX.Y.Z` tag 发布；主程序仓库 `toolbox-v3/sdk` 有改动时同步复制过来。
 
 ## 本地联调
 
 1. 在主程序仓库执行 `bash scripts/dev.sh` 启动 macOS 开发版。正式版与开发版双开时各有一个托盘图标。开发版默认没有全局快捷键，右键托盘选择「打开启动器」。
-2. 在本仓库根目录执行 `go run ./cmd/dev file-diff`，在启动器输入 `diff`。也可用 `go run ./cmd/dev example` 测试 `example 你好`。
-3. 保存插件或 SDK 源码会触发当前插件重建。编译失败保留上次成功版本。重启插件会丢失窗口临时内容。按 Ctrl+C 结束监听，恢复之前的本地安装版。
+2. 在本仓库根目录执行 `go run ./cmd/toolbox-plugin run file-diff`（也可传目录 `run plugins/file-diff`），在启动器输入 `diff`。也可用 `go run ./cmd/toolbox-plugin run example` 测试 `example 你好`。
+3. 保存插件或 SDK 源码会触发当前插件重建。编译失败保留上次成功版本。重启插件会丢失窗口临时内容。按 Ctrl+C 结束监听并清理临时清单，恢复之前的本地安装版。
 
-单次安装用 `go run ./cmd/dev -install file-diff`，卸载用 `go run ./cmd/dev -remove file-diff`。卸载开发副本后若已有商店版则恢复商店版，否则文件对比入口消失。以上命令只操作开发版。仅加载可信源码。
+单次安装用 `go run ./cmd/toolbox-plugin install file-diff`，卸载用 `go run ./cmd/toolbox-plugin remove file-diff`。卸载开发副本后若已有商店版则恢复商店版，否则文件对比入口消失。以上命令只操作开发版。仅加载可信源码。
 
-使用 `go run ./cmd/dev -disable example` 停用本地安装版，使用 `go run ./cmd/dev -enable example` 恢复。启停保留构建文件，临时联调版本仍优先。
+使用 `go run ./cmd/toolbox-plugin disable example` 停用本地安装版，使用 `go run ./cmd/toolbox-plugin enable example` 恢复。启停保留构建文件，临时联调版本仍优先。`install` 会清除停用标记并清理旧二进制。
+
+## 独立插件开发
+
+不克隆本仓库也可以开发插件。先安装开发工具：
+
+```bash
+go install github.com/ShakePeng/toolbox-plugins/cmd/toolbox-plugin@latest
+toolbox-plugin init -name "我的插件" my-plugin
+cd my-plugin
+toolbox-plugin run
+```
+
+- `init` 生成 `manifest.json`、`mygo.json`、`go.mod`、`main.go`；目录名就是插件 ID（小写字母开头，只含 `a-z0-9-`），同时作为默认触发词，至少两个字符。
+- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox-plugins/sdk v0.1.0`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
+- 独立插件默认面向开发版 `Toolbox V3 Dev`；若本机只有正式版数据目录，会写入 `~/Library/Application Support/Toolbox/dev-plugins`，此时宿主需以 `Toolbox --dev`（或环境变量 `TOOLBOX_DEV=1`）启动才能加载。
+- 用 `-app Toolbox` 或 `-app "Toolbox V3 Dev"` 可显式指定宿主目录。
+- 发布仍只从官方索引安装，第三方插件保持关闭；本地开发加载的只是本机可信源码。
 
 ## 检查与打包
 
 开发命令会自动生成临时工作区。若要直接使用 Go 工具，首次在仓库根目录创建本地工作区，已有工作区时使用 `go work use` 补齐模块。
 
 ```bash
-go work init . ./sdk ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/image-compress ./plugins/translate ./plugins/screenshot
-go work edit -replace=github.com/ShakePeng/toolbox/sdk@v0.0.0=./sdk
+go work init . ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/image-compress ./plugins/translate ./plugins/screenshot
+go work edit -replace=github.com/ShakePeng/toolbox-plugins/sdk=./sdk
 go test ./... ./plugins/example/... ./plugins/file-diff/... ./plugins/ai-chat/... ./plugins/image-compress/... ./plugins/translate/... ./plugins/screenshot/...
 cd plugins/file-diff
 go tool mygo vet .
@@ -72,7 +89,7 @@ python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.0/index.json /t
 go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.0/index.json
 ```
 
-重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/dev -disable file-diff` 停用已安装的开发副本，再测试商店版。
+重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/toolbox-plugin disable file-diff` 停用已安装的开发副本，再测试商店版。
 
 - [x] 文件对比已独立提供图标、描述、入口及两个文件的选区声明，移除商店版且无开发版时所有入口消失。
 - [x] 本地验证真实包安装及卸载。双版本更新和异常回退通过模拟 HTTP 验证。
@@ -95,7 +112,7 @@ Monaco Editor 及其工作线程随文件对比插件打包。修改 `diffui/ven
 配置型插件的版本来自 manifest.json，打包时只压缩清单，两个平台都无需编译。原生插件版本仍来自 mygo.json。开发命令、安装和卸载方式相同。项目启动依赖本机安装对应工具。
 
 ```bash
-go run ./cmd/dev web-search
+go run ./cmd/toolbox-plugin run web-search
 # 单独生成一个配置插件的候选包
 python3 -B scripts/package_plugin.py vscode/v0.1.0
 ```
@@ -111,7 +128,7 @@ python3 -B scripts/package_plugin.py vscode/v0.1.0
 | `translate` | 请求、取消、缓存和翻译浮窗 | 选区权限、服务配置与测试、全局快捷键 |
 | `screenshot` | 屏幕录制权限、屏幕捕获、截图覆盖层、标注和多张贴图 | 入口与开关（功能中心卡片、托盘项、快捷键）、收起翻译浮窗；宿主不保留内置实现 |
 
-开发时选择一个 ID 运行 `go run ./cmd/dev translate`。触发截图前请先保存临时贴图，热更新会重启进程。不要在终端参数或日志中传递真实凭据。图片压缩插件在用户数据目录保存 `compression.json`，卸载保留配置。
+开发时选择一个 ID 运行 `go run ./cmd/toolbox-plugin run translate`。触发截图前请先保存临时贴图，热更新会重启进程。不要在终端参数或日志中传递真实凭据。图片压缩插件在用户数据目录保存 `compression.json`，卸载保留配置。
 
 ```bash
 go work use ./plugins/image-compress ./plugins/translate ./plugins/screenshot
