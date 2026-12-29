@@ -1,8 +1,26 @@
 package main
 
-import "github.com/egoist/mygo/ui"
+import (
+	_ "embed"
+	"encoding/json"
+
+	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/egoist/mygo/ui"
+)
+
+//go:embed manifest.json
+var manifestJSON []byte
+
+func imageCompressIconSVG() string {
+	var manifest sdk.Manifest
+	if err := json.Unmarshal(manifestJSON, &manifest); err != nil {
+		panic(err)
+	}
+	return manifest.IconSVG
+}
 
 var iconSVG = map[string]string{
+	"image-compress": imageCompressIconSVG(),
 	"toolbox":        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 13h20M9 11v4m6-4v4"/></svg>`,
 	"store":          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16l2 6a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 9zM4 13v8h16v-8M9 21v-6h6v6"/></svg>`,
 	"home":           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>`,
@@ -38,7 +56,6 @@ var iconSVG = map[string]string{
 	"refresh":        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>`,
 	"launcher":       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
 	"app":            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>`,
-	"image-compress": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5"/><path d="m18 6-4 4m0-4v4h4"/></svg>`,
 	"upload":         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 14H4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-1"/></svg>`,
 	"zap":            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`,
 	"download":       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>`,
@@ -62,15 +79,10 @@ func ghostBtn(c *ui.Context, label string) ui.Element {
 	return ui.Button(c, label).Background(ui.Transparent).TextColor(colTextSoft).
 		MinHeight(28).Radius(8).Padding(0, 8)
 }
-func iconTile(c *ui.Context, name string, size, radius float32, bg, fg ui.Color) {
-	ui.Row(c).Size(size, size).Center().Radius(radius).Background(bg).Children(func() {
-		ui.Icon(c, icon(name)).FontSize(size * 0.46).TextColor(fg)
-	})
-}
 func settingsHeader(c *ui.Context, id, title, closeLabel string) bool {
 	clicked := false
 	ui.Row(c).AlignItems(ui.Center).Gap(10).Padding(0, 0, 14, 0).BorderColor(colLine).BorderWidth(0, 0, 1, 0).Children(func() {
-		iconTile(c, "settings", 32, 8, colAccentSoft, colAccent)
+		ui.Image(c, icon(id)).Size(32, 32)
 		ui.Text(c, title).Grow(1).MinWidth(0).MaxLines(1).FontSize(19).Bold()
 		b := ghostBtn(c, "").Label(closeLabel).Size(32, 32).Padding(0).Border(0, ui.Transparent).Center()
 		b.Children(func() { ui.Icon(c, icon("close")).FontSize(16).TextColor(colTextSoft) })

@@ -894,7 +894,7 @@ func (s *imageCompressSession) openSettings() {
 
 func (s *imageCompressSession) header(c *ui.Context) {
 	ui.Row(c).Height(84).Padding(0, 24).Gap(tinyGap).AlignItems(ui.Center).DragWindow().Children(func() {
-		iconTile(c, "image-compress", 40, 10, colText, colBg)
+		ui.Image(c, icon("image-compress")).Size(40, 40)
 		ui.Column(c).Grow(1).Gap(4).Children(func() {
 			ui.Text(c, "图片压缩").FontSize(18).Bold().TextColor(colText)
 			ui.Text(c, "批量压缩 PNG、JPEG 和 WebP，完成后可单张或打包下载").FontSize(11).TextColor(colTextMuted)
