@@ -1,0 +1,83 @@
+.github/workflows/package.yml
+  s_d65411b377ceae::t_ff4b707610df2a 45
+CHANGELOG.md
+  s_d65411b377ceae::t_cdcaacbac65625 5-8,11-13
+README.md
+  s_d65411b377ceae::t_ffe3a4759ee1fc 3,57,60,64,68,234-235
+cmd/toolbox-plugin/main.go
+  s_d65411b377ceae::t_9193029cca59f9 22,38,106,289,295-298
+cmd/toolbox-plugin/main_test.go
+  s_d65411b377ceae::t_0c45aef6855a4e 10
+go.mod
+  s_d65411b377ceae::t_dbd7f0bf9ba97c 6
+plugins/ai-chat/go.mod
+  s_d65411b377ceae::t_e810361fc682f4 8
+plugins/ai-chat/main.go
+  s_d65411b377ceae::t_c02191b54afea8 4
+plugins/example/CHANGELOG.md
+  s_d65411b377ceae::t_d234467694bab5 7-8
+plugins/example/custom/README.md
+  s_d65411b377ceae::t_bcee12828618aa 1-23
+plugins/example/custom/darwin-arm64/manifest.json
+  s_d65411b377ceae::t_99f6493bc4f37d 1-10
+plugins/example/custom/windows-amd64/manifest.json
+  s_d65411b377ceae::t_56322adfe2d66b 1-10
+plugins/example/go.mod
+  s_d65411b377ceae::t_e968fdd5d05579 8
+plugins/example/main.go
+  s_d65411b377ceae::t_2ceed9383ef470 8,56
+plugins/file-diff/go.mod
+  s_d65411b377ceae::t_3831f81d6529a0 8
+plugins/file-diff/main.go
+  s_d65411b377ceae::t_46acd80023cdc6 17
+plugins/image-compress/go.mod
+  s_d65411b377ceae::t_2a68e3bbda3dad 8
+plugins/image-compress/icons.go
+  s_d65411b377ceae::t_83164540978f6f 7
+plugins/image-compress/image_compress_window.go
+  s_d65411b377ceae::t_e4e6380c1841a0 7
+plugins/image-compress/main.go
+  s_d65411b377ceae::t_72a79871283c78 5
+plugins/screenshot/capture.go
+  s_d65411b377ceae::t_d32fc22507522e 6
+plugins/screenshot/capture_darwin.go
+  s_d65411b377ceae::t_487a326687cf90 14
+plugins/screenshot/go.mod
+  s_d65411b377ceae::t_a09f289a7e2fb0 8
+plugins/screenshot/main.go
+  s_d65411b377ceae::t_90cbe180a38791 4
+plugins/translate/go.mod
+  s_d65411b377ceae::t_d906ea4b1b4762 8
+plugins/translate/main.go
+  s_d65411b377ceae::t_8c0d37defb5ac4 5
+plugins/translate/translation_window.go
+  s_d65411b377ceae::t_2eac93965d69e0 7
+scripts/release.py
+  s_d65411b377ceae::t_459931ff76b6ab 193
+sdk/AGENTS.md
+  s_d65411b377ceae::t_071e84f2d2e873 1-115
+sdk/README.md
+  s_d65411b377ceae::t_4184c65b5f00b4 3-78,82
+sdk/go.mod
+  s_d65411b377ceae::t_535fd9402efa64 1
+sdk/package.go
+  s_d65411b377ceae::t_dccdd9d6bb66c0 1-50
+sdk/package_test.go
+  s_d65411b377ceae::t_ecb736253874e3 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "fe01eed481d3d754890226755aa1a564d5b62faf",
+  "prompts": {},
+  "sessions": {
+    "s_d65411b377ceae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0a1-d056-7623-a341-fee2143954dd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
