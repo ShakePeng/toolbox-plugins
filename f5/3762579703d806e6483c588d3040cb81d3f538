@@ -1,0 +1,37 @@
+README.md
+  s_7c2c94704c625d::t_5eee8bd9c2a711 209-211
+scripts/check_permissions.py
+  s_7c2c94704c625d::t_45c4673a468400 6,10-12,35
+scripts/package_plugin.py
+  s_7c2c94704c625d::t_3c61d2556e9a3a 45-48,50
+scripts/release.py
+  s_7c2c94704c625d::t_0439e1a4316e20 13,30
+scripts/release_index.py
+  s_7c2c94704c625d::t_99690585439f4a 6,15,24,31-37
+scripts/test_package_plugin.py
+  s_7c2c94704c625d::t_7cdb2ee3dfcba7 99-101,131-146
+sdk/README.md
+  s_7c2c94704c625d::t_710e25c2547faa 54-57
+sdk/manifest.go
+  s_7c2c94704c625d::t_e33191ffc08ed4 4-5,22,32-45
+sdk/permissions.json
+  s_7c2c94704c625d::t_cd2a4cb2f7a787 1-36
+sdk/protocol_test.go
+  s_7c2c94704c625d::t_ec161151015d6b 45-56,66,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "f53762579703d806e6483c588d3040cb81d3f538",
+  "prompts": {},
+  "sessions": {
+    "s_7c2c94704c625d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfba-aeb7-76b3-a335-53b95b9e1bcd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
