@@ -36,10 +36,11 @@ const (
 )
 
 type captureSession struct {
-	traceID string
-	app     *app
-	win     *mygo.Window
-	display mygo.Display
+	traceID      string
+	overlayStart time.Time
+	app          *app
+	win          *mygo.Window
+	display      mygo.Display
 	// area 是覆盖层在屏幕上的位置，贴图时用它把选区换算成全局坐标。
 	area mygo.Rectangle
 
@@ -117,51 +118,58 @@ func (a *app) startCapture() {
 	area := disp.Bounds
 
 	// 先确认屏幕录制权限；没有就先申请并提示，避免抓到纯壁纸造成“窗口消失”的错觉。
+	check := time.Now()
 	if !screenRecordingGranted() {
-		l.Warn("缺少屏幕录制权限")
+		l.Warn("缺少屏幕录制权限", "permissionMs", time.Since(check).Milliseconds())
 		requestScreenRecording()
 		a.toast("请在“系统设置 → 隐私与安全性”勾选本应用后重试；首次授权后需重启应用")
 		return
 	}
 
+	checked := time.Now()
 	wins := listCaptureWindows(disp, 0)
 
-	pngData, img, err := captureRegion(disp, area)
+	listed := time.Now()
+	l = l.With("permissionMs", checked.Sub(check).Milliseconds(), "windowListMs", listed.Sub(checked).Milliseconds())
+	pngData, img, err := a.captureRegion(disp, area)
 	if err != nil {
 		l.Error("冻结屏幕失败", "durationMs", time.Since(start).Milliseconds())
 		a.toast("截图失败：" + err.Error())
 		return
 	}
-	l.Info("冻结屏幕完成", "windowCount", len(wins), "durationMs", time.Since(start).Milliseconds())
+	l.Info("冻结屏幕完成", "windowCount", len(wins), "captureMs", time.Since(listed).Milliseconds(), "durationMs", time.Since(start).Milliseconds())
 	a.openCaptureOverlay(disp, area, pngData, img, wins)
 }
 
 func (a *app) openCaptureOverlay(disp mygo.Display, area mygo.Rectangle, pngData []byte, img image.Image, wins []mygo.Rectangle) {
+	start := time.Now()
 	bitmap, err := ui.DecodeBitmap(pngData)
 	if err != nil {
 		a.toast("加载截图失败：" + err.Error())
 		return
 	}
+	decoded := time.Now()
 	scale := float32(disp.ScaleFactor)
 	if scale <= 0 {
 		scale = 1
 	}
 	windows := localWindowRects(area, wins)
 	s := &captureSession{
-		traceID:     a.traceID,
-		app:         a,
-		display:     disp,
-		area:        area,
-		bitmap:      bitmap,
-		srcImg:      img,
-		W:           float32(area.Width),
-		H:           float32(area.Height),
-		scale:       scale,
-		tool:        "select",
-		color:       ui.RGBA(244, 63, 63, 1),
-		strokeWidth: 3,
-		selected:    -1,
-		windows:     windows,
+		traceID:      a.traceID,
+		overlayStart: start,
+		app:          a,
+		display:      disp,
+		area:         area,
+		bitmap:       bitmap,
+		srcImg:       img,
+		W:            float32(area.Width),
+		H:            float32(area.Height),
+		scale:        scale,
+		tool:         "select",
+		color:        ui.RGBA(244, 63, 63, 1),
+		strokeWidth:  3,
+		selected:     -1,
+		windows:      windows,
 		// 覆盖层刚出现时整屏压暗，不预选光标下的窗口：一打开就高亮会让人
 		// 误以为没进入截图态。指针移动后由 onInput 更新 hover 再做预览。
 		hover:   -1,
@@ -202,6 +210,7 @@ func (a *app) openCaptureOverlay(disp mygo.Display, area mygo.Rectangle, pngData
 	})
 	a.capture = s
 	s.win.Show()
+	sdk.Command{TraceID: s.traceID, Action: "capture"}.Logger().Info("截图窗口已调用 Show", "bitmapMs", decoded.Sub(start).Milliseconds(), "windowMs", time.Since(decoded).Milliseconds())
 	// 窗口刚显示时会被 AppKit 挪进工作区（菜单栏下方）：
 	// 去掉标题栏样式并提到系统 UI 之上，再按整屏重新摆一次。
 	// 无边框窗口要补回键盘焦点，否则 Esc 收不到。
@@ -269,6 +278,11 @@ func (s *captureSession) view(c *ui.Context) {
 			defer s.recoverAndClose("绘制画面")
 			if !s.closed {
 				s.paint(p)
+				// 首次绘制回调结束不代表系统已将画面呈现到屏幕。
+				if !s.overlayStart.IsZero() {
+					sdk.Command{TraceID: s.traceID, Action: "capture"}.Logger().Info("截图覆盖层首次绘制完成", "overlayMs", time.Since(s.overlayStart).Milliseconds())
+					s.overlayStart = time.Time{}
+				}
 			}
 		})
 		// 只有首次拉框时收起工具栏；绘制/移动过程中保持显示，

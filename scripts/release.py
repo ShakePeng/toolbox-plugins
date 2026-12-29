@@ -64,6 +64,8 @@ def prepare(work, tag, commit, resume, preview):
         shutil.copytree(source, target, dirs_exist_ok=True)
         marker.write_text(commit)
     entry = entry_for(target / "index.json", tag)
+    if "releaseNotes" in entry and (target / "release-notes.md").read_text(encoding="utf-8").strip() != entry["releaseNotes"]:
+        raise ValueError(f"{tag} 发布说明与候选索引不一致")
     for platform in PLATFORMS:
         asset = entry["assets"][platform]
         archive = target / Path(asset["url"]).name
@@ -97,7 +99,7 @@ def publish(tag, target, commit, resume):
     info = release_info(tag)
     if info is None:
         gh("create", tag, "--verify-tag", "--draft", "--latest=false",
-           "--title", tag, "--notes", f"插件 {tag}")
+           "--title", tag, "--notes-file", target / "release-notes.md")
         info = {"isDraft": True, "assets": []}
     elif not resume:
         raise ValueError(f"{tag} 已有 Release，停止发布")
@@ -125,14 +127,15 @@ def publish(tag, target, commit, resume):
 
 def push_index(work, tags):
     # 仅在临时克隆中合并，发生并发推送时基于最新 main 重做整批合并。
+    paths = [INDEX, *(Path("plugins") / tag.split("/")[0] / "CHANGELOG.md" for tag in tags)]
     for attempt in range(5):
         run("git", "fetch", "--no-tags", "origin", "main", cwd=work)
         run("git", "checkout", "--detach", "FETCH_HEAD", cwd=work)
         for tag in tags:
             update(CACHE / tag / "index.json", work / INDEX, tag)
-        if not run("git", "diff", "--", INDEX, cwd=work):
+        if not run("git", "diff", "--", *paths, cwd=work):
             return
-        run("git", "commit", "-m", "chore: 发布插件 " + "、".join(tags), "--", INDEX, cwd=work)
+        run("git", "commit", "-m", "chore: 发布插件 " + "、".join(tags), "--", *paths, cwd=work)
         try:
             run("git", "push", "origin", "HEAD:main", cwd=work)
             return

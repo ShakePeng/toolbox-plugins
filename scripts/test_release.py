@@ -23,13 +23,17 @@ class ReleaseTest(unittest.TestCase):
         for tag in self.tags:
             directory = self.cache / tag
             directory.mkdir(parents=True)
+            (directory / "release-notes.md").write_text("- 更新\n")
             (directory / "commit").write_text("abc")
             assets = {}
             for platform in release.PLATFORMS:
                 name = platform + ".zip"
                 (directory / name).write_bytes(b"zip")
                 assets[platform] = {"url": name, "size": 3, "sha256": hashlib.sha256(b"zip").hexdigest()}
-            entry = {"id": tag.split("/")[0], "version": "1.0.0", "assets": assets}
+            entry = {"id": tag.split("/")[0], "version": "1.0.0", "assets": assets, "releaseNotes": "- 更新"}
+            log = self.root / "plugins" / entry["id"] / "CHANGELOG.md"
+            log.parent.mkdir(parents=True)
+            log.write_text("## [Unreleased]\n\n- 更新\n")
             (directory / "index.json").write_text(json.dumps({"plugins": [entry]}))
 
     @patch("release.gh")
@@ -64,11 +68,17 @@ class ReleaseTest(unittest.TestCase):
         run.assert_called_with("git", "push", "origin", "abc:refs/tags/" + tag)
         self.assertEqual([c.args[0] for c in gh.call_args_list], ["create", "upload", "upload"])
         self.assertIn("--draft", gh.call_args_list[0].args)
+        self.assertEqual(gh.call_args_list[0].args[-2:], ("--notes-file", self.cache / tag / "release-notes.md"))
 
     def test_bad_cache(self):
         tag = self.tags[0]
         with self.assertRaisesRegex(ValueError, "原提交"):
             release.prepare(self.root, tag, "other", True, False)
+        notes = self.cache / tag / "release-notes.md"
+        notes.write_text("- 另一份说明")
+        with self.assertRaisesRegex(ValueError, "发布说明"):
+            release.prepare(self.root, tag, "abc", True, False)
+        notes.write_text("- 更新\n")
         (self.cache / tag / "darwin-arm64.zip").write_bytes(b"bad")
         with self.assertRaisesRegex(ValueError, "校验失败"):
             release.prepare(self.root, tag, "abc", True, False)

@@ -8,8 +8,10 @@ import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
 try:
+    from changelog import release_notes
     from check_permissions import check as check_permissions
 except ImportError:
+    from .changelog import release_notes
     from .check_permissions import check as check_permissions
 
 TAG = re.compile(r"([a-z][a-z0-9-]{0,63})/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))")
@@ -60,8 +62,10 @@ def merge(index, entry):
 
 def package(tag, output):
     root, name, entry = load(tag)
+    entry["releaseNotes"] = release_notes(root, entry["version"])
     entry["assets"] = {}
     output.mkdir(parents=True, exist_ok=True)
+    (output / "release-notes.md").write_text(entry["releaseNotes"] + "\n", encoding="utf-8")
     for platform in PLATFORMS:
         if name is None:
             base = root

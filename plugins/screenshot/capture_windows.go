@@ -74,7 +74,7 @@ var (
 
 // captureRegion 抓取 disp 对应的整块显示器。area 是 mygo 的 DIP 坐标，
 // 只在 macOS 上需要；Windows 用显示器句柄取物理像素区域更可靠。
-func captureRegion(disp mygo.Display, _ mygo.Rectangle) ([]byte, image.Image, error) {
+func (a *app) captureRegion(disp mygo.Display, _ mygo.Rectangle) ([]byte, image.Image, error) {
 	if disp.ID == 0 {
 		return nil, nil, errors.New("无法识别当前显示器")
 	}

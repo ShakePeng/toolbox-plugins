@@ -80,13 +80,21 @@ go tool mygo build -platform darwin/arm64,windows/amd64 -sign "Toolbox Local Dev
 
 ```bash
 python3 -B -m unittest discover -s scripts
-python3 -B scripts/package_plugin.py file-diff/v0.1.1 --sign "Toolbox Local Dev"
+python3 -B scripts/package_plugin.py file-diff/v0.1.2 --sign "Toolbox Local Dev"
 ```
 
-脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.1/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
+脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.2/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
 
 - [x] 本地双平台打包、索引合并、防降级、SHA-256 及 macOS 解压后启动验证。
 - macOS 插件使用临时签名，Windows 未做代码签名。插件索引不做签名校验。
+
+## 插件更新日志
+
+每个插件在 `plugins/<id>/CHANGELOG.md` 的 `## [Unreleased]` 下维护本次变更，参考[截图标注](plugins/screenshot/CHANGELOG.md)。用三级标题分组，每项占一行，以 `- ` 开头。公共工具和 SDK 变更记录在[仓库更新日志](CHANGELOG.md)。
+
+打包优先读取目标版本的小节，尚未归档时读未发布小节。正文至少包含一条更新。候选目录的 `release-notes.md` 用作 GitHub Release 说明，同一份正文写入索引的 `releaseNotes`，供新版宿主在更新弹窗中显示。旧索引不含此字段时仍可更新。
+
+本地发布和手动工作流在合并正式索引时一并归档插件日志，日期按北京时间计算。若未发布正文在打包后被改动，脚本停止归档，保留新内容。仅打包和演练不会修改工作区内的更新日志。
 
 ## 正式发布
 
@@ -107,7 +115,7 @@ python3 -B scripts/package_plugin.py file-diff/v0.1.1 --sign "Toolbox Local Dev"
 ./scripts/release.sh --all
 ```
 
-正式发布先构建整批插件，再逐个推送轻量 Tag、创建 Release 草稿、上传双平台 ZIP 并公开。全部成功后在临时克隆中合并 store/index.json，统一提交并推送 main，冲突时最多尝试 5 次。成功后执行 `git pull --ff-only` 同步本地 main。不要手工修改索引或覆盖已发布版本。
+正式发布先构建整批插件，再逐个推送轻量 Tag、创建 Release 草稿、上传双平台 ZIP 并公开。全部成功后在临时克隆中合并 store/index.json 并归档各插件更新日志，统一提交并推送 main，冲突时最多尝试 5 次。成功后执行 `git pull --ff-only` 同步本地 main。不要手工修改索引或覆盖已发布版本。
 
 ### 中断恢复
 
@@ -122,13 +130,13 @@ python3 -B scripts/package_plugin.py file-diff/v0.1.1 --sign "Toolbox Local Dev"
 
 ### 手动 Actions 备用入口
 
-推送 Tag 不会触发 Actions。需要在 GitHub 上构建时，手动推送指向目标提交的插件 Tag，在 Actions → 插件发布 → Run workflow 中填写已有 Tag（例如 `file-diff/v0.1.1`）。手动工作流仍会重新构建，只用于独立发布，不用于接管本地中断的任务。
+推送 Tag 不会触发 Actions。需要在 GitHub 上构建时，手动推送指向目标提交的插件 Tag，在 Actions → 插件发布 → Run workflow 中填写已有 Tag（例如 `file-diff/v0.1.2`）。手动工作流仍会重新构建，只用于独立发布，不用于接管本地中断的任务。
 
 - 本地演练索引合并（不创建 Release、不改正式索引）：
 
 ```bash
 cp store/index.json /tmp/index.json
-python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.1/index.json /tmp/index.json file-diff/v0.1.1
+python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.2/index.json /tmp/index.json file-diff/v0.1.2
 ```
 
 
@@ -138,7 +146,7 @@ python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.1/index.json /t
 在主仓库 `toolbox-v3` 根目录执行以下命令，导入已构建的本机候选包。多个索引作为参数一次传入，命令会替换开发商店的候选列表。
 
 ```bash
-go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.1/index.json
+go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.2/index.json
 ```
 
 重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/toolbox-plugin disable file-diff` 停用已安装的开发副本，再测试商店版。
@@ -186,7 +194,7 @@ python3 -B scripts/package_plugin.py vscode/v0.1.0
 go work use ./plugins/image-compress ./plugins/translate ./plugins/screenshot
 go test -race ./plugins/image-compress ./plugins/translate ./plugins/screenshot
 TOOLBOX_TEST_OVERLAY=1 go test -count=1 -v ./plugins/screenshot
-python3 -B scripts/package_plugin.py image-compress/v0.1.1 --sign "Toolbox Local Dev"
+python3 -B scripts/package_plugin.py image-compress/v0.1.2 --sign "Toolbox Local Dev"
 ```
 
 - [x] 三个 0.1.0 候选包均已构建双平台产物，验证本地安装、卸载与重装。

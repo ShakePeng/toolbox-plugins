@@ -30,7 +30,7 @@ func TestInit(t *testing.T) {
 	if m.ID != "my-plugin" || m.Name != "测试插件" || m.Keyword != "my-plugin" {
 		t.Fatalf("生成清单不符：%+v", m)
 	}
-	for _, name := range []string{"mygo.json", "go.mod", "main.go"} {
+	for _, name := range []string{"mygo.json", "go.mod", "main.go", "CHANGELOG.md"} {
 		if _, err = os.Stat(filepath.Join(dir, name)); err != nil {
 			t.Fatal(err)
 		}

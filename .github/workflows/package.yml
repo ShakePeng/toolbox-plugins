@@ -87,7 +87,7 @@ jobs:
           fi
       - name: 创建 GitHub Release
         if: steps.state.outputs.skip != 'true'
-        run: gh release create "$PLUGIN_TAG" candidate/*.zip --latest=false --title "$PLUGIN_TAG" --notes "插件 ${PLUGIN_TAG}"
+        run: gh release create "$PLUGIN_TAG" candidate/*.zip --latest=false --title "$PLUGIN_TAG" --notes-file candidate/release-notes.md
       - name: 合并正式商店索引
         if: steps.state.outputs.skip != 'true'
         run: |
@@ -95,12 +95,13 @@ jobs:
             git -C index-repo fetch --depth 1 origin main
             git -C index-repo reset --hard FETCH_HEAD
             python3 -B index-repo/scripts/release_index.py candidate/index.json index-repo/store/index.json "$PLUGIN_TAG"
-            if git -C index-repo diff --quiet -- store/index.json; then
+            changelog="plugins/${PLUGIN_TAG%%/*}/CHANGELOG.md"
+            if git -C index-repo diff --quiet -- store/index.json "$changelog"; then
               echo "正式索引已包含 $PLUGIN_TAG"
               exit 0
             fi
             git -C index-repo -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "发布插件 ${PLUGIN_TAG}" -- store/index.json
+              commit -m "chore: 发布插件 ${PLUGIN_TAG}" -- store/index.json "$changelog"
             if git -C index-repo push origin HEAD:main; then
               exit 0
             fi

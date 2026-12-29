@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from changelog import archive
 from package_plugin import TAG, catalog_entries, merge
 
 
@@ -35,6 +36,9 @@ def update(candidate, repo_index, tag):
     for plugin in plugins:
         key = "plugins" if legacy.issuperset(plugin.get("permissions", [])) else "extendedPlugins"
         data.setdefault(key, []).append(plugin)
+    # 单独演练合并到临时 index.json 时不改动仓库日志。
+    if "releaseNotes" in entry and Path(repo_index).parts[-2:] == ("store", "index.json"):
+        archive(Path(repo_index).parent.parent, entry)
     Path(repo_index).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     return data
 

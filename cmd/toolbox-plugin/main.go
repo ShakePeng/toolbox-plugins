@@ -238,6 +238,7 @@ func runInit(args []string) error {
 	}{
 		{"manifest.json", string(manifest) + "\n"},
 		{"mygo.json", string(config) + "\n"},
+		{"CHANGELOG.md", "# 更新日志\n\n## [Unreleased]\n"},
 		{"go.mod", mod.String()},
 		{"main.go", source.String()},
 	}
