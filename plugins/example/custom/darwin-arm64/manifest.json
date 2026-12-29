@@ -1,0 +1,10 @@
+{
+  "id": "example",
+  "category": "other",
+  "name": "插件示例",
+  "keyword": "example",
+  "apiVersion": 1,
+  "version": "0.1.0",
+  "platform": "darwin-arm64",
+  "entry": "Toolbox Example.app/Contents/MacOS/Toolbox Example"
+}

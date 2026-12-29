@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 )
@@ -53,7 +53,7 @@ func main() {
 					if c.Action != "status" {
 						w.Update(func() {})
 					}
-					reply.Light, reply.Focused = light, w.IsFocused()
+					reply.Light, reply.Focused, reply.Visible = light, w.IsFocused(), w.IsVisible()
 				})
 				return
 			})

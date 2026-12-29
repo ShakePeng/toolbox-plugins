@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"image"
 	"image/png"
 	"os"

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 )
 
 func TestInit(t *testing.T) {

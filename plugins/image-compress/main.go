@@ -2,7 +2,7 @@ package main
 
 import (
 	"encoding/json"
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"github.com/egoist/mygo"
 	"log"
 	"os"

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"log"
 	"os"
 	"strings"

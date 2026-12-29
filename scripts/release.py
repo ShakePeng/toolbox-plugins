@@ -190,7 +190,7 @@ def main():
         run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "scripts", cwd=work)
         modules = [f"./plugins/{t.split('/')[0]}" for t in tags]
         run("go", "work", "init", ".", *(m for m in modules if (work / m / "go.mod").exists()), cwd=work)
-        run("go", "work", "edit", f"-replace=github.com/{REPO}/sdk=./sdk", cwd=work)
+        run("go", "work", "edit", "-replace=github.com/ShakePeng/toolbox/sdk=./sdk", cwd=work)
         if args.dry_run:
             # 允许对已发布版本演练打包，不参与正式索引合并。
             (work / INDEX).write_text('{"plugins":[]}')

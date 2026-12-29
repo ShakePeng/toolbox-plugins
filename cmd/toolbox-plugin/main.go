@@ -19,7 +19,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"github.com/fsnotify/fsnotify"
 )
 
@@ -35,7 +35,7 @@ run 与 install 支持 -app 指定宿主应用（Toolbox 或 Toolbox V3 Dev）�
 宿主开发模式：开发版（Toolbox V3 Dev）默认开启；正式版需用 --dev 或 TOOLBOX_DEV=1 启动。`
 
 const (
-	sdkModule   = "github.com/ShakePeng/toolbox-plugins/sdk"
+	sdkModule   = "github.com/ShakePeng/toolbox/sdk"
 	sdkVersion  = "v0.1.1"
 	mygoVersion = "v0.8.3"
 	goVersion   = "1.27.3"
@@ -103,7 +103,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/ShakePeng/toolbox-plugins/sdk"
+	"github.com/ShakePeng/toolbox/sdk"
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 )
@@ -286,12 +286,16 @@ func readManifest(src string) (sdk.Manifest, error) {
 	return m, nil
 }
 
-// localSDK 返回同一仓库里的 SDK 目录，独立项目返回空串。
+// localSDK 优先使用同级宿主的 SDK，其次使用仓库副本，独立项目返回空串。
 func localSDK(src string) string {
 	dir := src
 	for {
 		sdkDir := filepath.Join(dir, "sdk")
 		if data, err := os.ReadFile(filepath.Join(sdkDir, "go.mod")); err == nil && strings.Contains(string(data), "module "+sdkModule) {
+			hostSDK := filepath.Join(dir, "..", "toolbox", "sdk")
+			if data, err := os.ReadFile(filepath.Join(hostSDK, "go.mod")); err == nil && strings.Contains(string(data), "module "+sdkModule) {
+				return hostSDK
+			}
 			return sdkDir
 		}
 		parent := filepath.Dir(dir)

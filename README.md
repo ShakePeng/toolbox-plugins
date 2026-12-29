@@ -1,6 +1,6 @@
 # Toolbox 官方插件
 
-使用 Go 1.27.3。SDK 是仓库内 `sdk/` 目录的独立模块 `github.com/ShakePeng/toolbox-plugins/sdk`，以 `sdk/vX.Y.Z` tag 发布；主程序仓库 `toolbox-v3/sdk` 有改动时同步复制过来。
+使用 Go 1.27.3。SDK 在 [toolbox/sdk](https://github.com/ShakePeng/toolbox/tree/main/sdk) 维护和发布，外部作者可按 [独立 ZIP 指南](sdk/README.md) 接入。本仓库的 `sdk/` 是供独立开发和打包使用的副本，SDK 变更后从宿主同步。
 
 ## 插件分类
 
@@ -54,18 +54,18 @@ toolbox-plugin run
 ```
 
 - `init` 生成 `manifest.json`、`mygo.json`、`go.mod`、`main.go`；目录名就是插件 ID（小写字母开头，只含 `a-z0-9-`），同时作为默认触发词，至少两个字符。
-- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox-plugins/sdk v0.1.1`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
+- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox/sdk v0.1.1`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
 - 独立插件默认面向开发版 `Toolbox V3 Dev`；若本机只有正式版数据目录，会写入 `~/Library/Application Support/Toolbox/dev-plugins`，此时宿主需以 `Toolbox --dev`（或环境变量 `TOOLBOX_DEV=1`）启动才能加载。
 - 用 `-app Toolbox` 或 `-app "Toolbox V3 Dev"` 可显式指定宿主目录。
-- 发布仍只从官方索引安装，第三方插件保持关闭；本地开发加载的只是本机可信源码。
+- 官方商店只从官方索引安装。独立作者可按 [示例插件打包说明](plugins/example/custom/README.md) 生成单平台 ZIP，通过「自定义插件」离线导入。
 
 ## 检查与打包
 
-开发命令会自动生成临时工作区。若要直接使用 Go 工具，首次在仓库根目录创建本地工作区，已有工作区时使用 `go work use` 补齐模块。
+开发命令会自动生成临时工作区，优先使用同级仓库的 `../toolbox/sdk`，单独克隆时使用 `./sdk`。下方命令按同级仓库布局编写，单独克隆时将路径换成 `./sdk`。若要直接使用 Go 工具，首次在仓库根目录创建本地工作区，已有工作区时使用 `go work use` 补齐模块。
 
 ```bash
 go work init . ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/image-compress ./plugins/translate ./plugins/screenshot
-go work edit -replace=github.com/ShakePeng/toolbox-plugins/sdk=./sdk
+go work edit -replace=github.com/ShakePeng/toolbox/sdk=../toolbox/sdk
 go test ./... ./plugins/example/... ./plugins/file-diff/... ./plugins/ai-chat/... ./plugins/image-compress/... ./plugins/translate/... ./plugins/screenshot/...
 cd plugins/file-diff
 go tool mygo vet .
@@ -231,5 +231,5 @@ python3 -B scripts/package_plugin.py translate/v0.1.0 --sign "Toolbox Local Dev"
 4. 执行 `go test ./...`、`go tool mygo vet .` 和 `package_plugin.py`，再按「商店本地验证」导入开发版试用。
 
 - [x] 清单权限声明、打包前权限检查、SDK 文档与最小模板（`plugins/example`）。
-- [x] 宿主不校验插件签名（个人自用，只从官方索引安装），插件进程环境隔离，商店卡片在安装前展示权限。
-- [ ] 第三方插件保持关闭。开放前还需要确定签名与分发流程、提交审核规则，以及比声明和静态检查更强的隔离手段。
+- [x] 宿主不校验插件签名（官方商店只从官方索引安装），插件进程环境隔离，商店卡片在安装前展示权限。
+- [x] 自定义 ZIP 由用户手动导入。插件以当前用户身份运行，没有系统级沙箱，只应加载可信来源。
