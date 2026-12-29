@@ -3,18 +3,13 @@
 宿主没有系统级沙箱，这里只覆盖插件常用的 MyGo 与系统接口，打包时拦截
 “用了却没声明”的情况；绕过接口直接调用系统 API 的用法仍需发布前人工审核。
 """
+import json
 import re
 from pathlib import Path
 
-# 与本仓库 sdk/manifest.go 的权限常量保持一致。
-PERMISSIONS = (
-    "clipboard",
-    "files",
-    "network",
-    "screen",
-    "openExternal",
-    "accessibility",
-)
+PERMISSIONS = {p["id"] for p in json.loads(
+    (Path(__file__).resolve().parents[1] / "sdk/permissions.json").read_text(encoding="utf-8")
+)}
 
 USAGE = {
     "clipboard": r"mygo\.Clipboard\.",
@@ -37,7 +32,7 @@ def used(root: Path) -> set[str]:
 
 def check(manifest: dict, root: Path) -> None:
     declared = manifest.get("permissions", [])
-    if not isinstance(declared, list) or len(set(declared)) != len(declared) or any(p not in PERMISSIONS for p in declared):
+    if not isinstance(declared, list) or any(not isinstance(p, str) or p not in PERMISSIONS for p in declared) or len(set(declared)) != len(declared):
         raise ValueError("插件权限声明无效")
     if manifest.get("type") in ("search", "project") and declared:
         raise ValueError("配置插件不能声明权限")

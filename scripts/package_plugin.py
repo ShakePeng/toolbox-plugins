@@ -42,8 +42,12 @@ def load(tag):
     return root, name, {**manifest, "version": version}
 
 
+def catalog_entries(index):
+    return index["plugins"] + index.get("extendedPlugins", [])
+
+
 def merge(index, entry):
-    items = {item["id"]: item for item in index["plugins"]}
+    items = {item["id"]: item for item in catalog_entries(index)}
     old = items.get(entry["id"])
     if old:
         current = tuple(map(int, old["version"].split(".")))

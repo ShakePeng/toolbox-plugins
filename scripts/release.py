@@ -10,7 +10,7 @@ import sys
 import tempfile
 import time
 
-from package_plugin import TAG, PLATFORMS, load
+from package_plugin import TAG, PLATFORMS, catalog_entries, load
 from release_index import entry_for, update
 
 REPO = "ShakePeng/toolbox-plugins"
@@ -27,7 +27,7 @@ def read(path):
 
 
 def select(names, preview=False):
-    versions = {p["id"]: p["version"] for p in read(INDEX)["plugins"]}
+    versions = {p["id"]: p["version"] for p in catalog_entries(read(INDEX))}
     tags = []
     for name in dict.fromkeys(names or sorted(p.parent.name for p in Path("plugins").glob("*/manifest.json"))):
         if not names and name == "example":

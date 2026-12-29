@@ -206,7 +206,9 @@ SDK 的协议、清单字段和权限说明见本仓库 `sdk/README.md`。下面
 | `translate` | `clipboard`、`network` | 复制译文；请求翻译服务 |
 | `example` 与配置型插件 | 无 | — |
 
-打包前 `scripts/package_plugin.py` 会调用 `scripts/check_permissions.py`：清单里的权限名必须是 SDK 定义的六项之一、不能重复、配置型插件不能声明；源码里出现的 `mygo.Clipboard`、`mygo.Dialog.Open/Save`、`DroppedFiles`、`UserHomeDir`、`net/http`、`netproxy`、`CapturePage`、`CGWindow*`、`screencapture`、`mygo.Shell`、`AXUIElement` 等调用，必须在清单里声明对应权限，否则打包失败。这项检查只覆盖常用接口，直接调用系统 API 的用法需要人工审核。
+正式发布时，使用新增权限的插件写入同一索引的 `extendedPlugins`，旧宿主只读取 `plugins`，新宿主合并读取两组。安装时展示权限说明，更新时突出新增权限。
+
+打包前 `scripts/package_plugin.py` 会调用 `scripts/check_permissions.py`：清单里的权限名必须是 [SDK 权限字典](sdk/permissions.json) 定义的 34 项之一、不能重复、配置型插件不能声明；源码里出现的 `mygo.Clipboard`、`mygo.Dialog.Open/Save`、`DroppedFiles`、`UserHomeDir`、`net/http`、`netproxy`、`CapturePage`、`CGWindow*`、`screencapture`、`mygo.Shell`、`AXUIElement` 等调用，必须在清单里声明对应权限，否则打包失败。这项检查只覆盖常用接口，直接调用系统 API 的用法需要人工审核。
 
 ```bash
 python3 -B -m unittest discover -s scripts

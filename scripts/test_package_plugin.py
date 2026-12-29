@@ -96,7 +96,9 @@ class PackageTest(unittest.TestCase):
             (root / "manifest.json").write_text('{"id":"demo","permissions":["files"]}')
             with self.assertRaisesRegex(ValueError, "未声明的权限"):
                 load("demo/v1.0.0")
-            for bad in ('["shell"]', '["files","files"]', '"files"'):
+            (root / "manifest.json").write_text('{"id":"demo","permissions":["network","microphone","shell"]}')
+            self.assertEqual(load("demo/v1.0.0")[0], root)
+            for bad in ('["unknownPermission"]', '["files","files"]', '"files"'):
                 (root / "manifest.json").write_text(f'{{"id":"demo","permissions":{bad}}}')
                 with self.assertRaisesRegex(ValueError, "权限声明无效"):
                     load("demo/v1.0.0")
@@ -126,3 +128,19 @@ class ReleaseIndexTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "不匹配"):
                 update(candidate, index, "demo/v2.0.0")
             self.assertTrue(published(candidate, index, "demo/v1.0.0"))
+
+    def test_extended_permissions(self):
+        from release_index import published, update
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp) / "index.json"
+            index.write_text('{"plugins":[{"id":"other","version":"1.0.0"}]}')
+            candidate = self._candidate(tmp)
+            data = json.loads(candidate.read_text())
+            data["plugins"][0]["permissions"] = ["files", "microphone"]
+            candidate.write_text(json.dumps(data))
+            result = update(candidate, index, "demo/v1.0.0")
+            self.assertEqual([p["id"] for p in result["plugins"]], ["other"])
+            self.assertEqual(result["extendedPlugins"], data["plugins"])
+            self.assertTrue(published(candidate, index, "demo/v1.0.0"))
+            result = update(self._candidate(tmp, "1.1.0"), index, "demo/v1.1.0")
+            self.assertNotIn("extendedPlugins", result)
