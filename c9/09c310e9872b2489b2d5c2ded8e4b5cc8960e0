@@ -1,0 +1,79 @@
+.github/workflows/package.yml
+  s_7c2c94704c625d::t_78b47f2ce8c7a5 90,98-99,104
+AGENTS.md
+  s_7c2c94704c625d::t_9e3a2317d63629 1-8
+CHANGELOG.md
+  s_7c2c94704c625d::t_a5029856143c7d 1-9
+README.md
+  s_7c2c94704c625d::t_f306bcc281c620 83,86,91-98,118,133,139,149,197
+cmd/toolbox-plugin/main.go
+  s_7c2c94704c625d::t_55e4393c9f8144 241
+cmd/toolbox-plugin/main_test.go
+  s_7c2c94704c625d::t_7172432bec41b9 33
+plugins/ai-chat/CHANGELOG.md
+  s_7c2c94704c625d::t_5ba525347f3f80 1-19
+plugins/ai-chat/mygo.json
+  s_7c2c94704c625d::t_8003e4c5944599 4
+plugins/example/CHANGELOG.md
+  s_7c2c94704c625d::t_c7c3001d70936a 1-7
+plugins/file-diff/CHANGELOG.md
+  s_7c2c94704c625d::t_6195b57eaa3d6a 1-19
+plugins/file-diff/mygo.json
+  s_7c2c94704c625d::t_ebb2eded7be641 4
+plugins/fork/CHANGELOG.md
+  s_7c2c94704c625d::t_20abd91d473fb8 1-13
+plugins/image-compress/CHANGELOG.md
+  s_7c2c94704c625d::t_240fe484f8e5fe 1-19
+plugins/image-compress/mygo.json
+  s_7c2c94704c625d::t_595c6d69c7decd 4
+plugins/screenshot/CHANGELOG.md
+  s_7c2c94704c625d::t_012266bb214a2c 1-23
+plugins/screenshot/capture.go
+  s_7c2c94704c625d::t_cb6e29b28dd779 39-43,121,123,129,132-134,140,145,151,158-172,213,281-285
+plugins/screenshot/capture_darwin.go
+  s_7c2c94704c625d::t_6250d2365849bf 12-14,20,30,35,40,45-46
+plugins/screenshot/capture_other.go
+  s_7c2c94704c625d::t_7456124a9d45e1 13
+plugins/screenshot/capture_windows.go
+  s_7c2c94704c625d::t_6611e2f439d2cc 77
+plugins/screenshot/mygo.json
+  s_7c2c94704c625d::t_f55b67bcd95b0c 4
+plugins/trae/CHANGELOG.md
+  s_7c2c94704c625d::t_96e05a56d94b2b 1-13
+plugins/translate/CHANGELOG.md
+  s_7c2c94704c625d::t_cbecd95405931a 1-19
+plugins/translate/mygo.json
+  s_7c2c94704c625d::t_2161c9f85c65d5 4
+plugins/vscode/CHANGELOG.md
+  s_7c2c94704c625d::t_f99b897ef02664 1-13
+plugins/web-search/CHANGELOG.md
+  s_7c2c94704c625d::t_3e3b231877f402 1-13
+scripts/changelog.py
+  s_7c2c94704c625d::t_3b2eae1a256253 1-47
+scripts/package_plugin.py
+  s_7c2c94704c625d::t_cf235aa01fa6b4 11,14,65,68
+scripts/release.py
+  s_7c2c94704c625d::t_d1aa8ca2af1bd8 67-68,102,130,136,138
+scripts/release_index.py
+  s_7c2c94704c625d::t_7efc7f5d16d399 6,39-41
+scripts/test_package_plugin.py
+  s_7c2c94704c625d::t_b94071445071b9 52-56,59-61,76-77,82,157-181
+scripts/test_release.py
+  s_7c2c94704c625d::t_e1889624a2d667 26,33-36,71,77-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "c909c310e9872b2489b2d5c2ded8e4b5cc8960e0",
+  "prompts": {},
+  "sessions": {
+    "s_7c2c94704c625d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfba-aeb7-76b3-a335-53b95b9e1bcd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
