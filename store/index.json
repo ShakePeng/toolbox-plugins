@@ -95,20 +95,20 @@
         "files",
         "network"
       ],
-      "version": "0.1.2",
-      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
+      "version": "0.1.3",
+      "releaseNotes": "### 修复\n\n- 图片压缩窗口、压缩设置和系统应用图标统一使用插件商店的绿色彩色图标。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Tiny.app/Contents/MacOS/Toolbox Tiny",
-          "size": 6064312,
-          "sha256": "3fcd2b298bdcf48eb7e67054139031b0eb4f8a59eeedfaad75518d3a6aee64ab",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.2/image-compress-0.1.2-darwin-arm64.zip"
+          "size": 6711849,
+          "sha256": "827a2f663d1fdcc416d02e861042d3ab88bcbf365aa135fc839d86ed7a9acd31",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.3/image-compress-0.1.3-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Tiny.exe",
-          "size": 6853567,
-          "sha256": "d01de2a670c720c98bef44b6b4ba0324918a00707ad5220f5bcd7f6930d216db",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.2/image-compress-0.1.2-windows-amd64.zip"
+          "size": 6912935,
+          "sha256": "ef0af4fb6d65afaa671363415fa44978e4a8606d145b5ec78ebef0ff2e6d559c",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.3/image-compress-0.1.3-windows-amd64.zip"
         }
       }
     },
