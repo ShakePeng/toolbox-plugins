@@ -1,0 +1,27 @@
+README.md
+  s_a6699aefd95b8a::t_83d15d146ff301 89,93-95,98-107,110-125
+scripts/release.py
+  s_a6699aefd95b8a::t_202f5fec264635 1-210
+scripts/release.sh
+  s_a6699aefd95b8a::t_6b1fe912de28da 1-4
+scripts/test_package_plugin.py
+  s_a6699aefd95b8a::t_33389c752292e3 1-2,13-23
+scripts/test_release.py
+  s_a6699aefd95b8a::t_5e2e01ee095cff 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "878eeb00f0e19900cf42534b08f2fa2e83f37f9d",
+  "prompts": {},
+  "sessions": {
+    "s_a6699aefd95b8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb1-f5af-74c2-91a0-7bb9330dd351",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
