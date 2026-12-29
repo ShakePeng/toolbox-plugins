@@ -1,0 +1,31 @@
+cmd/toolbox-plugin/main.go
+  s_d7ea09aa9f8904::t_22017f6281db12 117
+plugins/ai-chat/main.go
+  s_d7ea09aa9f8904::t_9926ad17bf5ecb 20
+plugins/example/main.go
+  s_d7ea09aa9f8904::t_2f7992b620c023 19
+plugins/file-diff/main.go
+  s_d7ea09aa9f8904::t_312480ba6ed558 100
+plugins/image-compress/main.go
+  s_d7ea09aa9f8904::t_cc41226742fc56 105
+plugins/screenshot/main.go
+  s_d7ea09aa9f8904::t_6666e4d21b4247 42
+plugins/translate/main.go
+  s_d7ea09aa9f8904::t_2711d0e6557f65 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "750d4e7c14a0daf3223b46920d4c26144d151ff9",
+  "prompts": {},
+  "sessions": {
+    "s_d7ea09aa9f8904": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf90-cf91-7df2-a12c-661e6504d1b5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
