@@ -12,19 +12,20 @@
       "permissions": [
         "network"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox AI Chat.app/Contents/MacOS/Toolbox AI Chat",
-          "size": 2992192,
-          "sha256": "8ef638204e1d2f5b35a8808f31716671d4a58ba1e6d00eabc40eaf8e4567467b",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.1/ai-chat-0.1.1-darwin-arm64.zip"
+          "size": 2953149,
+          "sha256": "487b7a1350ca1cb79ba3490fe85156e5db560cbf558f7cec8c93b5c2668e3910",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.2/ai-chat-0.1.2-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox AI Chat.exe",
-          "size": 3255440,
-          "sha256": "b75c5ab395b24ee065c05b827accfdae7fffc714eb10677d7eefcb9ad7c8f49c",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.1/ai-chat-0.1.1-windows-amd64.zip"
+          "size": 3257309,
+          "sha256": "e4f7c1a8c687802bbbc6afd61f12d7382a460f517fba36e7be5aa99f137a1ed6",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.2/ai-chat-0.1.2-windows-amd64.zip"
         }
       }
     },
@@ -40,19 +41,20 @@
       "permissions": [
         "files"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox File Diff.app/Contents/MacOS/Toolbox File Diff",
-          "size": 4779144,
-          "sha256": "7d2533c2450397f86df8f1ef22730d79095197599e33a1c4055302762e1a18af",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.1/file-diff-0.1.1-darwin-arm64.zip"
+          "size": 4706265,
+          "sha256": "4aa007a2fb60e6fc47ea84ebd8681db17e38b5923e9c1aa9951b44f501eb05ff",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.2/file-diff-0.1.2-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox File Diff.exe",
-          "size": 5157934,
-          "sha256": "e046a8695babf341d60eeec5c697e55779222bcd6c4012c1b63043495c59fcb9",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.1/file-diff-0.1.1-windows-amd64.zip"
+          "size": 5160170,
+          "sha256": "ed9749ec53d759ae5c6ec129a6ac8303a0bb4279ecd54ef0d0a0e678c03d7e3e",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.2/file-diff-0.1.2-windows-amd64.zip"
         }
       }
     },
@@ -93,19 +95,20 @@
         "files",
         "network"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Tiny.app/Contents/MacOS/Toolbox Tiny",
-          "size": 6146837,
-          "sha256": "cc4df10001679da46115c851e41c716b04346b95ae6ce2d2ca0280cfa3104496",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.1/image-compress-0.1.1-darwin-arm64.zip"
+          "size": 6064312,
+          "sha256": "3fcd2b298bdcf48eb7e67054139031b0eb4f8a59eeedfaad75518d3a6aee64ab",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.2/image-compress-0.1.2-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Tiny.exe",
-          "size": 6852880,
-          "sha256": "9615f2e6c7d728511816498937af7b448c2cc6cd71e4081fa5a5503e2d5cf8e2",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.1/image-compress-0.1.1-windows-amd64.zip"
+          "size": 6853567,
+          "sha256": "d01de2a670c720c98bef44b6b4ba0324918a00707ad5220f5bcd7f6930d216db",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.2/image-compress-0.1.2-windows-amd64.zip"
         }
       }
     },
@@ -122,19 +125,20 @@
         "clipboard",
         "files"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。\n\n### 优化\n\n- 记录抓屏、图像解码和覆盖层首次绘制的耗时，方便排查首次截图响应慢的问题。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Screenshot.app/Contents/MacOS/Toolbox Screenshot",
-          "size": 4229507,
-          "sha256": "a690e957530c53f4b773d36fa6b289312451a8befc1dd26e6f5615275fbe5696",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.1/screenshot-0.1.1-darwin-arm64.zip"
+          "size": 4175095,
+          "sha256": "cc07d661c4ad0fff7d43615d345ed5951e8c8552b339cb531b48a8843f647621",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.2/screenshot-0.1.2-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Screenshot.exe",
-          "size": 4687346,
-          "sha256": "f4989f6d6e1e1b2048d8fe590835f8ff43a669063bb4e56dfeccb20519c7345b",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.1/screenshot-0.1.1-windows-amd64.zip"
+          "size": 4690335,
+          "sha256": "fa1fd716530f97f4b8b49e25722986ae230925b66bc96df5a3fe3a5b9701e9bd",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.2/screenshot-0.1.2-windows-amd64.zip"
         }
       }
     },
@@ -175,19 +179,20 @@
         "clipboard",
         "network"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
-          "size": 4934194,
-          "sha256": "06acc0d879837de7b189e8121779176242df4e0e3f30c6a036720831bed8b830",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.1/translate-0.1.1-darwin-arm64.zip"
+          "size": 4867356,
+          "sha256": "53ad0f87dd5bcc8c4c26cdd9f19ec87d18542eb831a13ae13eb112af5171b8a8",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.2/translate-0.1.2-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Translate.exe",
-          "size": 5394656,
-          "sha256": "c5741e05976d122aff09d14f6c60fb7b567fb91e992f85ab682f11b3df69ba00",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.1/translate-0.1.1-windows-amd64.zip"
+          "size": 5396816,
+          "sha256": "106f2bfe3e94c45b810ff9627664c36b6375881006a5699f4989dc16dfc794d9",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.2/translate-0.1.2-windows-amd64.zip"
         }
       }
     },
