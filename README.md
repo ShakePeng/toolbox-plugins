@@ -54,7 +54,7 @@ toolbox-plugin run
 ```
 
 - `init` 生成 `manifest.json`、`mygo.json`、`go.mod`、`main.go`；目录名就是插件 ID（小写字母开头，只含 `a-z0-9-`），同时作为默认触发词，至少两个字符。
-- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox/sdk v0.1.1`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
+- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox/sdk v0.1.2`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
 - 独立插件默认面向开发版 `Toolbox V3 Dev`；若本机只有正式版数据目录，会写入 `~/Library/Application Support/Toolbox/dev-plugins`，此时宿主需以 `Toolbox --dev`（或环境变量 `TOOLBOX_DEV=1`）启动才能加载。
 - 用 `-app Toolbox` 或 `-app "Toolbox V3 Dev"` 可显式指定宿主目录。
 - 官方商店只从官方索引安装。独立作者可按 [示例插件打包说明](plugins/example/custom/README.md) 生成单平台 ZIP，通过「自定义插件」离线导入。
