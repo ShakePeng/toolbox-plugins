@@ -1,0 +1,25 @@
+plugins/image-compress/CHANGELOG.md
+  s_7c2c94704c625d::t_6fa504f4167333 5-8
+plugins/image-compress/icons.go
+  s_7c2c94704c625d::t_bc6adccc942c2d 3-20,23,85
+plugins/image-compress/image_compress_window.go
+  s_7c2c94704c625d::t_b409bf1be21db8 897
+plugins/image-compress/mygo.json
+  s_7c2c94704c625d::t_d4d9ee0374c281 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "345685d836149828449dde1836751339a39f6e06",
+  "prompts": {},
+  "sessions": {
+    "s_7c2c94704c625d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfba-aeb7-76b3-a335-53b95b9e1bcd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
