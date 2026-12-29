@@ -1,8 +1,6 @@
 name: 插件发布
 run-name: 插件发布 ${{ inputs.name && format('{0} ', inputs.name) || '' }}${{ inputs.tag || github.ref_name }}
 on:
-  push:
-    tags: ['*/v*', '!sdk/v*']
   workflow_dispatch:
     inputs:
       tag:

@@ -1,4 +1,5 @@
-from contextlib import chdir
+import os
+from contextlib import contextmanager
 import shutil
 import tempfile
 import unittest
@@ -7,6 +8,17 @@ from zipfile import ZipFile
 import json
 import hashlib
 from package_plugin import load, merge, package, PLATFORMS
+
+
+# macOS 自带的 Python 3.9 没有 contextlib.chdir。
+@contextmanager
+def chdir(path):
+    previous = Path.cwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(previous)
 
 
 class PackageTest(unittest.TestCase):

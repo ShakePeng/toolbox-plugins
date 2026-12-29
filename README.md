@@ -86,22 +86,44 @@ python3 -B scripts/package_plugin.py file-diff/v0.1.1 --sign "Toolbox Local Dev"
 脚本要求 Tag 中的 ID、版本分别与 manifest.json、mygo.json 一致。只测试和构建指定插件，输出至 `.dev/packages/file-diff/v0.1.1/`。候选 index.json 中的下载地址是未来发布地址，当前不会上传，也不会覆盖 store/index.json。
 
 - [x] 本地双平台打包、索引合并、防降级、SHA-256 及 macOS 解压后启动验证。
-- [x] 正式发布流水线已接入：推送 `插件ID/vX.Y.Z` tag 后，工作流只构建目标插件，创建 GitHub Release 上传双平台 ZIP，再把条目合并进 `store/index.json`（推送冲突自动重试）。插件索引不做签名校验。
-- [ ] 远端 Actions 首次真实 tag 发布待验证。macOS 插件仍使用临时签名，Windows 未做代码签名。
+- macOS 插件使用临时签名，Windows 未做代码签名。插件索引不做签名校验。
 
 ## 正式发布
 
-1. 确认版本并推送 tag。tag 必须指向 `main` 上的当前提交：
+在本地 Mac 安装 Go、Python 3.9+ 和 GitHub CLI，确认 Git 可以推送到官方仓库，`gh auth login` 已登录有发布权限的账号。首次使用前先将仅手动触发的工作流同步到 GitHub 的 main，避免旧工作流重复发布。
+
+原生插件在 mygo.json、配置型插件在 manifest.json 中更新版本。先演练，再将改动提交并推送到 main。正式发布要求工作区干净，当前 main 与 origin/main 一致。以下命令按需选择：
 
 ```bash
-git tag file-diff/v0.1.1
-git push origin file-diff/v0.1.1
+# 仅演练，允许未提交的改动和已发布版本，在临时目录中构建
+./scripts/release.sh translate fork --dry-run
+
+# 发布单个或多个插件
+./scripts/release.sh translate
+./scripts/release.sh translate screenshot image-compress
+
+# 自动选择新插件和版本有变化的插件，跳过 example，拒绝降级
+./scripts/release.sh --all --dry-run
+./scripts/release.sh --all
 ```
 
-`package` 任务校验 tag 指向的提交、运行测试、仅构建该插件；`publish` 任务创建 GitHub Release（标题与 tag 同名，上传两个平台 ZIP），然后循环拉取最新 `main`、用 `scripts/release_index.py` 合并条目并推送 `store/index.json`。
+正式发布先构建整批插件，再逐个推送轻量 Tag、创建 Release 草稿、上传双平台 ZIP 并公开。全部成功后在临时克隆中合并 store/index.json，统一提交并推送 main，冲突时最多尝试 5 次。成功后执行 `git pull --ff-only` 同步本地 main。不要手工修改索引或覆盖已发布版本。
 
-- 已完整发布的 tag 重跑会直接跳过；Release 已存在但索引条目与本次产物不一致时会失败，需要先删除该 Release 再重跑。Release 已创建但索引推送失败时，同样删除该 Release 后重跑。
-- `store/index.json` 只由流水线写入，禁止手工修改或覆盖已发布版本；脚本会拒绝降级和同版本不同产物。
+### 中断恢复
+
+保留原提交和本机 `.dev/releases/<插件ID>/v<版本>/` 下的 ZIP、候选索引及提交记录。在原命令后追加 `--resume`，例如：
+
+```bash
+./scripts/release.sh translate screenshot image-compress --resume
+./scripts/release.sh --all --resume
+```
+
+脚本复用已构建的包，核对远端 Tag、已有文件的大小和 SHA256，仅补传草稿缺失的整份 ZIP。已公开且校验通过的 Release 会跳过上传。若只剩索引未推送，重跑即可补齐索引。提交或校验不匹配时停止，不覆盖远端文件。若构建前就发现版本错误且需要修改代码，请先核实远端状态，避免复用已经发布的版本号。
+
+### 手动 Actions 备用入口
+
+推送 Tag 不会触发 Actions。需要在 GitHub 上构建时，手动推送指向目标提交的插件 Tag，在 Actions → 插件发布 → Run workflow 中填写已有 Tag（例如 `file-diff/v0.1.1`）。手动工作流仍会重新构建，只用于独立发布，不用于接管本地中断的任务。
+
 - 本地演练索引合并（不创建 Release、不改正式索引）：
 
 ```bash
