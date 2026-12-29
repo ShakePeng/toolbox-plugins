@@ -39,6 +39,7 @@ func main() {
 		name += " Dev"
 	}
 	mygo.App.SetName(name)
+	mygo.App.SetActivationPolicy(mygo.ActivationPolicyAccessory)
 	a := &app{}
 	mygo.App.OnWindowAllClosed(func() {})
 	mygo.App.WhenReady(func() {

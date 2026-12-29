@@ -156,7 +156,6 @@ func (a *app) showImageCompressor() {
 
 func (s *imageCompressSession) show() {
 	s.open = true
-	mygo.App.Dock.Show()
 	if s.win.IsMinimized() {
 		s.win.Restore()
 	}
@@ -170,7 +169,6 @@ func (s *imageCompressSession) hide() {
 	if s.pinned {
 		s.setPinned(false)
 	}
-	s.app.hideUnusedDock()
 }
 
 func (s *imageCompressSession) setPinned(pinned bool) {

@@ -17,6 +17,7 @@ func main() {
 		name += " Dev"
 	}
 	mygo.App.SetName(name)
+	mygo.App.SetActivationPolicy(mygo.ActivationPolicyAccessory)
 	mygo.App.WhenReady(func() {
 		var w *mygo.Window
 		go func() {

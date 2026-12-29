@@ -36,7 +36,6 @@ func (a *app) persist() error {
 	}
 	return err
 }
-func (a *app) hideUnusedDock() { mygo.App.Dock.Hide() }
 func (a *app) notify(s string) { log.Print(s) }
 func (a *app) shutdown() {
 	if a.compressor != nil {
@@ -103,6 +102,7 @@ func main() {
 		name += " Dev"
 	}
 	mygo.App.SetName(name)
+	mygo.App.SetActivationPolicy(mygo.ActivationPolicyAccessory)
 	a := &app{}
 	mygo.App.OnWindowAllClosed(func() {})
 	mygo.App.WhenReady(func() {

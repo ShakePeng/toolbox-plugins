@@ -97,6 +97,7 @@ func main() {
 		name += " Dev"
 	}
 	mygo.App.SetName(name)
+	mygo.App.SetActivationPolicy(mygo.ActivationPolicyAccessory)
 	mygo.SetFrontend(diffFrontend)
 	mygo.Bind(&DiffWindow{})
 	mygo.App.WhenReady(func() {
