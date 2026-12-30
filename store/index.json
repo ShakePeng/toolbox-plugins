@@ -30,6 +30,35 @@
       }
     },
     {
+      "id": "ai-supplier",
+      "category": "ai",
+      "name": "AI 供应商",
+      "keyword": "ai",
+      "description": "管理 OpenAI 兼容服务和模型，为划词翻译提供 AI 能力",
+      "apiVersion": 1,
+      "minHostVersion": "3.2.0",
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#68aaff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"13\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 7.5h.01M7 16.5h.01\"/></svg>",
+      "permissions": [
+        "network"
+      ],
+      "version": "0.1.0",
+      "releaseNotes": "### 新增\n\n- 支持管理 OpenAI 兼容供应商、获取和选择模型、测试连接，向划词翻译提供 AI 翻译服务。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox AI Supplier.app/Contents/MacOS/Toolbox AI Supplier",
+          "size": 4832956,
+          "sha256": "1f77abbd6d820af394cf47e7554969bae8dab706966c56cf716e89dd5891a503",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.0/ai-supplier-0.1.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox AI Supplier.exe",
+          "size": 5365262,
+          "sha256": "d7659953f73b0870a3944a82fc8dfb7a547ef732f3adfa1beecff11a8f93ddcc",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.0/ai-supplier-0.1.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
       "id": "file-diff",
       "category": "developer",
       "name": "文件对比",
@@ -168,35 +197,6 @@
       }
     },
     {
-      "id": "translate",
-      "category": "productivity",
-      "name": "划词翻译",
-      "keyword": "translate",
-      "description": "翻译选区或剪贴板文字",
-      "apiVersion": 1,
-      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 19 80 80\">\n  <defs>\n    <linearGradient id=\"rim\" x1=\".5\" y1=\"0\" x2=\".5\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".95\"/>\n      <stop offset=\".333333\" stop-color=\"#ffffff\" stop-opacity=\".1\"/>\n      <stop offset=\".666667\" stop-color=\"#ffffff\" stop-opacity=\".02\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".55\"/>\n    </linearGradient>\n    <radialGradient id=\"gloss\" cx=\".28\" cy=\".04\" r=\".75\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".52\"/>\n      <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\".12\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"front\" x1=\"0.25\" y1=\"0\" x2=\"0.7\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#96daff\"/>\n      <stop offset=\".33\" stop-color=\"#529cff\"/>\n      <stop offset=\".67\" stop-color=\"#2e6af5\"/>\n      <stop offset=\"1\" stop-color=\"#163bc5\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"23\" y=\"24\" width=\"70\" height=\"70\" rx=\"17\" fill=\"url(#front)\" stroke=\"url(#rim)\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"25\" width=\"68\" height=\"68\" rx=\"16\" fill=\"url(#gloss)\"/>\n  <path d=\"M48 37v6M34 44h28M56 45c-2 10-9 18-21 23M40 49c2 7 7 12 15 16M56 80l11-27h2l11 27M61 71h14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n",
-      "permissions": [
-        "clipboard",
-        "network"
-      ],
-      "version": "0.1.2",
-      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
-      "assets": {
-        "darwin-arm64": {
-          "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
-          "size": 4867356,
-          "sha256": "53ad0f87dd5bcc8c4c26cdd9f19ec87d18542eb831a13ae13eb112af5171b8a8",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.2/translate-0.1.2-darwin-arm64.zip"
-        },
-        "windows-amd64": {
-          "entry": "Toolbox Translate.exe",
-          "size": 5396816,
-          "sha256": "106f2bfe3e94c45b810ff9627664c36b6375881006a5699f4989dc16dfc794d9",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.2/translate-0.1.2-windows-amd64.zip"
-        }
-      }
-    },
-    {
       "id": "vscode",
       "name": "VS Code 快速打开",
       "keyword": "code",
@@ -261,6 +261,38 @@
           "size": 395,
           "sha256": "10018d0ce8763b5f862dc335a27b3883f0e068d7735e10aefe80923f40b96e91",
           "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/web-search/v0.1.0/web-search-0.1.0-windows-amd64.zip"
+        }
+      }
+    }
+  ],
+  "extendedPlugins": [
+    {
+      "id": "translate",
+      "category": "productivity",
+      "name": "划词翻译",
+      "keyword": "translate",
+      "description": "翻译选区或剪贴板文字",
+      "apiVersion": 1,
+      "iconSVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 19 80 80\">\n  <defs>\n    <linearGradient id=\"rim\" x1=\".5\" y1=\"0\" x2=\".5\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".95\"/>\n      <stop offset=\".333333\" stop-color=\"#ffffff\" stop-opacity=\".1\"/>\n      <stop offset=\".666667\" stop-color=\"#ffffff\" stop-opacity=\".02\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".55\"/>\n    </linearGradient>\n    <radialGradient id=\"gloss\" cx=\".28\" cy=\".04\" r=\".75\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".52\"/>\n      <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\".12\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"front\" x1=\"0.25\" y1=\"0\" x2=\"0.7\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#96daff\"/>\n      <stop offset=\".33\" stop-color=\"#529cff\"/>\n      <stop offset=\".67\" stop-color=\"#2e6af5\"/>\n      <stop offset=\"1\" stop-color=\"#163bc5\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"23\" y=\"24\" width=\"70\" height=\"70\" rx=\"17\" fill=\"url(#front)\" stroke=\"url(#rim)\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"25\" width=\"68\" height=\"68\" rx=\"16\" fill=\"url(#gloss)\"/>\n  <path d=\"M48 37v6M34 44h28M56 45c-2 10-9 18-21 23M40 49c2 7 7 12 15 16M56 80l11-27h2l11 27M61 71h14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n",
+      "permissions": [
+        "clipboard",
+        "network",
+        "ai"
+      ],
+      "version": "0.1.3",
+      "releaseNotes": "### 优化\n\n- Toolbox 3.2 起通过 AI 供应商插件执行 AI 翻译，支持流式显示，不再接收供应商密钥。\n- 补充商店详情中的功能介绍和使用方式。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
+          "size": 4868210,
+          "sha256": "bf771cefe60a7df9c097e0f2d4eb1cea3ba6ce4135c2d4d17e87c56770c7b7bf",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.3/translate-0.1.3-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Translate.exe",
+          "size": 5398339,
+          "sha256": "99bbc5828efe3940e5769a96e285b560256f48a6e33cd6883e18023181c62e22",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.3/translate-0.1.3-windows-amd64.zip"
         }
       }
     }
