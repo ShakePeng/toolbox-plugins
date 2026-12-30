@@ -1,0 +1,153 @@
+CHANGELOG.md
+  s_325bf61b9a6bff::t_afeeb34f5d5a86 5-6
+plugins/ai-chat/CHANGELOG.md
+  s_325bf61b9a6bff::t_d96d81e504f929 5-6
+plugins/ai-chat/main.go
+  s_325bf61b9a6bff::t_fa36aaea89065e 27-29
+plugins/ai-chat/manifest.json
+  s_325bf61b9a6bff::t_64936f90e1e63b 12-17
+plugins/ai-chat/mygo.json
+  s_325bf61b9a6bff::t_e904c14a36a9bd 4
+plugins/ai-supplier/CHANGELOG.md
+  s_325bf61b9a6bff::t_c925aa630d0d9e 5-6
+plugins/ai-supplier/main.go
+  s_325bf61b9a6bff::t_96d300e113b898 60,122
+plugins/ai-supplier/manifest.json
+  s_325bf61b9a6bff::t_18fa9414c8ff6f 12-15
+plugins/ai-supplier/mygo.json
+  s_325bf61b9a6bff::t_df8246a5123d14 4
+plugins/file-diff/CHANGELOG.md
+  s_325bf61b9a6bff::t_821a17a5186dfb 5-6
+plugins/file-diff/main.go
+  s_325bf61b9a6bff::t_2ce2f81447cd1a 111-113
+plugins/file-diff/manifest.json
+  s_325bf61b9a6bff::t_17b92a0216377b 12-16
+plugins/file-diff/mygo.json
+  s_325bf61b9a6bff::t_1b5479b6b9345a 4
+plugins/fork/CHANGELOG.md
+  s_325bf61b9a6bff::t_6c83491b65f624 5-7
+plugins/fork/go.mod
+  s_325bf61b9a6bff::t_81be2ed6f8d901 1-23
+plugins/fork/go.sum
+  s_325bf61b9a6bff::t_600d925e64acc3 1-22
+plugins/fork/main.go
+  s_325bf61b9a6bff::t_dec18fa0a44277 1-5
+plugins/fork/manifest.json
+  s_325bf61b9a6bff::t_60bb86ff3cea0d 8-18
+plugins/fork/mygo.json
+  s_325bf61b9a6bff::t_c4fc1495a05123 1-6
+plugins/image-compress/CHANGELOG.md
+  s_325bf61b9a6bff::t_aa02c014cceee6 5-6
+plugins/image-compress/main.go
+  s_325bf61b9a6bff::t_14478d3357226c 113-115
+plugins/image-compress/manifest.json
+  s_325bf61b9a6bff::t_f12bab2d7150b2 12-16
+plugins/image-compress/mygo.json
+  s_325bf61b9a6bff::t_e8e9539435d351 4
+plugins/screenshot/CHANGELOG.md
+  s_325bf61b9a6bff::t_65e051e80ce57f 5-6
+plugins/screenshot/main.go
+  s_325bf61b9a6bff::t_0ecb313ccd2f3d 50-52
+plugins/screenshot/manifest.json
+  s_325bf61b9a6bff::t_94d03d72c68e92 13-17
+plugins/screenshot/mygo.json
+  s_325bf61b9a6bff::t_9e07df56298054 4
+plugins/trae/CHANGELOG.md
+  s_325bf61b9a6bff::t_3e054a419bd37c 5-7
+plugins/trae/go.mod
+  s_325bf61b9a6bff::t_f4bd9c1870ee19 1-23
+plugins/trae/go.sum
+  s_325bf61b9a6bff::t_a4b61aea9d4ba5 1-22
+plugins/trae/main.go
+  s_325bf61b9a6bff::t_3de1464cf6326d 1-5
+plugins/trae/manifest.json
+  s_325bf61b9a6bff::t_7ca9abd1700830 8-18
+plugins/trae/mygo.json
+  s_325bf61b9a6bff::t_6ad1da2a5fe3b1 1-6
+plugins/translate/CHANGELOG.md
+  s_325bf61b9a6bff::t_145b7158754669 5-7
+plugins/translate/ai.go
+  s_325bf61b9a6bff::t_f9cc1cede003a1 10-14
+plugins/translate/main.go
+  s_325bf61b9a6bff::t_e85a6190eaeee1 16-24,28,39-44,46-47,54-57,62-96,101-103,109-117,122-125,142
+plugins/translate/manifest.json
+  s_325bf61b9a6bff::t_0a0e75b23849b1 12-19
+plugins/translate/mygo.json
+  s_325bf61b9a6bff::t_4d316503d20c1d 4
+plugins/translate/provider.go
+  s_325bf61b9a6bff::t_f5e533096a83c1 1-316
+plugins/translate/settings.go
+  s_325bf61b9a6bff::t_ea396e942698c7 1-315
+plugins/translate/settings_test.go
+  s_325bf61b9a6bff::t_9afc240140207b 1-33
+plugins/translate/translation_window.go
+  s_325bf61b9a6bff::t_ba217c3e585d77 224,377
+plugins/vscode/CHANGELOG.md
+  s_325bf61b9a6bff::t_a3d6aaf5b78441 5-7
+plugins/vscode/go.mod
+  s_325bf61b9a6bff::t_2d251a3b849e2b 1-23
+plugins/vscode/go.sum
+  s_325bf61b9a6bff::t_e290ad61e5505d 1-22
+plugins/vscode/main.go
+  s_325bf61b9a6bff::t_6f3b787b63f2bc 1-5
+plugins/vscode/manifest.json
+  s_325bf61b9a6bff::t_9855ca755e9c61 8-18
+plugins/vscode/mygo.json
+  s_325bf61b9a6bff::t_97c1fb7f5917a5 1-6
+plugins/web-search/CHANGELOG.md
+  s_325bf61b9a6bff::t_8870d5c00fde80 5-7
+plugins/web-search/go.mod
+  s_325bf61b9a6bff::t_5ea87894c9603f 1-23
+plugins/web-search/go.sum
+  s_325bf61b9a6bff::t_10a8e4f19dd249 1-22
+plugins/web-search/main.go
+  s_325bf61b9a6bff::t_836336f9559eaf 1-5
+plugins/web-search/manifest.json
+  s_325bf61b9a6bff::t_46c34d557d099d 8-16
+plugins/web-search/mygo.json
+  s_325bf61b9a6bff::t_772376bcebae08 1-6
+scripts/test_package_plugin.py
+  s_325bf61b9a6bff::t_dfbb53e4262e96 67,69-76
+sdk/README.md
+  s_325bf61b9a6bff::t_41ef69179d3936 162-177
+sdk/manifest.go
+  s_325bf61b9a6bff::t_7121823f57699c 59-65,67
+sdk/protocol.go
+  s_325bf61b9a6bff::t_f4571cae422a8a 21-26,28-29
+searchkit/go.mod
+  s_325bf61b9a6bff::t_e9b6c7d7a4f543 1-20
+searchkit/go.sum
+  s_325bf61b9a6bff::t_15c1069edf6fff 1-22
+searchkit/launch.go
+  s_325bf61b9a6bff::t_e298c81136a20f 1-185
+searchkit/search.go
+  s_325bf61b9a6bff::t_804727cd174fce 1-284
+searchkit/search_test.go
+  s_325bf61b9a6bff::t_b11508d3864905 1-31
+searchkit/settings.go
+  s_325bf61b9a6bff::t_ec24852e972dd4 1-301
+searchkit/settings_test.go
+  s_325bf61b9a6bff::t_f17deacf465d48 1-26
+searchkit/theme.go
+  s_325bf61b9a6bff::t_be6519bc768930 1-104
+searchkit/vscode_run_other.go
+  s_325bf61b9a6bff::t_e18da2c7f4b221 1-9
+searchkit/vscode_run_windows.go
+  s_325bf61b9a6bff::t_82eb0c7ccbac48 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "5ff5f5008fe6dcf95d5dee70d638e0cb16bc52bf",
+  "prompts": {},
+  "sessions": {
+    "s_325bf61b9a6bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c49c-c369-7070-8a0a-f120c2dc097a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
