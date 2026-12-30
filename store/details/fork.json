@@ -1,0 +1,16 @@
+{
+  "id": "fork",
+  "description": "在启动器中按名称查找Git 仓库，回车后直接用 Fork 打开。",
+  "features": [
+    "支持添加多个项目根目录",
+    "只列出下一级 Git 仓库"
+  ],
+  "usage": "先安装 Fork，在功能中心添加项目文件夹。输入触发词和空格，再输入名称进行筛选。",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-28",
+      "releaseNotes": "### 新增\n\n- 在 Fork 中搜索并打开 Git 仓库。"
+    }
+  ]
+}

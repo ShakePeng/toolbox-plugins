@@ -6,3 +6,7 @@
 - 需要升级版本时，原生插件修改 `mygo.json`，配置型插件修改 `manifest.json`。不批量调整无关插件或 SDK 版本。已发布版本不可覆盖。
 - 发布前运行 `python3 -B -m unittest discover -s scripts` 和 `python3 -B scripts/release.py --dry-run <插件ID>`。打包从目标版本或未发布小节提取正文，GitHub Release 和商店索引的 `releaseNotes` 使用同一份内容。
 - 正式发布由本地发布脚本或手动工作流执行。合并正式索引时自动归档到 `## [版本号] - YYYY-MM-DD` 并保留空的未发布小节。不手工修改正式索引。未经明确要求不提交、推送、打标签或发布。
+
+## 商店详情
+
+每个官方插件的 `README.md` 使用一级标题、简介、`## 主要功能` 项目列表和 `## 使用方式`。版本历史来自 `CHANGELOG.md` 已归档小节，不展示 Unreleased。运行 `python3 -B scripts/plugin_details.py` 可重新生成 `store/details/<id>.json`。本地发布和手动工作流在归档后自动同步对应详情，无需修改 SDK 或索引字段。

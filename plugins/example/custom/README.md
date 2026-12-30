@@ -20,4 +20,4 @@ Copy-Item ../../custom/windows-amd64/manifest.json .
 Compress-Archive -Path manifest.json,"Toolbox Example.exe" -DestinationPath example.zip -Force
 ```
 
-打开「自定义插件」导入 example.zip。若已有官方示例，请在确认弹窗调整触发词。用启动器打开示例窗口，关闭后再尝试更新或卸载。
+打开「插件商店 → 安装本地插件」导入 example.zip。若已有官方示例，请在确认弹窗调整触发词。用启动器打开示例窗口，关闭后再尝试更新或卸载。

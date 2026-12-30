@@ -96,12 +96,14 @@ jobs:
             git -C index-repo reset --hard FETCH_HEAD
             python3 -B index-repo/scripts/release_index.py candidate/index.json index-repo/store/index.json "$PLUGIN_TAG"
             changelog="plugins/${PLUGIN_TAG%%/*}/CHANGELOG.md"
-            if git -C index-repo diff --quiet -- store/index.json "$changelog"; then
+            details="store/details/${PLUGIN_TAG%%/*}.json"
+            git -C index-repo add -- store/index.json "$changelog" "$details"
+            if git -C index-repo diff --cached --quiet -- store/index.json "$changelog" "$details"; then
               echo "正式索引已包含 $PLUGIN_TAG"
               exit 0
             fi
             git -C index-repo -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "chore: 发布插件 ${PLUGIN_TAG}" -- store/index.json "$changelog"
+              commit -m "chore: 发布插件 ${PLUGIN_TAG}" -- store/index.json "$changelog" "$details"
             if git -C index-repo push origin HEAD:main; then
               exit 0
             fi

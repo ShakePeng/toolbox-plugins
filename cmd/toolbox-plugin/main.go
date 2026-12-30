@@ -32,7 +32,7 @@ const usage = `用法：
   toolbox-plugin disable <插件 ID>         停用本地安装版
 
 run 与 install 支持 -app 指定宿主应用（Toolbox 或 Toolbox V3 Dev），默认自动选择。
-宿主开发模式：开发版（Toolbox V3 Dev）默认开启；正式版需用 --dev 或 TOOLBOX_DEV=1 启动。`
+Toolbox 3.2 起请在「插件开发」中点击「添加项目」。除 init 外的管理命令仅适用于旧宿主。`
 
 const (
 	sdkModule   = "github.com/ShakePeng/toolbox/sdk"
@@ -50,6 +50,9 @@ func main() {
 		log.Fatal(usage)
 	}
 	var err error
+	if os.Args[1] != "init" {
+		log.Print("本地目录命令仅兼容旧宿主。Toolbox 3.2 起请直接导入项目目录。")
+	}
 	switch os.Args[1] {
 	case "init":
 		err = runInit(os.Args[2:])
@@ -250,7 +253,8 @@ func runInit(args []string) error {
 	log.Printf("已生成插件项目 %s（%s）", id, abs)
 	fmt.Println("下一步：")
 	fmt.Printf("  cd %s\n", abs)
-	fmt.Println("  toolbox-plugin run")
+	fmt.Println("  go mod tidy")
+	fmt.Println("在 Toolbox 的「插件开发」中点击「添加项目」")
 	return nil
 }
 

@@ -174,6 +174,9 @@ class ReleaseIndexTest(unittest.TestCase):
             old = "## [0.9.0] - 2026-01-01\n\n- 旧功能\n"
             log.write_text("# 更新日志\n\n## [Unreleased]\n\n- 更新\n\n" + old)
             update(candidate, index, "demo/v1.0.0")
+            detail = json.loads((index.parent / "details/demo.json").read_text())
+            self.assertEqual([v["version"] for v in detail["versions"]], ["1.0.0", "0.9.0"])
+            self.assertEqual(detail["versions"][1]["date"], "2026-01-01")
             saved = log.read_text()
             self.assertIn("## [Unreleased]\n\n## [1.0.0] - ", saved)
             self.assertTrue(saved.endswith(old))

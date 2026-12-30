@@ -128,12 +128,14 @@ def publish(tag, target, commit, resume):
 def push_index(work, tags):
     # 仅在临时克隆中合并，发生并发推送时基于最新 main 重做整批合并。
     paths = [INDEX, *(Path("plugins") / tag.split("/")[0] / "CHANGELOG.md" for tag in tags)]
+    paths.extend(Path("store/details") / (tag.split("/")[0] + ".json") for tag in tags)
     for attempt in range(5):
         run("git", "fetch", "--no-tags", "origin", "main", cwd=work)
         run("git", "checkout", "--detach", "FETCH_HEAD", cwd=work)
         for tag in tags:
             update(CACHE / tag / "index.json", work / INDEX, tag)
-        if not run("git", "diff", "--", *paths, cwd=work):
+        run("git", "add", "--", *paths, cwd=work)
+        if not run("git", "diff", "--cached", "--", *paths, cwd=work):
             return
         run("git", "commit", "-m", "chore: 发布插件 " + "、".join(tags), "--", *paths, cwd=work)
         try:

@@ -34,13 +34,9 @@ mygo.RunOnMain(func() {
 
 ## 本地联调
 
-1. 在主程序仓库执行 `bash scripts/dev.sh` 启动 macOS 开发版。正式版与开发版双开时各有一个托盘图标。开发版默认没有全局快捷键，右键托盘选择「打开启动器」。
-2. 在本仓库根目录执行 `go run ./cmd/toolbox-plugin run file-diff`（也可传目录 `run plugins/file-diff`），在启动器输入 `diff`。也可用 `go run ./cmd/toolbox-plugin run example` 测试 `example 你好`。
-3. 保存插件或 SDK 源码会触发当前插件重建。编译失败保留上次成功版本。重启插件会丢失窗口临时内容。按 Ctrl+C 结束监听并清理临时清单，恢复之前的本地安装版。
+Toolbox 3.2 起，在「插件开发 → 添加项目」选择包含 `manifest.json` 的项目根目录。原生项目需安装 Go 并备好模块依赖。确认信任后，保存源码会自动编译，窗口和任务结束后生效。停止调试恢复安装版，重启需再次确认。移除项目只解除关联。仅加载可信源码，插件以当前用户权限运行。
 
-单次安装用 `go run ./cmd/toolbox-plugin install file-diff`，卸载用 `go run ./cmd/toolbox-plugin remove file-diff`。卸载开发副本后若已有商店版则恢复商店版，否则文件对比入口消失。以上命令只操作开发版。仅加载可信源码。
-
-使用 `go run ./cmd/toolbox-plugin disable example` 停用本地安装版，使用 `go run ./cmd/toolbox-plugin enable example` 恢复。启停保留构建文件，临时联调版本仍优先。`install` 会清除停用标记并清理旧二进制。
+调试截图可选择 `plugins/screenshot` 并勾选「调试官方插件」，沿用原快捷键、托盘和设置。关闭全部贴图后再验证新版本。普通项目保留 `custom-` 前缀，ZIP 安装流程不变。
 
 ## 独立插件开发
 
@@ -50,14 +46,13 @@ mygo.RunOnMain(func() {
 go install github.com/ShakePeng/toolbox-plugins/cmd/toolbox-plugin@latest
 toolbox-plugin init -name "我的插件" my-plugin
 cd my-plugin
-toolbox-plugin run
+go mod tidy
 ```
 
 - `init` 生成 `manifest.json`、`mygo.json`、`go.mod`、`main.go`；目录名就是插件 ID（小写字母开头，只含 `a-z0-9-`），同时作为默认触发词，至少两个字符。
-- 插件 `go.mod` 直接 `require github.com/ShakePeng/toolbox/sdk v0.1.2`，首次 `run` 会自动执行 `go mod tidy` 下载依赖。
-- 独立插件默认面向开发版 `Toolbox V3 Dev`；若本机只有正式版数据目录，会写入 `~/Library/Application Support/Toolbox/dev-plugins`，此时宿主需以 `Toolbox --dev`（或环境变量 `TOOLBOX_DEV=1`）启动才能加载。
-- 用 `-app Toolbox` 或 `-app "Toolbox V3 Dev"` 可显式指定宿主目录。
-- 官方商店只从官方索引安装。独立作者可按 [示例插件打包说明](plugins/example/custom/README.md) 生成单平台 ZIP，通过「自定义插件」离线导入。
+- 生成项目后先执行 `go mod tidy` 准备模块依赖。
+- 旧 CLI 的 run、install、remove、enable 和 disable 仅兼容旧宿主。
+- 官方商店只从官方索引安装。独立作者可按 [示例插件打包说明](plugins/example/custom/README.md) 生成单平台 ZIP，通过「插件商店 → 安装本地插件」离线导入。
 
 ## 检查与打包
 
@@ -143,13 +138,13 @@ python3 -B scripts/release_index.py .dev/packages/file-diff/v0.1.2/index.json /t
 
 ## 商店本地验证
 
-在主仓库 `toolbox-v3` 根目录执行以下命令，导入已构建的本机候选包。多个索引作为参数一次传入，命令会替换开发商店的候选列表。
+在宿主仓库执行以下命令，在临时目录验证候选包的安装、升级和卸载。可按版本递增顺序传入多个索引。
 
 ```bash
 go run ./cmd/store-preview ../toolbox-plugins/.dev/packages/file-diff/v0.1.2/index.json
 ```
 
-重新进入商店读取本机索引。「刷新」访问远端正式索引，离线时保留缓存。预览工具只把本机候选包及其索引复制进开发版商店目录，不能用于正式分发。请先停止同名开发监听，在插件仓库用 `go run ./cmd/toolbox-plugin disable file-diff` 停用已安装的开发副本，再测试商店版。
+验包操作不修改已安装插件或用户目录。
 
 - [x] 文件对比已独立提供图标、描述、入口及两个文件的选区声明，移除商店版且无开发版时所有入口消失。
 - [x] 本地验证真实包安装及卸载。双版本更新和异常回退通过模拟 HTTP 验证。
@@ -172,7 +167,7 @@ Monaco Editor 及其工作线程随文件对比插件打包。修改 `diffui/ven
 配置型插件的版本来自 manifest.json，打包时只压缩清单，两个平台都无需编译。原生插件版本仍来自 mygo.json。开发命令、安装和卸载方式相同。项目启动依赖本机安装对应工具。
 
 ```bash
-go run ./cmd/toolbox-plugin run web-search
+# 配置型插件直接导入 plugins/web-search 即可监听清单
 # 单独生成一个配置插件的候选包
 python3 -B scripts/package_plugin.py vscode/v0.1.0
 ```
@@ -188,7 +183,7 @@ python3 -B scripts/package_plugin.py vscode/v0.1.0
 | `translate` | 请求、取消、缓存和翻译浮窗 | 选区权限、服务配置与测试、全局快捷键 |
 | `screenshot` | 屏幕录制权限、屏幕捕获、截图覆盖层、标注和多张贴图 | 入口与开关（功能中心卡片、托盘项、快捷键）、收起翻译浮窗；宿主不保留内置实现 |
 
-开发时选择一个 ID 运行 `go run ./cmd/toolbox-plugin run translate`。触发截图前请先保存临时贴图，热更新会重启进程。不要在终端参数或日志中传递真实凭据。图片压缩插件在用户数据目录保存 `compression.json`，卸载保留配置。
+调试时选择对应项目目录并确认官方覆盖。不要在终端参数或日志中传递真实凭据。图片压缩插件的私有配置由插件管理。
 
 ```bash
 go work use ./plugins/image-compress ./plugins/translate ./plugins/screenshot
@@ -233,3 +228,7 @@ python3 -B scripts/package_plugin.py translate/v0.1.0 --sign "Toolbox Local Dev"
 - [x] 清单权限声明、打包前权限检查、SDK 文档与最小模板（`plugins/example`）。
 - [x] 宿主不校验插件签名（官方商店只从官方索引安装），插件进程环境隔离，商店卡片在安装前展示权限。
 - [x] 自定义 ZIP 由用户手动导入。插件以当前用户身份运行，没有系统级沙箱，只应加载可信来源。
+
+## 商店详情
+
+每个官方插件的 `README.md` 使用一级标题、简介、`## 主要功能` 项目列表和 `## 使用方式`。版本历史来自 `CHANGELOG.md` 已归档小节，不展示 Unreleased。运行 `python3 -B scripts/plugin_details.py` 可重新生成 `store/details/<id>.json`。本地发布和手动工作流在归档后自动同步对应详情，无需修改 SDK 或索引字段。
