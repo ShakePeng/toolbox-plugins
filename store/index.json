@@ -12,20 +12,25 @@
       "permissions": [
         "network"
       ],
-      "version": "0.1.2",
-      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "quickAction": "打开 AI 快问",
+        "acceptsText": true
+      },
+      "version": "0.1.3",
+      "releaseNotes": "- 支持从 Toolbox 3.2 齿轮弹框执行快捷操作。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox AI Chat.app/Contents/MacOS/Toolbox AI Chat",
-          "size": 2953149,
-          "sha256": "487b7a1350ca1cb79ba3490fe85156e5db560cbf558f7cec8c93b5c2668e3910",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.2/ai-chat-0.1.2-darwin-arm64.zip"
+          "size": 2953494,
+          "sha256": "2501f06865f8999b743633a3d5f03fa5753d98b340c53ebb0ebd93f4f2bca2f1",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.3/ai-chat-0.1.3-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox AI Chat.exe",
-          "size": 3257309,
-          "sha256": "e4f7c1a8c687802bbbc6afd61f12d7382a460f517fba36e7be5aa99f137a1ed6",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.2/ai-chat-0.1.2-windows-amd64.zip"
+          "size": 3257792,
+          "sha256": "59c5d7978591b1c10f446bde2074d887e29a7b16279abd986c5ceb0641ce7a46",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-chat/v0.1.3/ai-chat-0.1.3-windows-amd64.zip"
         }
       }
     },
@@ -41,20 +46,23 @@
       "permissions": [
         "network"
       ],
-      "version": "0.1.0",
-      "releaseNotes": "### 新增\n\n- 支持管理 OpenAI 兼容供应商、获取和选择模型、测试连接，向划词翻译提供 AI 翻译服务。",
+      "capabilities": {
+        "settings": true
+      },
+      "version": "0.1.1",
+      "releaseNotes": "- 支持从 Toolbox 3.2 的插件设置入口直接管理供应商。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox AI Supplier.app/Contents/MacOS/Toolbox AI Supplier",
-          "size": 4832956,
-          "sha256": "1f77abbd6d820af394cf47e7554969bae8dab706966c56cf716e89dd5891a503",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.0/ai-supplier-0.1.0-darwin-arm64.zip"
+          "size": 4833245,
+          "sha256": "73976cbfa61cc8df60b2945cf7e6229c67aab988904fffa9819db9553ba24fdc",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.1/ai-supplier-0.1.1-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox AI Supplier.exe",
-          "size": 5365262,
-          "sha256": "d7659953f73b0870a3944a82fc8dfb7a547ef732f3adfa1beecff11a8f93ddcc",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.0/ai-supplier-0.1.0-windows-amd64.zip"
+          "size": 5365585,
+          "sha256": "8801ed85dd57197057a03beab909b902b479c42e1296a8be259dc16585eb09ba",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/ai-supplier/v0.1.1/ai-supplier-0.1.1-windows-amd64.zip"
         }
       }
     },
@@ -70,45 +78,24 @@
       "permissions": [
         "files"
       ],
-      "version": "0.1.2",
-      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。",
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "quickAction": "打开文件对比"
+      },
+      "version": "0.1.3",
+      "releaseNotes": "- 支持从 Toolbox 3.2 齿轮弹框执行快捷操作。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox File Diff.app/Contents/MacOS/Toolbox File Diff",
-          "size": 4706265,
-          "sha256": "4aa007a2fb60e6fc47ea84ebd8681db17e38b5923e9c1aa9951b44f501eb05ff",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.2/file-diff-0.1.2-darwin-arm64.zip"
+          "size": 4706872,
+          "sha256": "1e818ff86bbeae1295fb395704693e4af17ae0b8e1dac56d6d70dd18456bf0b1",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.3/file-diff-0.1.3-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox File Diff.exe",
-          "size": 5160170,
-          "sha256": "ed9749ec53d759ae5c6ec129a6ac8303a0bb4279ecd54ef0d0a0e678c03d7e3e",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.2/file-diff-0.1.2-windows-amd64.zip"
-        }
-      }
-    },
-    {
-      "id": "fork",
-      "name": "Fork 快速打开",
-      "keyword": "fork",
-      "description": "搜索并打开 Git 仓库",
-      "apiVersion": 1,
-      "type": "project",
-      "version": "0.1.0",
-      "label": "Fork",
-      "gitOnly": true,
-      "assets": {
-        "darwin-arm64": {
-          "entry": "manifest.json",
-          "size": 278,
-          "sha256": "27cbc37b7e470c7c7ea57192642a0ff25418ecdbe6464814748a79414e728d54",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.1.0/fork-0.1.0-darwin-arm64.zip"
-        },
-        "windows-amd64": {
-          "entry": "manifest.json",
-          "size": 278,
-          "sha256": "27cbc37b7e470c7c7ea57192642a0ff25418ecdbe6464814748a79414e728d54",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.1.0/fork-0.1.0-windows-amd64.zip"
+          "size": 5160029,
+          "sha256": "f5d5cf441820bf01dc298ca319cbe2f56d7cbea55f9e3af640dcb41d8896e27d",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/file-diff/v0.1.3/file-diff-0.1.3-windows-amd64.zip"
         }
       }
     },
@@ -124,20 +111,24 @@
         "files",
         "network"
       ],
-      "version": "0.1.3",
-      "releaseNotes": "### 修复\n\n- 图片压缩窗口、压缩设置和系统应用图标统一使用插件商店的绿色彩色图标。",
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "quickAction": "打开图片压缩"
+      },
+      "version": "0.1.4",
+      "releaseNotes": "- 支持从 Toolbox 3.2 齿轮弹框执行快捷操作。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Tiny.app/Contents/MacOS/Toolbox Tiny",
-          "size": 6711849,
-          "sha256": "827a2f663d1fdcc416d02e861042d3ab88bcbf365aa135fc839d86ed7a9acd31",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.3/image-compress-0.1.3-darwin-arm64.zip"
+          "size": 6712974,
+          "sha256": "b8b5b025bbc2ed3eaffc02d38871e5a0d3d477656e6ee66fded36299a7f081bb",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.4/image-compress-0.1.4-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Tiny.exe",
-          "size": 6912935,
-          "sha256": "ef0af4fb6d65afaa671363415fa44978e4a8606d145b5ec78ebef0ff2e6d559c",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.3/image-compress-0.1.3-windows-amd64.zip"
+          "size": 6912677,
+          "sha256": "8848130f9861163a3db0d2cca69025357398b2d439213f9254ebb1d4007ff1b1",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/image-compress/v0.1.4/image-compress-0.1.4-windows-amd64.zip"
         }
       }
     },
@@ -154,118 +145,99 @@
         "clipboard",
         "files"
       ],
-      "version": "0.1.2",
-      "releaseNotes": "### 修复\n\n- 修复 macOS 打开插件时 Dock 多出应用图标的问题。\n\n### 优化\n\n- 记录抓屏、图像解码和覆盖层首次绘制的耗时，方便排查首次截图响应慢的问题。",
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "quickAction": "立即截图"
+      },
+      "version": "0.1.3",
+      "releaseNotes": "- 支持从 Toolbox 3.2 齿轮弹框执行快捷操作。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Screenshot.app/Contents/MacOS/Toolbox Screenshot",
-          "size": 4175095,
-          "sha256": "cc07d661c4ad0fff7d43615d345ed5951e8c8552b339cb531b48a8843f647621",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.2/screenshot-0.1.2-darwin-arm64.zip"
+          "size": 4175372,
+          "sha256": "30233649d5533d39f3b736c11a2bd1f6ad2712c4ac49b0e604476b79c7aec7d7",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.3/screenshot-0.1.3-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Screenshot.exe",
-          "size": 4690335,
-          "sha256": "fa1fd716530f97f4b8b49e25722986ae230925b66bc96df5a3fe3a5b9701e9bd",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.2/screenshot-0.1.2-windows-amd64.zip"
-        }
-      }
-    },
-    {
-      "id": "trae",
-      "name": "Trae 快速打开",
-      "keyword": "trae",
-      "description": "输入触发词和空格搜索项目",
-      "apiVersion": 1,
-      "type": "project",
-      "version": "0.1.0",
-      "label": "Trae",
-      "gitOnly": false,
-      "assets": {
-        "darwin-arm64": {
-          "entry": "manifest.json",
-          "size": 295,
-          "sha256": "3c1515b83e3037f6bbb369a40d6246d583ea8d986b19c9837351afab5f1121d5",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.1.0/trae-0.1.0-darwin-arm64.zip"
-        },
-        "windows-amd64": {
-          "entry": "manifest.json",
-          "size": 295,
-          "sha256": "3c1515b83e3037f6bbb369a40d6246d583ea8d986b19c9837351afab5f1121d5",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.1.0/trae-0.1.0-windows-amd64.zip"
-        }
-      }
-    },
-    {
-      "id": "vscode",
-      "name": "VS Code 快速打开",
-      "keyword": "code",
-      "description": "输入触发词和空格搜索项目",
-      "apiVersion": 1,
-      "type": "project",
-      "version": "0.1.0",
-      "label": "VS Code",
-      "gitOnly": false,
-      "assets": {
-        "darwin-arm64": {
-          "entry": "manifest.json",
-          "size": 302,
-          "sha256": "60e51ed187a707aa6b9fd097ac292ae7b0db69fe4eb2fce4e487bc7879f2511f",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.1.0/vscode-0.1.0-darwin-arm64.zip"
-        },
-        "windows-amd64": {
-          "entry": "manifest.json",
-          "size": 302,
-          "sha256": "60e51ed187a707aa6b9fd097ac292ae7b0db69fe4eb2fce4e487bc7879f2511f",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.1.0/vscode-0.1.0-windows-amd64.zip"
-        }
-      }
-    },
-    {
-      "id": "web-search",
-      "name": "网页搜索",
-      "keyword": "web",
-      "description": "用触发词切换搜索引擎",
-      "apiVersion": 1,
-      "type": "search",
-      "version": "0.1.0",
-      "presets": [
-        {
-          "id": "baidu",
-          "name": "百度",
-          "command": "bd",
-          "url": "https://www.baidu.com/s?wd=%s"
-        },
-        {
-          "id": "google",
-          "name": "Google",
-          "command": "gg",
-          "url": "https://www.google.com/search?q=%s"
-        },
-        {
-          "id": "bing",
-          "name": "Bing",
-          "command": "bing",
-          "url": "https://www.bing.com/search?q=%s"
-        }
-      ],
-      "assets": {
-        "darwin-arm64": {
-          "entry": "manifest.json",
-          "size": 395,
-          "sha256": "10018d0ce8763b5f862dc335a27b3883f0e068d7735e10aefe80923f40b96e91",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/web-search/v0.1.0/web-search-0.1.0-darwin-arm64.zip"
-        },
-        "windows-amd64": {
-          "entry": "manifest.json",
-          "size": 395,
-          "sha256": "10018d0ce8763b5f862dc335a27b3883f0e068d7735e10aefe80923f40b96e91",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/web-search/v0.1.0/web-search-0.1.0-windows-amd64.zip"
+          "size": 4690468,
+          "sha256": "186907f39e7bacdea2afce81a559d948cc34c035a8d5e06d8e23bf564a46b8cc",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/screenshot/v0.1.3/screenshot-0.1.3-windows-amd64.zip"
         }
       }
     }
   ],
   "extendedPlugins": [
+    {
+      "id": "fork",
+      "category": "productivity",
+      "name": "Fork 快速打开",
+      "keyword": "fork",
+      "description": "搜索并打开 Git 仓库",
+      "apiVersion": 1,
+      "permissions": [
+        "files",
+        "shell",
+        "storage",
+        "openExternal"
+      ],
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "settings": true,
+        "search": true
+      },
+      "version": "0.2.0",
+      "releaseNotes": "- 恢复项目文件夹列表、多选添加和移除后即时保存。\n- 改为独立原生插件，支持插件内设置和启动器搜索。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。\n- 在插件清单中明确效率分类。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Fork.app/Contents/MacOS/Toolbox Fork",
+          "size": 4136092,
+          "sha256": "c6999b9e35af5e21075ad4d6ee655a01afcd4168993c913d5c2bd7c996cd99c5",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.2.0/fork-0.2.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Fork.exe",
+          "size": 4585744,
+          "sha256": "aa8f6534a420b03cfee8a78ba61521fe783bf385c3e349fb567a7e4bff84c444",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/fork/v0.2.0/fork-0.2.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
+      "id": "trae",
+      "category": "productivity",
+      "name": "Trae 快速打开",
+      "keyword": "trae",
+      "description": "输入触发词和空格搜索项目",
+      "apiVersion": 1,
+      "permissions": [
+        "files",
+        "shell",
+        "storage",
+        "openExternal"
+      ],
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "settings": true,
+        "search": true
+      },
+      "version": "0.2.0",
+      "releaseNotes": "- 恢复项目文件夹列表、多选添加和移除后即时保存。\n- 改为独立原生插件，支持插件内设置和启动器搜索。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。\n- 在插件清单中明确效率分类。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Trae.app/Contents/MacOS/Toolbox Trae",
+          "size": 4136095,
+          "sha256": "d3ce5c1d0a650d6ec864f4abe479baf4d55967e6c60484d5f55b2a05765bf8b9",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.2.0/trae-0.2.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Trae.exe",
+          "size": 4585741,
+          "sha256": "5b46d501ab610cb69706e46230cf1072a5ad508739da40603536534561e7a004",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/trae/v0.2.0/trae-0.2.0-windows-amd64.zip"
+        }
+      }
+    },
     {
       "id": "translate",
       "category": "productivity",
@@ -277,22 +249,96 @@
       "permissions": [
         "clipboard",
         "network",
-        "ai"
+        "ai",
+        "storage"
       ],
-      "version": "0.1.3",
-      "releaseNotes": "### 优化\n\n- Toolbox 3.2 起通过 AI 供应商插件执行 AI 翻译，支持流式显示，不再接收供应商密钥。\n- 补充商店详情中的功能介绍和使用方式。",
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "settings": true,
+        "quickAction": "翻译剪贴板"
+      },
+      "version": "0.1.4",
+      "releaseNotes": "- 恢复翻译服务列表、配置弹框、保存并测试及供应商管理和调试入口。\n- 独立管理目标语言、翻译服务、代理和模型选择，支持从 Toolbox 3.2 打开设置、翻译剪贴板。",
       "assets": {
         "darwin-arm64": {
           "entry": "Toolbox Translate.app/Contents/MacOS/Toolbox Translate",
-          "size": 4868210,
-          "sha256": "bf771cefe60a7df9c097e0f2d4eb1cea3ba6ce4135c2d4d17e87c56770c7b7bf",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.3/translate-0.1.3-darwin-arm64.zip"
+          "size": 4916479,
+          "sha256": "c89ecec1fb86c077f49d35b690664e0fbd17176f183df6d08c336233cba39436",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.4/translate-0.1.4-darwin-arm64.zip"
         },
         "windows-amd64": {
           "entry": "Toolbox Translate.exe",
-          "size": 5398339,
-          "sha256": "99bbc5828efe3940e5769a96e285b560256f48a6e33cd6883e18023181c62e22",
-          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.3/translate-0.1.3-windows-amd64.zip"
+          "size": 5448584,
+          "sha256": "6842ab69df36cc1be852cfcfd3eb88f4941c97161840c14efe5fdfdb5d19c552",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/translate/v0.1.4/translate-0.1.4-windows-amd64.zip"
+        }
+      }
+    },
+    {
+      "id": "vscode",
+      "category": "productivity",
+      "name": "VS Code 快速打开",
+      "keyword": "code",
+      "description": "输入触发词和空格搜索项目",
+      "apiVersion": 1,
+      "permissions": [
+        "files",
+        "shell",
+        "storage",
+        "openExternal"
+      ],
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "settings": true,
+        "search": true
+      },
+      "version": "0.2.0",
+      "releaseNotes": "- 恢复项目文件夹列表、多选添加和移除后即时保存。\n- 改为独立原生插件，支持插件内设置和启动器搜索。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。\n- 在插件清单中明确效率分类。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox VS Code.app/Contents/MacOS/Toolbox VS Code",
+          "size": 4135975,
+          "sha256": "db9536f326e86af23731643390dbedc4936c962e14e8d3f18bf109f25189e8b6",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.2.0/vscode-0.2.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox VS Code.exe",
+          "size": 4585790,
+          "sha256": "b7568a32892f70deaa7bf8578d2e0cc35edd0aab9edfe20e9d98d61cb22f6313",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/vscode/v0.2.0/vscode-0.2.0-windows-amd64.zip"
+        }
+      }
+    },
+    {
+      "id": "web-search",
+      "category": "search",
+      "name": "网页搜索",
+      "keyword": "web",
+      "description": "用触发词切换搜索引擎",
+      "apiVersion": 1,
+      "permissions": [
+        "openExternal",
+        "storage"
+      ],
+      "minHostVersion": "3.2.0",
+      "capabilities": {
+        "settings": true,
+        "search": true
+      },
+      "version": "0.2.0",
+      "releaseNotes": "- 恢复预设添加、触发词清除与恢复、搜索地址提示和即时保存。\n- 改为独立原生插件，支持插件内设置和启动器搜索。\n\n### 优化\n\n- 补充商店详情中的功能介绍和使用方式。\n- 在插件清单中明确搜索分类。",
+      "assets": {
+        "darwin-arm64": {
+          "entry": "Toolbox Web Search.app/Contents/MacOS/Toolbox Web Search",
+          "size": 4136008,
+          "sha256": "d9c6f461de9ce6c05858f70506cf7cf8f6d9dbd803486cbe20cb3052f203b21a",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/web-search/v0.2.0/web-search-0.2.0-darwin-arm64.zip"
+        },
+        "windows-amd64": {
+          "entry": "Toolbox Web Search.exe",
+          "size": 4585829,
+          "sha256": "a3f537746a3fb9d8c12fcd8580980e54256b026b42208dbfe8b7ef3bcc0231aa",
+          "url": "https://github.com/ShakePeng/toolbox-plugins/releases/download/web-search/v0.2.0/web-search-0.2.0-windows-amd64.zip"
         }
       }
     }
