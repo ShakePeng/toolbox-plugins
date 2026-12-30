@@ -5,8 +5,15 @@
   "keyword": "code",
   "description": "输入触发词和空格搜索项目",
   "apiVersion": 1,
-  "type": "project",
-  "version": "0.1.0",
-  "label": "VS Code",
-  "gitOnly": false
+  "permissions": [
+    "files",
+    "shell",
+    "storage",
+    "openExternal"
+  ],
+  "minHostVersion": "3.2.0",
+  "capabilities": {
+    "settings": true,
+    "search": true
+  }
 }

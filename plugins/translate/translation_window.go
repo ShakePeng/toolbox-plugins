@@ -221,7 +221,7 @@ func (s *translationSession) request(i int, p Provider, retry bool) {
 		}
 		if p.SupplierID != "" && p.BaseURL == "" {
 			s.results[i] = r
-			s.ai = &pendingAI{ID: sdk.NewTraceID(), index: i, key: key, start: time.Now(), Text: text, Target: target}
+			s.ai = &pendingAI{ID: sdk.NewTraceID(), SupplierID: p.SupplierID, Model: p.Model, Proxy: p.UseSystemProxy, index: i, key: key, start: time.Now(), Text: text, Target: target}
 			return
 		}
 	}
@@ -374,8 +374,7 @@ func (s *translationSession) refresh() {
 
 func (s *translationSession) openSettings() {
 	s.hide()
-	// 翻译配置收在功能中心的弹框里，这里展开弹框并唤起主窗口。
-	s.app.openFeatureModal("translate")
+	s.app.showSettings()
 }
 
 // ---------------- 高度估算 ----------------

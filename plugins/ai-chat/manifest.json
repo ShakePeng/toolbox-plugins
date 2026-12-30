@@ -9,5 +9,10 @@
   "acceptsText": true,
   "permissions": [
     "network"
-  ]
+  ],
+  "minHostVersion": "3.2.0",
+  "capabilities": {
+    "quickAction": "打开 AI 快问",
+    "acceptsText": true
+  }
 }

@@ -9,6 +9,12 @@
   "permissions": [
     "clipboard",
     "network",
-    "ai"
-  ]
+    "ai",
+    "storage"
+  ],
+  "minHostVersion": "3.2.0",
+  "capabilities": {
+    "settings": true,
+    "quickAction": "翻译剪贴板"
+  }
 }

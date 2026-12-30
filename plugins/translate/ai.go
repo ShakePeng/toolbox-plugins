@@ -7,10 +7,11 @@ import (
 
 // 只传输请求所需字段。切换原文或重试后，旧任务返回的数据不能覆盖当前结果。
 type pendingAI struct {
-	ID, Text, Target string
-	index            int
-	key              translationKey
-	start            time.Time
+	ID, Text, Target, SupplierID, Model string
+	Proxy                               bool
+	index                               int
+	key                                 translationKey
+	start                               time.Time
 }
 
 func (s *translationSession) receiveAI(data json.RawMessage) {

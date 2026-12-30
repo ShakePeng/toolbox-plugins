@@ -9,5 +9,9 @@
   "apiVersion": 1,
   "permissions": [
     "files"
-  ]
+  ],
+  "minHostVersion": "3.2.0",
+  "capabilities": {
+    "quickAction": "打开文件对比"
+  }
 }

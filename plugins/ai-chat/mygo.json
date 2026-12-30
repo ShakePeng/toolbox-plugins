@@ -1,6 +1,6 @@
 {
   "name": "Toolbox AI Chat",
   "identifier": "com.example.toolbox.plugin.aichat",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "out": "build"
 }

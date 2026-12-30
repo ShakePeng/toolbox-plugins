@@ -10,5 +10,9 @@
     "screen",
     "clipboard",
     "files"
-  ]
+  ],
+  "minHostVersion": "3.2.0",
+  "capabilities": {
+    "quickAction": "立即截图"
+  }
 }

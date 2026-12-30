@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox VS Code",
+  "identifier": "com.example.toolbox.plugin.vscode",
+  "version": "0.2.0",
+  "out": "build"
+}

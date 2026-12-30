@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox Trae",
+  "identifier": "com.example.toolbox.plugin.trae",
+  "version": "0.2.0",
+  "out": "build"
+}

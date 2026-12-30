@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox Web Search",
+  "identifier": "com.example.toolbox.plugin.websearch",
+  "version": "0.2.0",
+  "out": "build"
+}

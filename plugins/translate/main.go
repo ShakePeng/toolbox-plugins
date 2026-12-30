@@ -13,15 +13,19 @@ type Settings struct {
 	TargetLang string
 }
 type app struct {
-	settings          Settings
-	quitting          bool
-	providers         []Provider
-	trans             *translationSession
-	settingsRequested bool
+	settings                   Settings
+	quitting                   bool
+	providers                  []Provider
+	trans                      *translationSession
+	configWindow               *mygo.Window
+	configPath                 string
+	draft                      *providerDraft
+	request, langSel, toastMsg string
+	test                       *pendingAI
 }
 
 func (a *app) resolvedProviders() []Provider { return a.providers }
-func (a *app) openFeatureModal(string)       { a.settingsRequested = true }
+
 func (a *app) shutdown() {
 	if a.trans != nil {
 		a.trans.hide()
@@ -32,42 +36,92 @@ func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 		a.trans = newTranslationSession(a)
 	}
 	s := a.trans
+	if c.Action == "open" || c.Action == "settings" {
+		if err := a.loadConfig(c); err != nil {
+			r.Error = err.Error()
+			return
+		}
+	}
 	switch c.Action {
+	case "settings":
+		a.showSettings()
 	case "open":
 		if len(c.Args) < 3 {
 			r.Error = "缺少翻译参数"
 			return
 		}
-		var providers []Provider
-		if err := json.Unmarshal(c.Data, &providers); err != nil {
-			r.Error = err.Error()
-			return
-		}
 		s.traceID = c.TraceID
-		c.Logger().Info("翻译窗口请求", "providers", len(providers), "editing", c.Args[2] == "edit")
-		a.providers = providers
-		a.settings.TargetLang = c.Args[1]
-		if c.Args[2] == "text" {
-			s.translate(c.Args[0], resolveTargetLang(c.Args[1], c.Args[0]))
+		if len(translationProviders(a.providers)) == 0 {
+			a.showSettings()
+		} else if c.Args[2] == "text" {
+			s.translate(c.Args[0], resolveTargetLang(a.settings.TargetLang, c.Args[0]))
 		} else {
 			s.showNotice(c.Args[0], c.Args[2] == "edit")
 		}
 	case "status":
-		s.receiveAI(c.Data)
+		if len(c.Data) > 0 {
+			var msg struct {
+				Suppliers                  []supplierInfo
+				Message, Action, ID, Error string
+				Done                       bool
+			}
+			if json.Unmarshal(c.Data, &msg) == nil {
+				switch {
+				case msg.ID == "":
+					if d := a.draft; d != nil && d.Kind == "openai-compatible" {
+						d.loading = false
+						d.suppliers = msg.Suppliers
+						d.loadErr = msg.Message
+						d.action = msg.Action
+						if msg.Message == "" {
+							a.ensureDraftSupplier(d)
+						}
+					}
+				case a.test != nil && msg.ID == a.test.ID:
+					if msg.Done || msg.Error != "" {
+						a.test = nil
+						if msg.Error != "" {
+							a.toast(msg.Error)
+						} else {
+							a.toast("AI 翻译：连接正常，翻译可用")
+						}
+					}
+				default:
+					s.receiveAI(c.Data)
+				}
+				if a.configWindow != nil {
+					a.configWindow.Invalidate()
+				}
+			}
+		}
 	case "hide":
 		s.hide()
 	case "theme":
 		s.refresh()
+		if a.configWindow != nil {
+			a.configWindow.Invalidate()
+		}
 	}
 	if s.ai != nil && (c.Action == "open" || c.Action == "status") {
 		r.Data, _ = json.Marshal(s.ai)
 		s.ai.Text = ""
 	}
-	r.Settings = a.settingsRequested
-	a.settingsRequested = false
+	if a.test != nil && len(r.Data) == 0 {
+		r.Data, _ = json.Marshal(a.test)
+		a.test.Text = ""
+	}
+	if a.request != "" && len(r.Data) == 0 {
+		r.Data, _ = json.Marshal(map[string]string{"ID": a.request})
+		a.request = ""
+	}
+	r.Busy = a.test != nil
 	if s.win != nil {
 		r.Visible = s.win.IsVisible()
 		r.Focused = s.win.IsFocused()
+	}
+	if a.configWindow != nil && a.configWindow.IsVisible() {
+		r.Visible = true
+		r.Focused = r.Focused || a.configWindow.IsFocused()
 	}
 	return
 }
@@ -85,7 +139,7 @@ func main() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
 					defer c.Recover(&r)
-					if c.Action == "theme" || c.Action == "open" {
+					if c.Action == "settings" || c.Action == "theme" || c.Action == "open" {
 						a.settings.LightTheme = c.Light
 					}
 					r = a.handle(c)

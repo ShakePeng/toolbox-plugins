@@ -1,0 +1,6 @@
+{
+  "name": "Toolbox Fork",
+  "identifier": "com.example.toolbox.plugin.fork",
+  "version": "0.2.0",
+  "out": "build"
+}

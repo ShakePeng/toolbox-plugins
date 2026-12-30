@@ -57,7 +57,7 @@ func (a *app) persist(suppliers []AISupplier) error {
 }
 func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 	switch c.Action {
-	case "open":
+	case "open", "settings":
 		if a.win == nil {
 			a.win = mygo.NewWindow(mygo.WindowOptions{Title: "AI 供应商", Width: 760, Height: 660, MinWidth: 600, MinHeight: 480, Hidden: true, Content: ui.View(a.view)})
 			a.win.OnClose(func(e *mygo.CloseEvent) {
@@ -119,7 +119,7 @@ func main() {
 			err := sdk.Serve(os.Stdin, os.Stdout, func(c sdk.Command) (r sdk.Reply) {
 				mygo.RunOnMain(func() {
 					defer c.Recover(&r)
-					if c.Action == "theme" || c.Action == "open" {
+					if c.Action == "settings" || c.Action == "theme" || c.Action == "open" {
 						a.settings.LightTheme = c.Light
 					}
 					r = a.handle(c)

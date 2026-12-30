@@ -1,6 +1,5 @@
 import os
 from contextlib import contextmanager
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -65,26 +64,16 @@ class PackageTest(unittest.TestCase):
                 with ZipFile(archive) as z:
                     self.assertEqual(z.read(asset["entry"]), b"sample")
 
-    def test_config_plugins(self):
+    def test_native_search_plugins(self):
         for plugin in ("web-search", "vscode", "trae", "fork"):
-            source = Path("plugins", plugin, "manifest.json").resolve()
-            with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
-                # 使用独立索引，避免与已发布版本冲突。
-                root = Path("plugins", plugin)
-                root.mkdir(parents=True)
-                shutil.copyfile(source, root / "manifest.json")
-                version = json.loads(source.read_text())["version"]
-                (root / "CHANGELOG.md").write_text(f"## [Unreleased]\n\n- 下一版\n\n## [{version}] - 2026-01-01\n\n- 当前版本\n")
-                Path("store").mkdir()
-                Path("store/index.json").write_text('{"plugins":[]}')
-                package(f"{plugin}/v{version}", Path(tmp))
-                entry = json.loads(Path("index.json").read_text())["plugins"][0]
-                self.assertEqual(entry["releaseNotes"], "- 当前版本")
-                self.assertEqual(entry["category"], "search" if plugin == "web-search" else "productivity")
-                for platform in PLATFORMS:
-                    with ZipFile(Path(tmp) / f"{plugin}-{version}-{platform}.zip") as z:
-                        self.assertEqual(z.namelist(), ["manifest.json"])
-                        self.assertEqual(json.loads(z.read("manifest.json"))["id"], plugin)
+            root = Path("plugins", plugin)
+            version = json.loads((root / "mygo.json").read_text())["version"]
+            _, name, entry = load(f"{plugin}/v{version}")
+            self.assertTrue(name)
+            self.assertNotIn("type", entry)
+            self.assertTrue(entry["capabilities"]["search"])
+            self.assertTrue(entry["capabilities"]["settings"])
+            self.assertEqual(entry["category"], "search" if plugin == "web-search" else "productivity")
 
     def test_invalid_category(self):
         with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
