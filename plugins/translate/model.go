@@ -11,8 +11,7 @@ type Provider struct {
 	Description    string            `json:"description"`
 	Credentials    map[string]string `json:"credentials"`
 	UseSystemProxy bool              `json:"useSystemProxy"`
-	// SupplierID 是 AI 翻译选择的 AI 供应商，地址和密钥在请求前从
-	// AISuppliers 解析，不再冗余存在 Provider 里。
+	// Toolbox 3.2 起只通过供应商标识和模型请求翻译，不接收密钥。
 	SupplierID string `json:"supplierId"`
 }
 

@@ -19,6 +19,7 @@ type Command struct {
 }
 
 type Reply struct {
+	Data     json.RawMessage `json:"data,omitempty"`
 	Busy     bool
 	Settings bool
 	Visible  bool

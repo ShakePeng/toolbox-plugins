@@ -52,10 +52,16 @@ func (a *app) handle(c sdk.Command) (r sdk.Reply) {
 		} else {
 			s.showNotice(c.Args[0], c.Args[2] == "edit")
 		}
+	case "status":
+		s.receiveAI(c.Data)
 	case "hide":
 		s.hide()
 	case "theme":
 		s.refresh()
+	}
+	if s.ai != nil && (c.Action == "open" || c.Action == "status") {
+		r.Data, _ = json.Marshal(s.ai)
+		s.ai.Text = ""
 	}
 	r.Settings = a.settingsRequested
 	a.settingsRequested = false

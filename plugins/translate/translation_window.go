@@ -23,6 +23,7 @@ const (
 )
 
 type translationSession struct {
+	ai      *pendingAI
 	traceID string
 	app     *app
 	win     *mygo.Window
@@ -157,6 +158,7 @@ func (s *translationSession) startRequests() {
 }
 
 func (s *translationSession) stopRequests() {
+	s.ai = nil
 	s.reqID++
 	if s.cancel != nil {
 		s.cancel()
@@ -216,6 +218,11 @@ func (s *translationSession) request(i int, p Provider, retry bool) {
 				s.results[i] = r
 				return
 			}
+		}
+		if p.SupplierID != "" && p.BaseURL == "" {
+			s.results[i] = r
+			s.ai = &pendingAI{ID: sdk.NewTraceID(), index: i, key: key, start: time.Now(), Text: text, Target: target}
+			return
 		}
 	}
 	s.results[i] = r

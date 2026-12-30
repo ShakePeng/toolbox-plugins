@@ -2,6 +2,10 @@
 
 使用 Go 1.27.3。SDK 在 [toolbox/sdk](https://github.com/ShakePeng/toolbox/tree/main/sdk) 维护和发布，外部作者可按 [独立 ZIP 指南](sdk/README.md) 接入。本仓库的 `sdk/` 是供独立开发和打包使用的副本，SDK 变更后从宿主同步。
 
+## AI 供应商
+
+Toolbox 3.2 起，[AI 供应商](plugins/ai-supplier/README.md) 负责服务配置、模型获取、连接测试和 AI 翻译请求。[划词翻译](plugins/translate/README.md) 自 v0.1.3 起通过宿主管道收发 AI 翻译数据。两者独立发布。
+
 ## 插件分类
 
 在 `manifest.json` 中用单个 `category` 声明主要用途，例如 `"category": "productivity"`。分类 ID、中文名称及顺序统一维护在 [SDK 分类表](sdk/categories.json)，打包时拒绝自定义值和多选。旧清单可省略，宿主按已知 ID 兼容归类，其余归入「其他」。快速打开项目归效率工具，文件对比归开发工具。
@@ -59,7 +63,7 @@ go mod tidy
 开发命令会自动生成临时工作区，优先使用同级仓库的 `../toolbox/sdk`，单独克隆时使用 `./sdk`。下方命令按同级仓库布局编写，单独克隆时将路径换成 `./sdk`。若要直接使用 Go 工具，首次在仓库根目录创建本地工作区，已有工作区时使用 `go work use` 补齐模块。
 
 ```bash
-go work init . ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/image-compress ./plugins/translate ./plugins/screenshot
+go work init . ./plugins/example ./plugins/file-diff ./plugins/ai-chat ./plugins/ai-supplier ./plugins/image-compress ./plugins/translate ./plugins/screenshot
 go work edit -replace=github.com/ShakePeng/toolbox/sdk=../toolbox/sdk
 go test ./... ./plugins/example/... ./plugins/file-diff/... ./plugins/ai-chat/... ./plugins/image-compress/... ./plugins/translate/... ./plugins/screenshot/...
 cd plugins/file-diff

@@ -17,3 +17,4 @@ require (
 	golang.org/x/net v0.59.0 // indirect
 )
 
+replace github.com/ShakePeng/toolbox/sdk => ../../sdk
