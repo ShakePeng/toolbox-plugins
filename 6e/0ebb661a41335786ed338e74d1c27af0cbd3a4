@@ -1,0 +1,95 @@
+.github/workflows/package.yml
+  s_325bf61b9a6bff::t_4802cb7d06d75f 99-101,106
+AGENTS.md
+  s_325bf61b9a6bff::t_138f76358cf349 9-12
+CHANGELOG.md
+  s_325bf61b9a6bff::t_1a4e6f8f9bd9d2 5-12
+README.md
+  s_325bf61b9a6bff::t_6d64799f923acb 37,39,49,53-55,141,147,170,186,231-234
+cmd/toolbox-plugin/main.go
+  s_325bf61b9a6bff::t_9474ff3fcaaf1f 35,53-55,256-257
+plugins/ai-chat/CHANGELOG.md
+  s_325bf61b9a6bff::t_38689abf908b41 5-8
+plugins/ai-chat/README.md
+  s_325bf61b9a6bff::t_f33faf206d2371 1-12
+plugins/example/custom/README.md
+  s_325bf61b9a6bff::t_2e601752ad9619 23
+plugins/file-diff/CHANGELOG.md
+  s_325bf61b9a6bff::t_0962d1e5522eb7 5-8
+plugins/file-diff/README.md
+  s_325bf61b9a6bff::t_e76c5e7b92b753 1-12
+plugins/fork/CHANGELOG.md
+  s_325bf61b9a6bff::t_2e45bb5db8ce8e 7
+plugins/fork/README.md
+  s_325bf61b9a6bff::t_b544aa4c219174 1-12
+plugins/image-compress/CHANGELOG.md
+  s_325bf61b9a6bff::t_098c9cf3ee7b83 5-8
+plugins/image-compress/README.md
+  s_325bf61b9a6bff::t_e00b240ec7138c 1-13
+plugins/screenshot/CHANGELOG.md
+  s_325bf61b9a6bff::t_1df2bfc8d52114 5-8
+plugins/screenshot/README.md
+  s_325bf61b9a6bff::t_6b42d30301a1ad 1-13
+plugins/trae/CHANGELOG.md
+  s_325bf61b9a6bff::t_acc732fa626a6f 7
+plugins/trae/README.md
+  s_325bf61b9a6bff::t_30bccc3a580b72 1-12
+plugins/translate/CHANGELOG.md
+  s_325bf61b9a6bff::t_c1379804a2736c 5-8
+plugins/translate/README.md
+  s_325bf61b9a6bff::t_7783ae7f36ea2c 1-12
+plugins/vscode/CHANGELOG.md
+  s_325bf61b9a6bff::t_b98024d10434a5 7
+plugins/vscode/README.md
+  s_325bf61b9a6bff::t_86a64dbd387f1d 1-12
+plugins/web-search/CHANGELOG.md
+  s_325bf61b9a6bff::t_fd13409846282d 7
+plugins/web-search/README.md
+  s_325bf61b9a6bff::t_b01d6d0ec202f9 1-12
+scripts/plugin_details.py
+  s_325bf61b9a6bff::t_3464dfe0c3662e 1-36
+scripts/release.py
+  s_325bf61b9a6bff::t_96397077ee756a 131,137-138
+scripts/release_index.py
+  s_325bf61b9a6bff::t_e819c6be56d860 7,43
+scripts/test_package_plugin.py
+  s_325bf61b9a6bff::t_9c6db73c54e7c4 177-179
+sdk/AGENTS.md
+  s_325bf61b9a6bff::t_46a1ff7925af37 113
+sdk/README.md
+  s_325bf61b9a6bff::t_550b1895173da5 7,76,146,152,155,157
+store/details/ai-chat.json
+  s_325bf61b9a6bff::t_e3fa4e4dd8ce56 1-26
+store/details/file-diff.json
+  s_325bf61b9a6bff::t_725346fe0982bb 1-26
+store/details/fork.json
+  s_325bf61b9a6bff::t_a918da544f35e6 1-16
+store/details/image-compress.json
+  s_325bf61b9a6bff::t_32bcba3bb68060 1-32
+store/details/screenshot.json
+  s_325bf61b9a6bff::t_b9b92ad0fca1f9 1-27
+store/details/trae.json
+  s_325bf61b9a6bff::t_a13bac886d89c5 1-16
+store/details/translate.json
+  s_325bf61b9a6bff::t_3c114c42dff852 1-26
+store/details/vscode.json
+  s_325bf61b9a6bff::t_0bf19896fe3559 1-16
+store/details/web-search.json
+  s_325bf61b9a6bff::t_8d875c2d4f2632 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "6e0ebb661a41335786ed338e74d1c27af0cbd3a4",
+  "prompts": {},
+  "sessions": {
+    "s_325bf61b9a6bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c49c-c369-7070-8a0a-f120c2dc097a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
