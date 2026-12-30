@@ -1,6 +1,6 @@
 # Toolbox 官方插件
 
-使用 Go 1.27.3。SDK 在 [toolbox/sdk](https://github.com/ShakePeng/toolbox/tree/main/sdk) 维护和发布，外部作者可按 [独立 ZIP 指南](sdk/README.md) 接入。本仓库的 `sdk/` 是供独立开发和打包使用的副本，SDK 变更后从宿主同步。
+使用 Go 1.27.3。SDK 在 [toolbox/sdk](https://github.com/ShakePeng/toolbox/tree/main/sdk) 维护和发布，当前版本为 `v0.2.0`，外部作者可按 [独立 ZIP 指南](sdk/README.md) 接入。本仓库的 `sdk/` 是供独立开发和打包使用的副本，SDK 变更后从宿主同步。
 
 ## AI 供应商
 

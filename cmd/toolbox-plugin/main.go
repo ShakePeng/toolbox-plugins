@@ -36,7 +36,7 @@ Toolbox 3.2 起请在「插件开发」中点击「添加项目」。除 init �
 
 const (
 	sdkModule   = "github.com/ShakePeng/toolbox/sdk"
-	sdkVersion  = "v0.1.2"
+	sdkVersion  = "v0.2.0"
 	mygoVersion = "v0.8.3"
 	goVersion   = "1.27.3"
 	devHost     = "Toolbox V3 Dev"

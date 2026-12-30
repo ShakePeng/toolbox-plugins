@@ -3,7 +3,7 @@ module github.com/ShakePeng/toolbox-plugins
 go 1.27.3
 
 require (
-	github.com/ShakePeng/toolbox/sdk v0.1.2
+	github.com/ShakePeng/toolbox/sdk v0.2.0
 	github.com/fsnotify/fsnotify v1.9.0
 )
 
