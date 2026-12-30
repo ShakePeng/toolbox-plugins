@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_325bf61b9a6bff::t_55bfd62bb7a480 5-6
+README.md
+  s_325bf61b9a6bff::t_3e0733a51b036a 3
+cmd/toolbox-plugin/main.go
+  s_325bf61b9a6bff::t_4264d91aa415f3 39
+go.mod
+  s_325bf61b9a6bff::t_727f265c471c5f 6
+go.sum
+  s_325bf61b9a6bff::t_2df7a7bb89c2cf 3-4
+plugins/example/go.mod
+  s_325bf61b9a6bff::t_b4a19d15e839da 8
+plugins/example/go.sum
+  s_325bf61b9a6bff::t_fc196accd6cccc 1-2
+sdk/AGENTS.md
+  s_325bf61b9a6bff::t_c83fad7ad3201c 13,56-66
+sdk/README.md
+  s_325bf61b9a6bff::t_ed65322a7a1f80 11,15,86-96,100-108,175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b59b82b5acaaa7707abbc8c23a3808b22ce2c784",
+  "prompts": {},
+  "sessions": {
+    "s_325bf61b9a6bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c49c-c369-7070-8a0a-f120c2dc097a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
