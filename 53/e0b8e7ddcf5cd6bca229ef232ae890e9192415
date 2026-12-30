@@ -1,0 +1,75 @@
+CHANGELOG.md
+  s_325bf61b9a6bff::t_68c5680fcc20c5 7
+README.md
+  s_325bf61b9a6bff::t_158aefbe9bdd4d 5-8,66
+plugins/ai-supplier/CHANGELOG.md
+  s_325bf61b9a6bff::t_b9f06690eee77e 1-7
+plugins/ai-supplier/README.md
+  s_325bf61b9a6bff::t_24a153b7e2ca66 1-14
+plugins/ai-supplier/ai_suppliers.go
+  s_325bf61b9a6bff::t_6542c0f764c8e4 1-578
+plugins/ai-supplier/ai_suppliers_test.go
+  s_325bf61b9a6bff::t_02790e08a74dc7 1-265
+plugins/ai-supplier/client.go
+  s_325bf61b9a6bff::t_0da7c954d316f6 1-256
+plugins/ai-supplier/client_test.go
+  s_325bf61b9a6bff::t_0ef087908e0079 1-86
+plugins/ai-supplier/go.mod
+  s_325bf61b9a6bff::t_27bade950ad97e 1-20
+plugins/ai-supplier/go.sum
+  s_325bf61b9a6bff::t_e6dfdbef18fed6 1-22
+plugins/ai-supplier/main.go
+  s_325bf61b9a6bff::t_4b8f42e9586534 1-139
+plugins/ai-supplier/manifest.json
+  s_325bf61b9a6bff::t_999f7d2952c4df 1-13
+plugins/ai-supplier/mygo.json
+  s_325bf61b9a6bff::t_f9061d8fed875d 1-6
+plugins/ai-supplier/theme.go
+  s_325bf61b9a6bff::t_34280514a2f9bf 1-74
+plugins/ai-supplier/translation.go
+  s_325bf61b9a6bff::t_e51912a044af98 1-79
+plugins/ai-supplier/translation_test.go
+  s_325bf61b9a6bff::t_55502a48ed4ae5 1-51
+plugins/ai-supplier/ui.go
+  s_325bf61b9a6bff::t_a600548e573c2a 1-119
+plugins/translate/CHANGELOG.md
+  s_325bf61b9a6bff::t_d80ddbc5159ea6 7
+plugins/translate/README.md
+  s_325bf61b9a6bff::t_2e68892e919628 12
+plugins/translate/ai.go
+  s_325bf61b9a6bff::t_19875738223601 1-37
+plugins/translate/ai_test.go
+  s_325bf61b9a6bff::t_fab20495e7c019 1-34
+plugins/translate/go.mod
+  s_325bf61b9a6bff::t_8e052f6c53d623 20
+plugins/translate/main.go
+  s_325bf61b9a6bff::t_29b989038d3c4e 55-56,62-65
+plugins/translate/manifest.json
+  s_325bf61b9a6bff::t_981890094b3e58 11-12
+plugins/translate/model.go
+  s_325bf61b9a6bff::t_0cf573cc110153 14
+plugins/translate/mygo.json
+  s_325bf61b9a6bff::t_c885936bf6d38f 4
+plugins/translate/translation_window.go
+  s_325bf61b9a6bff::t_c2f3565ef3cf17 26,161,222-226
+sdk/README.md
+  s_325bf61b9a6bff::t_ded674c94d1a88 158-161
+sdk/protocol.go
+  s_325bf61b9a6bff::t_41068b4eb14fa1 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "53e0b8e7ddcf5cd6bca229ef232ae890e9192415",
+  "prompts": {},
+  "sessions": {
+    "s_325bf61b9a6bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c49c-c369-7070-8a0a-f120c2dc097a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "ShakePeng <14865846+ShakePeng@users.noreply.github.com>"
+    }
+  }
+}
